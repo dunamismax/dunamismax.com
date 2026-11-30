@@ -20,7 +20,8 @@ export interface Project {
   stack: readonly string[];
   links: readonly ProjectLink[];
   note?: string;
-  featured?: boolean;
+  /** Accent top border on the card (`project-card--featured`). Not the Home selection: that is `featuredProjects`. */
+  highlight?: boolean;
 }
 
 export interface ProjectGroup {
@@ -131,7 +132,7 @@ const rustdesk: Project = {
   detail: 'I maintain the download flow, weekly installer builds with checksum, Authenticode, and certificate verification, monitoring, and daily service backups. Customers get connected without entering any server settings.',
   stack: ['RustDesk', 'Docker', 'Ubuntu', 'Caddy', 'SvelteKit', 'Windows'],
   links: [{ label: 'Support website', href: 'https://xrayservice.net' }],
-  featured: true,
+  highlight: true,
 };
 
 const status: Project = {

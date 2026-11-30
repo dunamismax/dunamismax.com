@@ -269,7 +269,8 @@ runs, so anything that must apply to every response belongs in `bin/server.ts`.
 
 The security headers, allowed methods and refusal message have one definition,
 `src/lib/http.ts`, used by both `bin/server.ts` and the hook; the slug grammar
-is `SLUG_PATTERN` in `src/lib/validation.ts`. Cache policy is the
+is `isValidSlug` in `src/lib/validation.ts` (`SLUG_PATTERN` plus the
+180-character column limit). Cache policy is the
 `cachePolicy` table in `bin/server.ts`; anything not listed is no-store.
 `tests/http.ts` pins the header values and the cache policy on purpose, so a
 change to either needs the test changed with it.
@@ -339,7 +340,7 @@ populated, outage and recovered. On macOS:
 LC_ALL=en_US.UTF-8 PGBIN=/opt/homebrew/opt/postgresql@18/bin bash deploy/rehearse.sh
 ```
 
-Set `TEST_PGPORT` if 55431 is taken and `TEST_WEB_PORT` if 4322 is.
+Set `TEST_PGPORT` if 55431 is taken and `TEST_WEB_PORT` if 54311 is.
 `make verify` runs every gate in the table in order (it sets `PGBIN` and
 `LC_ALL` for Homebrew's PostgreSQL 18 when they are unset). CI (`.github/workflows/verify.yml`) runs
 the same gates (including the shell checks) plus

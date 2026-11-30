@@ -1,7 +1,7 @@
 import { createServer } from 'node:http';
 import type { IncomingMessage, ServerResponse } from 'node:http';
-import { ALLOW_HEADER, READ_ONLY_MESSAGE, SECURITY_HEADERS, readOnlyMethod } from '../src/lib/http.js';
-import { SLUG_PATTERN } from '../src/lib/validation.js';
+import { ALLOW_HEADER, READ_ONLY_MESSAGE, SECURITY_HEADERS, failResponse, readOnlyMethod } from '../src/lib/http.js';
+import { isValidSlug } from '../src/lib/validation.js';
 // Use adapter-node's static + prerendered + SSR handler, with a uniform read-only boundary.
 const entry = await import(new URL('../../web/handler.js', import.meta.url).href) as { handler: (request: IncomingMessage, response: ServerResponse) => unknown };
 if (process.env.HOST && process.env.HOST !== '127.0.0.1') throw new Error('Only loopback binding is supported');
@@ -20,13 +20,9 @@ const server = createServer((req,res) => {
     res.end(READ_ONLY_MESSAGE);return;
   }
   const path = (req.url ?? '/').split('?')[0]!;
-  if (!routes.has(path) && !(path.startsWith('/blog/') && SLUG_PATTERN.test(path.slice(6)))) req.url='/not-found';
+  if (!routes.has(path) && !(path.startsWith('/blog/') && isValidSlug(path.slice(6)))) req.url='/not-found';
   if (Object.hasOwn(cachePolicy, path)) res.setHeader('Cache-Control', cachePolicy[path]!);
-  Promise.resolve(entry.handler(req,res)).catch(() => {
-    console.error('Request failed');
-    if (!res.headersSent) res.writeHead(500, {'Content-Type':'text/plain; charset=utf-8','X-Robots-Tag':'noindex'});
-    res.end('Please try again shortly.');
-  });
+  Promise.resolve(entry.handler(req,res)).catch(() => { console.error('Request failed'); failResponse(res); });
 });
 server.listen(port,'127.0.0.1', () => console.log(`dunamismax listening on 127.0.0.1:${port}`));
 for(const signal of ['SIGTERM','SIGINT'] as const) process.on(signal,() => { server.close(() => process.exit(0));setTimeout(() => process.exit(1),25000).unref(); });

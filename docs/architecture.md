@@ -29,7 +29,8 @@ explicit public path surface. This matters because the adapter serves static and
 prerendered files before `src/hooks.server.ts` runs. The hook also protects SSR
 responses, sets noindex/Retry-After and logs only sanitized errors. Both take
 the security headers, the allowed methods and the refusal message from
-`src/lib/http.ts`, and the slug grammar from `SLUG_PATTERN` in
+`src/lib/http.ts`, and the slug grammar from `isValidSlug` (`SLUG_PATTERN`
+and the 180-character limit of the `varchar(180)` column) in
 `src/lib/validation.ts`, so the two layers cannot drift. Headers that a
 prerendered endpoint declares never reach the client, because its output is
 served as a static file; the cache policy for the stylesheet, robots.txt, the

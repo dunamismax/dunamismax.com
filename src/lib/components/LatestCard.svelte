@@ -6,7 +6,7 @@
 
 {#if latest}<a href={'/blog/' + latest.slug} class="latest-card">
 <span class="latest-card__kicker">Latest post</span><span class="latest-card__title">{latest.title}</span>
-<span class="latest-card__meta">{shortDate(latest.published_at)} · {readingMinutes(latest.body)} min read</span>
+<span class="latest-card__meta"><time datetime={latest.published_at.toISOString().slice(0,10)}>{shortDate(latest.published_at)}</time> · {readingMinutes(latest.body)} min read</span>
 {#if latest.excerpt}<span class="latest-card__description">{latest.excerpt}</span>{/if}
 </a>{:else}<a href="/blog" class="latest-card latest-card--empty"><span class="latest-card__kicker">Blog</span>
 <span class="latest-card__title">{postCount === 0 ? 'Build notes are on the way.' : 'Build logs and server notes.'}</span>

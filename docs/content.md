@@ -24,8 +24,11 @@ sudo /usr/local/sbin/dunamismax-posts show first-note
 
 The sample future date illustrates the required explicit UTC offset; choose the
 intended publication time. New posts are drafts. Edit preserves slug, status and
-date; validate saves nothing; publish deliberately resets the publication instant
-to database time; schedule requires a future instant; unpublish retains the date.
+date. Validate saves nothing; on a slug that does not exist yet it checks the
+given fields as create would (title and body required) and says the slug is
+new, so a draft can be checked before it is created. Publish deliberately
+resets the publication instant to database time; schedule requires a future
+instant; unpublish retains the date.
 There is no public preview/admin endpoint. Blank lines become paragraphs; single
 newlines become line breaks. HTML and Markdown remain literal, escaped text.
 Titles/excerpts permit 240/600 Unicode characters, body 16,777,215 UTF-8 bytes.

@@ -4,9 +4,9 @@ import { mkdtempSync, writeFileSync, chmodSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { paragraphs, readingMinutes, shortDate, xml } from '../src/lib/text.js';
-import { validatePost, validateSlug, timestamp, BODY_BYTES, SLUG_PATTERN } from '../src/lib/validation.js';
+import { validatePost, validateSlug, isValidSlug, timestamp, BODY_BYTES, SLUG_PATTERN, SLUG_MAX_LENGTH } from '../src/lib/validation.js';
 import { allProjects, featuredProjects, projectGroups } from '../src/lib/projects.js';
-import { ALLOW_HEADER, SECURITY_HEADERS, readOnlyMethod } from '../src/lib/http.js';
+import { ALLOW_HEADER, RETRY_MESSAGE, SECURITY_HEADERS, failResponse, readOnlyMethod } from '../src/lib/http.js';
 import { configuration } from '../src/lib/config.js';
 import { protectedEnv } from '../src/lib/credentials.js';
 import { rss } from '../src/lib/rss.js';
@@ -44,14 +44,21 @@ test('dates render in UTC and XML text drops forbidden characters', () => {
  assert.equal(paragraphs('  one\n\n\n\ntwo three  '),'<p>one</p>\n<p>two<br>\nthree</p>');assert.equal(readingMinutes(''),1);
 });
 test('one slug grammar for the CLI, the post route and the path allowlist', () => {
- for(const slug of ['a','a1','first-note','2026-build-log','a'.repeat(180)]) {assert.ok(SLUG_PATTERN.test(slug),slug);validateSlug(slug);}
- for(const slug of ['','-a','a-','a--b','A','a_b','a.b','a/b','a b','é','a\n','a'.repeat(181)]) assert.throws(() => validateSlug(slug),JSON.stringify(slug));
+ assert.equal(SLUG_MAX_LENGTH,180,'matches the varchar(180) column');
+ for(const slug of ['a','a1','first-note','2026-build-log','a'.repeat(180),'a-'.repeat(89)+'ab']) {assert.ok(isValidSlug(slug),slug);validateSlug(slug);}
+ for(const slug of ['','-a','a-','a--b','A','a_b','a.b','a/b','a b','é','a\n','a'.repeat(181),'a-'.repeat(90)+'a']) {assert.ok(!isValidSlug(slug),JSON.stringify(slug));assert.throws(() => validateSlug(slug),JSON.stringify(slug));}
+ assert.ok(SLUG_PATTERN.test('a'.repeat(181)),'the pattern alone has no length limit, so the boundary must use isValidSlug');
  assert.equal(SLUG_PATTERN.global||SLUG_PATTERN.sticky,false,'a stateful pattern would alternate results between calls');
 });
 test('read-only boundary constants', () => {
  assert.equal(ALLOW_HEADER,'GET, HEAD');for(const method of ['GET','HEAD']) assert.ok(readOnlyMethod(method));
  for(const method of ['POST','PUT','PATCH','DELETE','OPTIONS','TRACE','CONNECT','get','',undefined]) assert.ok(!readOnlyMethod(method),String(method));
  const csp=SECURITY_HEADERS['Content-Security-Policy'];assert.ok(csp.startsWith("default-src 'self'")&&!/unsafe-inline|unsafe-eval|\*|data:|https?:/.test(csp),'CSP stays same-origin with no inline or remote sources');
+});
+test('a failed request is answered 500 before headers and cut off after them', () => {
+ const fake=(headersSent:boolean) => {const calls:string[]=[];return {calls,res:{headersSent,writeHead:(status:number,headers:Record<string,string>) => calls.push('writeHead '+status+' '+headers['Content-Type']),end:(body:string) => calls.push('end '+body),destroy:() => calls.push('destroy')}};};
+ const fresh=fake(false);failResponse(fresh.res);assert.deepEqual(fresh.calls,['writeHead 500 text/plain; charset=utf-8','end '+RETRY_MESSAGE]);
+ const started=fake(true);failResponse(started.res);assert.deepEqual(started.calls,['destroy'],'nothing is appended to a partial body');
 });
 test('portfolio inventory is structurally sound', () => {
  const anchor=/^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -61,6 +68,7 @@ test('portfolio inventory is structurally sound', () => {
  assert.equal(allProjects.length,projectGroups.reduce((sum,group) => sum+group.projects.length,0));
  assert.equal(new Set(allProjects).size,allProjects.length,'no project is listed in two groups');
  for(const group of projectGroups) {assert.ok(group.projects.length>0&&group.title.trim()&&group.summary.trim(),group.id);}
+ assert.deepEqual(allProjects.filter(project => project.highlight).map(project => project.id),['rustdesk'],'the accent border is a look decision; change it with the owner');
  assert.equal(new Set(featuredProjects).size,featuredProjects.length);for(const project of featuredProjects) assert.ok(allProjects.includes(project),project.id+' is featured but not in a group');
  for(const project of allProjects) {
   for(const field of ['name','status','role','tagline','detail'] as const) assert.ok(project[field].trim()===project[field]&&project[field].length>0,project.id+' '+field);

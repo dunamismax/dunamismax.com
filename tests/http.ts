@@ -11,7 +11,7 @@ for(const [path,text] of Object.entries(pageText)) {
  if(path==='/') {check((html.match(/class="project-card__name"/g)??[]).length===6,'featured count');for(const id of ['rustdesk','rivermind-poker','vincent-sawyer','grace-and-footnotes','status','c-from-the-ground-up']) check(html.includes('id="'+id+'"'),'featured '+id);}
  const head=await fetch(base+path,{method:'HEAD'});check(head.status===200&&(await head.text())==='',path+' HEAD');
 }
-for(const path of ['/missing','/.env','/.git/config','/database/schema.sql','/database/baseline-catalog.json','/drizzle/meta/_journal.json','/drizzle/0000_baseline.sql','/src/routes/about/+page.svelte','/src/app.css','/node_modules/pg/package.json','/dist/web/handler.js','/_app/version.json','/storage/drafts/test.txt','/index.php','/js/theme.js','/blog/Invalid','/blog?page=0','/blog?page=no','/blog?page=100001']) {
+for(const path of ['/missing','/.env','/.git/config','/database/schema.sql','/database/baseline-catalog.json','/drizzle/meta/_journal.json','/drizzle/0000_baseline.sql','/src/routes/about/+page.svelte','/src/app.css','/node_modules/pg/package.json','/dist/web/handler.js','/_app/version.json','/storage/drafts/test.txt','/index.php','/js/theme.js','/blog/Invalid','/blog/'+'a'.repeat(181),'/blog?page=0','/blog?page=no','/blog?page=100001']) {
  const res=await fetch(base+path);const html=await res.text();check(res.status===404,path+' private/invalid 404');check(!html.includes('rel="canonical"'),path+' error canonical');check(res.headers.get('x-robots-tag')==='noindex',path+' noindex');
 }
 for(const path of ['/blog','/feed.xml','/blog/synthetic-public-0']) {const res=await fetch(base+path);check(res.status===(outage?503: path==='/blog/synthetic-public-0'&&!populated?404:200),path+' database behavior');if(outage) check(res.headers.get('retry-after')==='60',path+' retry');}
@@ -31,6 +31,11 @@ for(const [path,policy] of Object.entries(cache)) {const res=await fetch(base+pa
 if(populated&&!outage) {
  const page2=await (await fetch(base+'/blog?page=2')).text();check(page2.includes('Page 2 of 3')&&page2.includes('https://dunamismax.com/blog?page=2'),'pagination metadata');
  check((await fetch(base+'/blog?page=4')).status===404,'past last page');
+ // Post titles are headings and dates are machine-readable, on /blog and in Home's latest card.
+ const blog=await (await fetch(base+'/blog')).text();const cards=(blog.match(/class="post-card"/g)??[]).length;
+ check(cards===10&&(blog.match(/<h2 class="post-card__title">/g)??[]).length===cards,'one h2 per post card');check((blog.match(/<h1[ >]/g)??[]).length===1,'/blog heading');
+ check((await (await fetch(base+'/blog/synthetic-public-3')).text()).match(/<h1[ >]/g)?.length===1,'post heading');
+ const latest=/<a href="\/blog\/[^"]+" class="latest-card">[\s\S]*?<\/a>/.exec(await (await fetch(base+'/')).text())?.[0]??'';check(/<time datetime="\d{4}-\d{2}-\d{2}">/.test(latest),'latest card time');
  for(const slug of ['synthetic-draft','synthetic-future']) check((await fetch(base+'/blog/'+slug)).status===404,'private '+slug);
  const feed=await (await fetch(base+'/feed.xml')).text();check((feed.match(/<item>/g)??[]).length===20,'RSS limit');check(!feed.includes('synthetic-draft')&&!feed.includes('synthetic-future'),'RSS privacy');
 }

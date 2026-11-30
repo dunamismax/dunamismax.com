@@ -13,7 +13,7 @@ reads published posts from PostgreSQL, and is self-hosted behind Caddy.
 ## What's on the site
 
 - **Home** with six featured projects and the latest post.
-- **Projects**: fifteen projects in five groups (games and play, websites and
+- **Projects**: thirteen projects in five groups (games and play, websites and
   publishing, apps in development, infrastructure and support, and bots, tools
   and teaching), each with a stable anchor. Every claim is checked against the project's running service and
   repository; the evidence is in [docs/portfolio.md](docs/portfolio.md).

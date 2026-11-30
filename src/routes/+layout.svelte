@@ -47,7 +47,7 @@
     <nav class="primary-nav" aria-label="Primary navigation">
         <a href="/" class="brand-link" aria-label="dunamismax home">
             <span class="brand-mark" aria-hidden="true">DM</span>
-            <span class="brand-word">dunamismax</span>
+            <span>dunamismax</span>
         </a>
         <div class="desktop-nav">
             {#each links as [href, label] (href)}<NavLink {href} {label} {section} />{/each}
@@ -62,7 +62,7 @@
 </main>
 <footer class="site-footer">
     <div class="footer-inner">
-        <div class="footer-brand-block">
+        <div>
             <a href="/" class="footer-brand-link">
                 <span class="brand-mark brand-mark--footer" aria-hidden="true">DM</span>
                 <span>dunamismax</span>

@@ -39,7 +39,13 @@ echo "Staged $release"
 
 step=migrate
 install -d -m 0700 "$dumps"
-(umask 077; runuser -u postgres -- pg_dump --format=custom "$database" > "$dumps/pre-migrate-$commit.dump")
+# Dump under a temporary name and rename on success, so an interrupted dump never sits
+# under the name of a good one.
+dump="$dumps/pre-migrate-$commit.dump"
+rm -f "$dump.tmp"
+(umask 077; runuser -u postgres -- pg_dump --format=custom "$database" > "$dump.tmp")
+mv -f "$dump.tmp" "$dump"
+echo "Pre-migration dump $dump ($(stat -c %s "$dump") bytes)"
 systemd-run --wait --collect --pipe --quiet --unit="$unit-migrate" \
     -p User="$service_user" -p Group="$service_user" \
     -p EnvironmentFile=/etc/web-apps/dunamismax/migration.env \

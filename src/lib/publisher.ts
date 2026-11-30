@@ -5,18 +5,22 @@ import { validatePost, validateSlug, timestamp } from './validation.js';
 import type { EditablePost } from './validation.js';
 export type Fields = Partial<Pick<EditablePost, 'title' | 'excerpt' | 'body'>>;
 class ValidatedOnly extends Error {}
-export async function changePost(db: NodePgDatabase, command: string, slug: string, fields: Fields = {}, at?: string): Promise<EditablePost> {
+// isNew is true only when validate checked a slug that has no row yet, as create would.
+export interface ChangeResult { post: EditablePost; isNew: boolean }
+export async function changePost(db: NodePgDatabase, command: string, slug: string, fields: Fields = {}, at?: string): Promise<ChangeResult> {
   validateSlug(slug);
-  let result: EditablePost | undefined;
+  let result: ChangeResult | undefined;
+  const draft = (): EditablePost => ({slug, title: '', excerpt: '', body: '', status: 'draft', published_at: null, ...fields});
   try {
     await db.transaction(async tx => {
       let post: EditablePost;
       if (command === 'create') {
-        post = {slug, title: '', excerpt: '', body: '', status: 'draft', published_at: null, ...fields};
+        post = draft();
         validatePost(post);
         await tx.insert(posts).values({slug, title: post.title, excerpt: post.excerpt, body: post.body});
       } else {
         const [found] = await tx.select({slug: posts.slug, title: posts.title, excerpt: posts.excerpt, body: posts.body, status: posts.status, published_at: posts.published_at}).from(posts).where(eq(posts.slug, slug)).for('update');
+        if (!found && command === 'validate') { post = draft(); validatePost(post); result = {post, isNew: true}; throw new ValidatedOnly(); }
         if (!found) throw new Error('Post not found. Use list to inspect available slugs.');
         post = {...found, ...fields};
         const dated = command === 'publish' || command === 'schedule';
@@ -29,11 +33,11 @@ export async function changePost(db: NodePgDatabase, command: string, slug: stri
         } else if (command === 'unpublish') post.status = 'draft';
         else if (!['edit','validate'].includes(command)) throw new Error('Invalid command');
         validatePost(post);
-        if (command === 'validate') { result = post; throw new ValidatedOnly(); }
+        if (command === 'validate') { result = {post, isNew: false}; throw new ValidatedOnly(); }
         // Only publish/schedule set the instant, so edits never round-trip stored timestamps.
         await tx.update(posts).set({title: post.title, excerpt: post.excerpt, body: post.body, status: post.status, ...(dated ? {published_at: post.published_at} : {}), updated_at: sql`clock_timestamp()`}).where(eq(posts.slug, slug));
       }
-      result = post;
+      result = {post, isNew: false};
     });
   } catch (error) { if (!(error instanceof ValidatedOnly)) throw error; }
   return result!;

@@ -11,7 +11,7 @@ const HELP = `dunamismax.com publishing (plain text; no HTML or Markdown interpr
 Usage: pnpm run posts COMMAND [SLUG] [options]
   create SLUG --title TEXT --body-file FILE [--excerpt TEXT]
   edit SLUG [--title TEXT] [--body-file FILE] [--excerpt TEXT]
-  validate SLUG [edit options]        Validate without writes
+  validate SLUG [edit options]        Validate without writes; a new slug is checked as create
   list [--limit 50] [--offset 0]      JSON; includes private drafts
   show SLUG                          JSON; includes private fields
   publish SLUG                       Publish now using database time
@@ -56,7 +56,10 @@ async function main() {
         : (await db.select({...getTableColumns(posts), state}).from(posts).where(eq(posts.slug, slug!))).map(row => ({...row, id: String(row.id)}))[0];
       if (!output) throw new Error('Post not found.');
       process.stdout.write(JSON.stringify(output,null,2) + '\n');
-    } else { await changePost(db,command,slug!,fields,values.at); process.stdout.write(`${command === 'validate' ? 'Valid; no changes saved' : command + ' completed'}: ${slug}.\n`); }
+    } else {
+      const { isNew } = await changePost(db,command,slug!,fields,values.at);
+      process.stdout.write(command === 'validate' ? `Valid; no changes saved: ${slug}${isNew ? ' (new slug; create would accept these fields)' : ''}.\n` : `${command} completed: ${slug}.\n`);
+    }
   } finally { await client.end(); }
 }
 main().catch(error => { console.error('Error: ' + safeMessage(error, 'Database operation failed; no credentials or content logged.')); process.exitCode=1; });

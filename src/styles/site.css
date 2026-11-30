@@ -159,13 +159,16 @@ code, kbd, pre, samp { font-family: var(--font-mono); }
   border-radius: var(--radius-sm);
 }
 .desktop-nav a:hover { color: var(--text); background: var(--surface-overlay); text-decoration: none; }
+.desktop-nav a { position: relative; }
 .desktop-nav a.is-current { color: var(--text); font-weight: 600; }
+/* Out of flow, so the current link is as tall as the others and its label stays level. */
 .desktop-nav a.is-current::after {
   content: "";
-  display: block;
+  position: absolute;
+  left: 0.9rem;
+  right: 0.9rem;
+  bottom: 0;
   height: 2px;
-  margin-top: 0.4rem;
-  margin-inline: 0.2rem;
   background: var(--accent);
   border-radius: 2px;
 }
@@ -289,7 +292,7 @@ h1 { font-weight: 700; }
 .hero-actions--inline { margin-top: 1.2rem; }
 
 .stack-row { margin: 1.5rem 0 0; padding: 0; list-style: none; }
-.stack-row, .project-card__stack, .post-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.stack-row, .project-card__stack { display: flex; flex-wrap: wrap; gap: 0.4rem; }
 .stack-chip {
   display: inline-flex;
   align-items: center;
@@ -452,7 +455,7 @@ h1 { font-weight: 700; }
 }
 
 /* ---------- Cards: workflow, nav, projects, posts, contact ---------- */
-.workflow-grid, .nav-card-grid, .contact-grid, .card-list {
+.workflow-grid, .contact-grid, .card-list {
   display: grid;
   gap: 0.9rem;
 }
@@ -465,8 +468,7 @@ h1 { font-weight: 700; }
 .project-card,
 .post-card,
 .contact-card,
-.latest-card,
-.nav-card {
+.latest-card {
   display: grid;
   gap: 0.5rem;
   border: 1px solid var(--border);
@@ -499,21 +501,20 @@ h1 { font-weight: 700; }
 .project-card:hover,
 .post-card:hover,
 .contact-card:hover,
-.latest-card:hover,
-.nav-card:hover {
+.latest-card:hover {
   border-color: var(--accent);
   background: var(--surface-strong);
 }
 
-.post-card, .latest-card, .nav-card { text-decoration: none; }
-.post-card:hover, .latest-card:hover, .nav-card:hover { text-decoration: none; }
+.post-card, .latest-card { text-decoration: none; }
+.post-card:hover, .latest-card:hover { text-decoration: none; }
 
 .latest-card {
   border-left: 3px solid var(--success);
   padding-left: 1rem;
 }
 .latest-card--empty { border-left-color: var(--attention); }
-.latest-card__kicker, .nav-card__title {
+.latest-card__kicker {
   color: var(--accent);
   font-family: var(--font-mono);
   font-size: 0.72rem;
@@ -521,8 +522,6 @@ h1 { font-weight: 700; }
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }
-.nav-card__title { color: var(--text); font-family: var(--font-sans); text-transform: none; letter-spacing: 0; font-size: 1rem; }
-.nav-card__detail { color: var(--text-soft); line-height: 1.55; font-size: 0.92rem; }
 
 .project-card__head, .project-card__foot {
   display: flex;
@@ -588,12 +587,13 @@ h1 { font-weight: 700; }
   font-size: 1.05rem;
   font-weight: 600;
 }
+/* The post title is an h2 for heading navigation; it renders like the span it replaced. */
+h2.post-card__title { margin: 0; line-height: inherit; letter-spacing: inherit; overflow-wrap: inherit; unicode-bidi: normal; }
 .contact-card__value { color: var(--accent); font-family: var(--font-mono); font-size: 0.94rem; }
 .contact-card__value:hover { color: var(--accent-strong); }
 
 .post-detail { max-width: var(--measure); margin-inline: auto; }
 .post-detail__meta { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 0.5rem; }
-.post-tags { margin-top: 0.85rem; }
 
 /* ---------- Prose ---------- */
 .post-body, .prose {
@@ -736,7 +736,7 @@ h1 { font-weight: 700; }
 .skills-grid dt { font-weight: 600; margin-bottom: 0.65rem; }
 .skills-grid dd { margin: 0; color: var(--text-soft); line-height: 1.7; }
 @media (min-width: 560px) {
-  .signal-grid, .nav-card-grid, .workflow-grid, .skills-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .signal-grid, .workflow-grid, .skills-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (min-width: 768px) {
   .desktop-nav { display: flex; }
@@ -752,9 +752,6 @@ h1 { font-weight: 700; }
   .signal-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .workflow-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .footer-columns { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
-@media (max-width: 420px) {
-  .hero-grid { padding-block: 2.5rem 2rem; }
 }
 @media (max-width: 767px) {
   .hero-grid { padding-block: 2.5rem 2rem; gap: 1.5rem; }

@@ -8,8 +8,6 @@
 *.sql.gz
 /*.sql
 /backups/
-/storage/*
-!/storage/.gitkeep
 
 node_modules/
 dist/

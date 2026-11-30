@@ -4,7 +4,7 @@
         <h1 id="about-title">Stephen Sawyer.</h1>
         <p class="lede">Full-stack developer, sysadmin, and the person responsible for keeping the service running.</p>
         <p class="profile-intro">SvelteKit and TypeScript web development, Go and Python on the server, Swift for Apple clients, and practical Ubuntu systems administration. I connect application work with company IT, remote support, and the infrastructure I operate myself.</p>
-        <p class="profile-contact"><a href="mailto:dunamismax@tutamail.com" rel="me">dunamismax@tutamail.com</a></p>
+        <p><a href="mailto:dunamismax@tutamail.com" rel="me">dunamismax@tutamail.com</a></p>
         <div class="hero-actions">
             <a href="/contact" class="button button-primary">Get in touch</a>
             <a href="/projects" class="button button-secondary">Explore my work</a>

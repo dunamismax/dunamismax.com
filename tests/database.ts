@@ -88,6 +88,13 @@ try {
   const shown=JSON.parse(run(['show','cli-lifecycle']).stdout);assert.equal(typeof shown.id,'string');assert.equal(shown.state,'draft');assert.equal(JSON.parse(run(['list','--limit','1']).stdout)[0].slug,'cli-lifecycle');
   const stored=(await publisherClient.query('SELECT * FROM app.posts WHERE slug=$1',['cli-lifecycle'])).rows[0];assert.equal(stored.status,'draft');assert.ok(stored.published_at);assert.equal(stored.excerpt,'Edited');assert.equal(stored.body,'Plain <script> & café 🌲\n\nSecond paragraph.');
   const before=stored.updated_at;assert.equal(run(['validate','cli-lifecycle','--title','Unwritten']).status,0);assert.deepEqual((await publisherClient.query('SELECT updated_at FROM app.posts WHERE slug=$1',['cli-lifecycle'])).rows[0].updated_at,before);
+  // Validate checks a new slug as create would, writes nothing and never echoes the body.
+  const count=async (slug:string) => (await publisherClient.query('SELECT count(*)::int AS n FROM app.posts WHERE slug=$1',[slug])).rows[0].n;
+  cli=run(['validate','cli-new-draft','--title','New draft','--body-file','-']);assert.equal(cli.status,0,cli.stderr);assert.match(cli.stdout,/new slug/);assert.ok(!cli.stdout.includes('Plain <script>'),cli.stdout);assert.equal(await count('cli-new-draft'),0);
+  cli=run(['validate','cli-new-draft','--body-file','-']);assert.notEqual(cli.status,0,'a new slug needs a title, as create does');assert.match(cli.stderr,/Invalid title/);assert.ok(!cli.stderr.includes('Plain <script>'),cli.stderr);assert.equal(await count('cli-new-draft'),0);
+  cli=run(['validate','cli-new-draft','--title','No body']);assert.notEqual(cli.status,0,'a new slug needs a body, as create does');assert.equal(await count('cli-new-draft'),0);
+  cli=run(['validate','cli-lifecycle','--title','Unwritten']);assert.equal(cli.status,0,cli.stderr);assert.doesNotMatch(cli.stdout,/new slug/);
+  assert.equal(run(['validate','cli-lifecycle','--title','']).status!==0,true,'an existing post is still validated with its stored fields');
   for(const args of [['edit','cli-lifecycle'],['edit','cli-lifecycle','--status','published'],['list','--limit','0'],['list','--limit','1','--limit','2'],['schedule','cli-lifecycle','--at','2000-01-01T00:00:00Z'],['edit','missing-post','--title','Missing']]) assert.notEqual(run(args).status,0,args.join(' '));
   // Database errors never echo SQL parameters (post bodies) to the terminal.
   const duplicate=run(['create','cli-lifecycle','--title','duplicate','--body-file','-']);assert.notEqual(duplicate.status,0);assert.ok(!duplicate.stderr.includes('Plain <script>')&&!duplicate.stderr.includes('insert'),duplicate.stderr);

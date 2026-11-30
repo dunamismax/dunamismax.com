@@ -55,7 +55,10 @@ never receive database credentials or post exports.
 1. **Stage**: copies the build to `releases/<commit>.staging`, root-owned and
    read-only to the service account, then renames it into place. An existing
    release directory must be identical to the build or the deploy stops.
-2. **Migrate**: dumps the database to `/var/backups/dunamismax.com/`, runs
+2. **Migrate**: dumps the database to `/var/backups/dunamismax.com/` (written
+   as `pre-migrate-<commit>.dump.tmp` and renamed on success, so a partial dump
+   never carries a good dump's name; nothing on the host expires these files
+   yet, see BUILD.md step 2.6), runs
    `dist/cli/bin/schema.js` as `dunamismax-web` with only `migration.env`
    (`systemd-run`), checks that `drizzle.__drizzle_migrations` has as many rows
    as the release's journal has entries, and runs the privilege report

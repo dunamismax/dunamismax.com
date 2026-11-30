@@ -8,12 +8,12 @@ this file records what is done.
 
 | | |
 | --- | --- |
-| **Current work** | [Phase 2 · Review follow-up](#phase-2--review-follow-up-opened-november-30-2026), opened 2026-11-30 from a code review of `97a2f85`: public copy left stale by M.6 and M.7, small hardening, accessibility and metadata polish, and owner decisions about content. Eighteen steps, none started. Before it: M.7 (two retired game projects removed from the portfolio) is live at `a1be687`. M.6 (five portfolio cards corrected against the live host) is live at `1e324bc`. M.5 (host web-platform contract: pnpm 12.18.0, Node 26.13.1, baseline pins, fix-forward deploy with a candidate check) is live at `f2cb23c`. |
-| **Next step** | 2.1 (internal doc drift) needs no decision. Then the code steps 2.4–2.9 and the presentation steps 2.10–2.12, in any order. 2.2 (stale public copy) matters most and waits on the owner's wording: propose it in one message. 2.3 (footer year) should be settled before January 1, 2027. |
+| **Current work** | [Phase 2 · Review follow-up](#phase-2--review-follow-up-opened-november-30-2026), opened 2026-11-30 from a code review of `97a2f85`. Committed and pushed, not released: 2.1, 2.4, 2.5 and 2.7–2.12, and 2.6's script change (its retention question is open). Before it: M.7 (two retired game projects removed from the portfolio) is live at `a1be687`. M.6 (five portfolio cards corrected against the live host) is live at `1e324bc`. M.5 (host web-platform contract: pnpm 12.18.0, Node 26.13.1, baseline pins, fix-forward deploy with a candidate check) is live at `f2cb23c`. |
+| **Next step** | 2.2 and 2.3 with the owner's wording (a full proposal was sent on 2026-11-30), then a release (2.18); batches (a) and (b) are ready. 2.3 should be settled before January 1, 2027. |
 | **In progress** | Nothing claimed. |
-| **Open items** | Waiting on the owner: wording for the stale copy in 2.2, which takes in the two earlier items (Home says "eight public websites" while the host serves seven public websites and four `noindex` previews, and About lists Alembic; RiverMind's table server is TypeScript now, [portfolio evidence](docs/portfolio.md)); the footer year (2.3); link-preview metadata (2.13, 2.14); the first posts (2.15); Q-3 and Q-4. Unverified: whether anything on the host expires the pre-migration dumps (2.6). |
+| **Open items** | Waiting on the owner: a release of the finished Phase 2 steps (2.18); wording for the stale copy in 2.2, which takes in the two earlier items (Home says "eight public websites" while on 2026-11-30 the host served seven indexed public websites and three `noindex` previews, and About lists Alembic; RiverMind's table server is TypeScript now, [portfolio evidence](docs/portfolio.md)); the footer year (2.3); whether anything should expire the pre-migration dumps (2.6, nothing does today); link-preview metadata (2.13, 2.14); the first posts (2.15); Q-3 and Q-4. |
 | **Live site** | https://dunamismax.com. `/srv/www/dunamismax.com/current` → `a1be687`, `dunamismax` active on `/opt/node-26/bin/node`. Last recorded release: `1e324bc` → `a1be687`, November 27, 2026 at 00:35 UTC ([record](#retired-projects-removed-november-27-2026)). |
-| **`main`** | `97a2f85` (`a1be687` plus its release record) plus the Phase 2 plan, a docs-only commit to this file, pushed to GitHub and Codeberg. |
+| **`main`** | `06ac15a` (`a1be687` plus its release record and the Phase 2 plan), pushed to GitHub and Codeberg, plus the commit with the finished Phase 2 steps (2026-11-30), pushed to both. |
 | **Last updated** | 2026-11-30 |
 
 ## How to use this file
@@ -202,7 +202,7 @@ step carries one tag:
 
 #### Honesty first
 
-- [ ] **2.1 · Fix internal doc drift.** Agent.
+- [x] **2.1 · Fix internal doc drift.** Agent.
   - `README.md:16` says "fifteen projects in five groups"; the inventory has
     thirteen since M.7.
   - `AGENTS.md:342` says `TEST_WEB_PORT` replaces 4322; `deploy/rehearse.sh:8`
@@ -210,6 +210,9 @@ step carries one tag:
   - Done when: both read correctly; a search of README, AGENTS and the
     undated parts of `docs/` for "fifteen" and "4322" finds nothing stale;
     `git diff --check`.
+  - Evidence: the commit after `06ac15a`, not released (2026-11-30). README says thirteen projects;
+    AGENTS.md names 54311. The search finds neither word outside dated records;
+    `git diff --check` clean.
 
 - [ ] **2.2 · Correct the public copy left stale by M.6 and M.7.** Owner gate:
   the wording. The most important step here (priority 1, Honest). No card in
@@ -265,7 +268,7 @@ step carries one tag:
 
 #### Code and deploy hardening
 
-- [ ] **2.4 · Enforce the 180-character slug limit at the HTTP boundary.**
+- [x] **2.4 · Enforce the 180-character slug limit at the HTTP boundary.**
   Agent.
   - `SLUG_PATTERN` has no length limit; only `validateSlug` adds `<= 180`
     (`src/lib/validation.ts:4-5`). `bin/server.ts:23` and
@@ -280,8 +283,14 @@ step carries one tag:
     `isValidSlug`; `tests/http.ts` has `/blog/` plus a 181-character slug in
     its 404 list; the rehearsal passes; `docs/architecture.md` and AGENTS.md
     section 7 name the helper where they name the slug grammar.
+  - Evidence: the commit after `06ac15a`, not released. `isValidSlug` and `SLUG_MAX_LENGTH` in
+    `src/lib/validation.ts`, used by `bin/server.ts`, the post route and
+    `validateSlug`; the unit test covers 180 and 181 characters (plain and
+    hyphenated) and pins that the pattern alone has no limit. `/blog/` plus 181
+    characters is in the 404 list, so it now answers 404 even during the
+    outage pass (it used to reach the database). Rehearsal 202 / 195 / 202.
 
-- [ ] **2.5 · Do not append to a response that has already started.** Agent.
+- [x] **2.5 · Do not append to a response that has already started.** Agent.
   - `bin/server.ts:25-29`: if the handler rejects after headers are sent,
     `res.end('Please try again shortly.')` adds plain text to a partial HTML
     or XML body.
@@ -291,6 +300,11 @@ step carries one tag:
     The HTTP checks cannot trigger this path; say in `Evidence:` how it was
     exercised (for example a unit test of the extracted error handler) or
     that it was not.
+  - Evidence: the commit after `06ac15a`, not released. The handler's failure path is
+    `failResponse` in `src/lib/http.ts` (500 and the message before headers,
+    `destroy()` after). A unit test drives both paths with a fake response; the
+    path was not triggered through the real server, which the HTTP checks
+    cannot do. Gates and rehearsal pass.
 
 - [ ] **2.6 · Write the pre-migration dump atomically, and confirm its
   retention.** Agent for the script; retention belongs to ubuntu-vm-backup.
@@ -311,8 +325,22 @@ step carries one tag:
     record shows the dump under its final name with no `.tmp` left; the
     retention answer is recorded here, and in `docs/production.md` if a rule
     exists.
+  - Done so far (the commit after `06ac15a`, not released): `deploy/deploy.sh` writes
+    `pre-migrate-<commit>.dump.tmp` under the same umask, removes a leftover
+    first, renames it on success and prints the final name and size; `bash -n`
+    and shellcheck pass; `docs/production.md` describes it.
+  - Retention answer (read-only host check, 2026-11-30): nothing expires
+    them. `server-disk-cleanup` prunes only `/root` state directories,
+    `~/web-work` and `~/web-candidates`; `dunamismax-backup` writes
+    `/var/backups/dunamismax` (no `.com`) and its unit can write nowhere else
+    under `/var/backups`; the host contract (`docs/web-platform.md` section 8,
+    step 3) and `docs/BACKUPS.md` name the dump path but no retention. Three
+    dumps of 21,568 bytes, so it is not urgent.
+  - Remaining: the next release record shows the dump under its final name
+    with no `.tmp`; the owner decides in ubuntu-vm-backup whether anything
+    should expire these dumps (raise it there, do not delete by hand).
 
-- [ ] **2.7 · Remove dead files.** Agent.
+- [x] **2.7 · Remove dead files.** Agent.
   - `deploy/strip-caddy-blocks.awk`: nothing in the repository refers to it
     since M.5 moved Caddy updates to `caddy-apply`.
   - `storage/.gitkeep` and `.gitignore:11-12`: nothing reads or writes
@@ -326,8 +354,14 @@ step carries one tag:
     wanted, and validate the result with the host's Caddy binary.
   - Done when: the files are gone and the gates pass, including the shell
     checks.
+  - Evidence: the commit after `06ac15a`, not released. `deploy/strip-caddy-blocks.awk`,
+    `storage/.gitkeep` and the two `.gitignore` lines are gone; a read-only
+    host check found no `storage` in ubuntu-vm-backup's
+    `config/applications.json` or `bin/web-conformance`. `/storage/drafts/test.txt`
+    stays in the 404 list. Gates and shell checks pass. `deploy/Caddyfile` was
+    left alone (optional; it would trigger `caddy-apply`).
 
-- [ ] **2.8 · Let `dunamismax-posts validate` check a post that does not
+- [x] **2.8 · Let `dunamismax-posts validate` check a post that does not
   exist yet.** Agent.
   - `src/lib/publisher.ts:19-20`: `validate` selects the row first and fails
     with "Post not found", so a new draft cannot be checked before `create`.
@@ -338,8 +372,15 @@ step carries one tag:
     input, invalid input, no row created) and on an existing slug (behavior
     unchanged); `docs/content.md` describes it; the rehearsal passes; no post
     body or credential appears in any output.
+  - Evidence: the commit after `06ac15a`, not released. `changePost` returns `{post, isNew}`;
+    `validate` on a missing slug checks the fields as `create` would, writes
+    nothing and the CLI says "new slug". `tests/database.ts` covers a valid new
+    slug, a missing title and a missing body (no row created, no body in
+    stdout or stderr) and an existing slug (unchanged, still validated with its
+    stored fields). `docs/content.md` and the CLI help describe it. Rehearsal
+    passes.
 
-- [ ] **2.9 · Rename the card accent flag.** Agent.
+- [x] **2.9 · Rename the card accent flag.** Agent.
   - `Project.featured` (`src/lib/projects.ts:23`, set only on RustDesk at
     line 134) adds the accent top border through `project-card--featured`.
     `featuredProjects` (line 242) is something else: the six cards on Home.
@@ -348,10 +389,15 @@ step carries one tag:
     about the look; default: unchanged.
   - Done when: the built Home and Projects HTML is byte-identical before and
     after; the unit tests are updated; the gates pass.
+  - Evidence: the commit after `06ac15a`, not released. `Project.highlight`; the unit test pins it
+    to RustDesk alone. The baseline build and the 2.4–2.9 build served from one
+    populated disposable database answered 13 paths (Home, Projects, About,
+    Contact, Blog and page 2, a post, the feed, a 404, robots, manifest,
+    stylesheet, icon) byte for byte the same.
 
 #### Presentation and accessibility
 
-- [ ] **2.10 · Keep the active desktop nav label level with the others.**
+- [x] **2.10 · Keep the active desktop nav label level with the others.**
   Presentation.
   - `src/styles/site.css:162-171`: `.desktop-nav a.is-current::after` is in
     normal flow, so the active link is taller and its label is centered
@@ -364,8 +410,18 @@ step carries one tag:
     schemes, with each page in turn as the current one; the indicator is
     still visible; the header height before and after is noted; browser
     review.
+  - Evidence: the commit after `06ac15a`, not released. `.desktop-nav a { position: relative }` and
+    an absolute `::after` (2 px, inset 0.9 rem, at the link's bottom edge).
+    Headless Chrome against the baseline and new builds, Home, Projects, Blog,
+    About and Contact at 768 and 1440 px in both schemes: before, the current
+    label's text top was 19.58 px and the others 23.77 px (links 43.25 and
+    34.86 px); after, every label is at 19.58 px and every link 34.86 px. The
+    header was 66.63 px on pages with a current link and 58.23 px on Home; it
+    is now 58.23 px on every page. The bar keeps its color and width (within
+    0.03 px). Looked at in the browser pane at 1440 light and 768 dark. 320 and
+    375 px use the mobile nav, which is unchanged.
 
-- [ ] **2.11 · Give blog cards real headings and dates.** Presentation.
+- [x] **2.11 · Give blog cards real headings and dates.** Presentation.
   - `src/routes/blog/+page.svelte:10`: each post title is a
     `<span class="post-card__title">`, so heading navigation skips every
     post. Use `<h2 class="post-card__title">` with a reset in the stylesheet
@@ -377,8 +433,18 @@ step carries one tag:
     `<h1>`; the cards' computed styles are unchanged; the rehearsal passes;
     browser review with posts present (production has none, so use the
     rehearsal data or a local database).
+  - Evidence: the commit after `06ac15a`, not released. `<h2 class="post-card__title">` with a
+    reset (`margin`, `line-height`, `letter-spacing`, `overflow-wrap`,
+    `unicode-bidi`); Home's latest card wraps its date in
+    `<time datetime="YYYY-MM-DD">`. Populated HTTP checks assert ten `<h2>`s
+    for ten cards and one `<h1>` on `/blog`, one `<h1>` on a post, and the
+    `<time>` in the latest card. On the rehearsal data, every computed property
+    and box of the first post title and of the latest card and its spans is
+    identical before and after at 320, 375, 768 and 1440 px in both schemes
+    (box positions compared at 320 and 375 px, where 2.10 does not move the
+    page). Rehearsal passes.
 
-- [ ] **2.12 · Tidy the preserved stylesheet.** Presentation. A deliberate
+- [x] **2.12 · Tidy the preserved stylesheet.** Presentation. A deliberate
   change to a preserved file: prove that nothing renders differently.
   - Unused selectors: `.nav-card`, `.nav-card-grid`, `.nav-card__title`,
     `.nav-card__detail` and `.post-tags` (`src/styles/site.css` lines 292,
@@ -394,6 +460,15 @@ step carries one tag:
     Projects, About, Contact, Blog and the 404 page are identical before and
     after at the four widths in both schemes (the method of the Phase 1
     local record); the compiled `/css/site.css` is smaller; the gates pass.
+  - Evidence: the commit after `06ac15a`, not released. The `.nav-card*` and `.post-tags` selectors
+    and the `max-width: 420px` block are gone; `profile-contact`, `brand-word`
+    and `footer-brand-block` were dropped from the markup (rendering stays).
+    Measured on its own, before 2.10 and 2.11: headless Chrome compared every
+    element's full computed style (and `::before`, `::after`, `::marker`) and
+    box on Home, Projects, About, Contact, Blog (populated) and the 404 page at
+    320, 375, 768 and 1440 px in light and dark: all 48 identical, no
+    horizontal overflow, no `<script>`. `/css/site.css` went from 21,213 to
+    20,823 bytes (20,969 with the 2.10 and 2.11 rules).
 
 #### Metadata
 
@@ -542,6 +617,22 @@ release record below.
 Newest first; keep eight. Date, step IDs, what changed, checks actually run,
 next action.
 
+**2026-11-30 · Phase 2 agent steps built: 2.1, 2.4, 2.5, 2.7–2.12, and
+2.6's script.** Owner asked for the next steps and as much as could be done.
+Doc drift fixed; `isValidSlug` at the boundary; `failResponse` cuts off a
+started response; atomic pre-migration dump; dead files removed; `validate`
+on a new slug; `highlight` flag; level nav labels; `<h2>` post titles and a
+`<time>` in the latest card; stylesheet tidied. Read-only host checks: nothing
+expires the pre-migration dumps; nothing expects `storage/`; seven indexed
+public websites and three `noindex` previews. Checks run: `make verify` on the
+Mac (check 0/0, db:check, 11 unit tests, build, rehearsal 202 / 195 / 202
+HTTP, `bash -n`, shellcheck, `git diff --check`) and `pnpm audit` (no known
+vulnerabilities); byte comparison and headless-Chrome computed-style
+comparisons against the baseline build on a populated disposable database,
+plus a look in the browser pane. Committed and pushed with the owner's approval; not released. Not done: 2.2 and
+2.3 wording (proposed to the owner), the release. Next action: apply the
+approved 2.2 and 2.3 wording, then release (2.18).
+
 **2026-11-30 · Phase 2 opened from a code review (plan only).** The owner
 asked for the findings of a review of `97a2f85` to be double-checked and
 written here as steps. Every finding was confirmed against the code; the
@@ -648,12 +739,6 @@ conventions, gates, deployment, security, toolchain and pitfalls. README
 describes the site as it is now. A read-only check found production on
 `fb9ea59` with no release record (M.1). Docs only: `git diff --check`; no code
 changed. Next action: M.1.
-
-**2026-11-20 · Portfolio commits after the refresh release (from git
-history).** `fb9ea59` renamed the deployment paths and unit to the current
-host names (`/etc/web-apps`, `dunamismax.service`) and is live; `3605c15`
-updated a since-retired project card and is not deployed. Checks for both were not
-recorded here. Next action: M.1, then M.2 with the owner.
 
 ---
 

@@ -4,7 +4,7 @@
 </script>
 
 <li>
-    <article class={project.featured ? 'project-card project-card--featured' : 'project-card'} id={project.id}>
+    <article class={project.highlight ? 'project-card project-card--featured' : 'project-card'} id={project.id}>
         <div class="project-card__head">
             <h3 class="project-card__name">{project.name}</h3>
             <span class={'project-status project-status--' + project.tone}>{project.status}</span>
