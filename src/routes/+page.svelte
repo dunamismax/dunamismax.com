@@ -14,7 +14,7 @@
             <p class="eyebrow">Stephen Sawyer · dunamismax</p>
             <h1 id="home-title">I build the software.<br>I run the servers.</h1>
             <p class="lede lede--strong">I’m Stephen Sawyer: a full-stack developer and hands-on sysadmin. I build web applications with SvelteKit, TypeScript, and PostgreSQL, and reach for Python and Swift when a project calls for a poker AI or an iPhone app.</p>
-            <p class="lede">Everything I ship runs on Ubuntu infrastructure I operate myself: eight public websites, a multiplayer game server, company-wide RustDesk support, monitoring, and encrypted backups. I take responsibility for the code and for the service people actually use.</p>
+            <p class="lede">Everything I ship runs on Ubuntu infrastructure I operate myself: seven public websites, three development previews, a live poker table server, company-wide RustDesk support, monitoring, and encrypted backups. I take responsibility for the code and for the service people actually use.</p>
             <div class="hero-actions">
                 <a href="/projects" class="button button-primary">View projects</a>
                 <a href="/about" class="button button-secondary">Experience &amp; skills</a>
@@ -23,7 +23,6 @@
                 <li class="stack-chip stack-chip--strong">SvelteKit</li>
                 <li class="stack-chip stack-chip--strong">TypeScript</li>
                 <li class="stack-chip stack-chip--strong">PostgreSQL</li>
-                <li class="stack-chip stack-chip--strong">Go</li>
                 <li class="stack-chip stack-chip--strong">Python</li>
                 <li class="stack-chip">Swift</li>
                 <li class="stack-chip">Tailwind CSS</li>
@@ -114,7 +113,7 @@
                 <p class="eyebrow">Get in touch</p>
                 <h2 id="contact-title">Let’s talk about the work.</h2>
             </div>
-            <p>Web applications, game servers, self-hosted services, automation, or systems administration. Start with the problem you need to solve.</p>
+            <p>Web applications, self-hosted services, automation, or systems administration. Start with the problem you need to solve.</p>
         </div>
         <div class="hero-actions">
             <a href="/contact" class="button button-primary">Contact Stephen</a>

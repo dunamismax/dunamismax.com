@@ -208,7 +208,7 @@ export const projectGroups: readonly ProjectGroup[] = [
   {
     id: 'group-games',
     title: 'Games & play',
-    summary: 'Game projects with real servers behind them: a poker site with a live table server and bots trained by poker AI that you can sit down against.',
+    summary: 'A poker site with a live table server and bots trained by poker AI that you can sit down against.',
     projects: [rivermind],
   },
   {

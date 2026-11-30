@@ -252,6 +252,17 @@ step carries one tag:
     `src/` for "Go and Python", "game servers", "eight public" and "Alembic"
     finds only what the owner chose to keep; the gates pass; a release serves
     it, and its public check reads the live pages, the manifest and the feed.
+  - Done so far (2026-11-30): the owner approved the proposed wording as
+    suggested. Site description (meta, Open Graph, manifest, feed), Blog lede,
+    footer, Home ("seven public websites, three development previews, a live
+    poker table server"; no Go chip), About (no Go-on-the-server claim, the
+    poker table server, no Alembic) and the Games & play summary changed. Go
+    stays in About's language list: the owner's skill, not a project claim,
+    and the proposal left it unchanged. Dated entry in `docs/portfolio.md`.
+    `tests/http.ts` pins the new Home text, the manifest and feed
+    descriptions, and the absence of "game servers", "Go and Python", "eight
+    public" and "Alembic" on every page. `make verify`: 212 / 204 / 212 HTTP.
+  - Remaining: the release and its public check.
 
 - [ ] **2.3 · Make the footer year agree on every page.** Owner gate: the
   wording. Settle it before January 1, 2027.
@@ -265,6 +276,13 @@ step carries one tag:
   - Done when: every page renders the same line whatever the date; if the
     wording changed, the owner approved it; the footer passes the browser
     review.
+  - Done so far (2026-11-30): owner-approved "© Stephen Sawyer." on every
+    page; `tests/http.ts` pins it on Home, About, Projects and Contact.
+    Headless Chrome on Home, Projects, About, Contact, Blog and the 404 page
+    at 320, 375, 768 and 1440 px in both schemes: footer text identical
+    everywhere, no horizontal overflow, no `<script>` (only the off-screen
+    skip link and nav link the baseline also has).
+  - Remaining: the release.
 
 #### Code and deploy hardening
 

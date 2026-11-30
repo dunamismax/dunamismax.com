@@ -3,7 +3,7 @@
         <p class="eyebrow">Professional profile · dunamismax</p>
         <h1 id="about-title">Stephen Sawyer.</h1>
         <p class="lede">Full-stack developer, sysadmin, and the person responsible for keeping the service running.</p>
-        <p class="profile-intro">SvelteKit and TypeScript web development, Go and Python on the server, Swift for Apple clients, and practical Ubuntu systems administration. I connect application work with company IT, remote support, and the infrastructure I operate myself.</p>
+        <p class="profile-intro">SvelteKit and TypeScript web development, Python for automation and bot training, Swift for Apple clients, and practical Ubuntu systems administration. I connect application work with company IT, remote support, and the infrastructure I operate myself.</p>
         <p><a href="mailto:dunamismax@tutamail.com" rel="me">dunamismax@tutamail.com</a></p>
         <div class="hero-actions">
             <a href="/contact" class="button button-primary">Get in touch</a>
@@ -61,8 +61,8 @@
         <dl class="skills-grid">
             <div><dt>Web applications</dt><dd>SvelteKit 3, Svelte 5, strict TypeScript, Tailwind CSS 4, PostgreSQL 18, Drizzle ORM, Better Auth, semantic HTML, and accessible, script-free server rendering.</dd></div>
             <div><dt>Languages</dt><dd>TypeScript, Go, Python, Swift, SQL, C, and Bash.</dd></div>
-            <div><dt>Games &amp; realtime</dt><dd>Authoritative game servers over WebSockets, fuzz-tested game engines, and MCCFR poker training.</dd></div>
-            <div><dt>Python &amp; automation</dt><dd>uv, Ruff, pytest, Alembic, discord.py, httpx, the Scryfall and Cloudflare APIs, and QuickBooks reconciliation tooling.</dd></div>
+            <div><dt>Games &amp; realtime</dt><dd>A WebSocket poker table server, a fuzz-tested no-limit engine, and MCCFR poker training.</dd></div>
+            <div><dt>Python &amp; automation</dt><dd>uv, Ruff, pytest, discord.py, httpx, the Scryfall and Cloudflare APIs, and QuickBooks reconciliation tooling.</dd></div>
             <div><dt>Apple platforms</dt><dd>Swift 6, SwiftUI, and Xcode for iPhone and iPad clients that share HTTPS APIs with the web apps.</dd></div>
             <div><dt>Hosting &amp; operations</dt><dd>Ubuntu, Caddy, Node.js, systemd services and timers, Docker, Git with GitHub and Codeberg mirrors, GitHub Actions, and immutable, versioned releases.</dd></div>
             <div><dt>Security &amp; recovery</dt><dd>Least-privilege service and database accounts, Tailscale, fail2ban, Lynis, strict CSP headers, age-encrypted backups, and isolated restore checks.</dd></div>
@@ -77,7 +77,7 @@
             <h2 id="approach-title">Keep it understandable.</h2>
         </div>
         <article class="prose">
-            <p><strong>Choose simple tools deliberately.</strong> I standardize on one web stack and reach for Go, Python, or Swift only when a project needs them. I prefer readable TypeScript, explicit schemas, and pages that work without scripts. Dependencies need to justify their ongoing maintenance cost.</p>
+            <p><strong>Choose simple tools deliberately.</strong> I standardize on one web stack and reach for Python or Swift only when a project needs them. I prefer readable TypeScript, explicit schemas, and pages that work without scripts. Dependencies need to justify their ongoing maintenance cost.</p>
             <p><strong>Make security part of the design.</strong> Parameterized queries, escaped output, separate publishing and read-only database roles, and credentials outside the release directory give each component a clear boundary.</p>
             <p><strong>Plan in writing, then own the operating work.</strong> Each project carries its build plan and decision records in the repository. Shipping includes deployment, monitoring, backups, and recovery documentation; I want to understand how a service behaves and how to put it back together.</p>
             <p><strong>Be precise about what is ready.</strong> A working demo, a running service, and a verified recovery are different milestones. I describe the work according to what has actually been done.</p>

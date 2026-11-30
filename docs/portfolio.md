@@ -6,6 +6,26 @@ HTTPS response before changing a status, stack or description, and record the
 evidence here. Sections below are dated; older ones are history, not the
 current state.
 
+## November 30, 2026 copy correction
+
+Owner-approved wording (BUILD step 2.2). No card in `src/lib/projects.ts`
+lists Go, and the only game project is RiverMind Poker, whose table server is
+TypeScript inside its SvelteKit service with bots trained in Python (November
+21 review below). The site description (meta, Open Graph, manifest and feed),
+the Blog lede, the footer, Home, About and the Games & play summary now say "a
+poker table server" instead of "Go and Python game servers", Go is no longer a
+primary stack chip on Home, and About no longer lists Alembic. Go stays in
+About's language list as the owner's own skill, not a claim about current
+projects.
+
+Home's count was rechecked from outside the server on November 30, 2026:
+seven sites answer 200 with no `noindex` (cfromthegroundup.com,
+dunamismax.com, graceandfootnotes.com, rivermindpoker.com,
+status.dunamismax.com, vincentsawyer.org, xrayservice.net) and three are
+`noindex` previews (daybyword.com, demo.xrayservice.net, fieldcadence.app);
+data.xrayservice.net answers 404 with `noindex` and is not a website. Home
+now says "seven public websites, three development previews".
+
 ## November 27, 2026 change
 
 The owner retired two game projects and took them off the host. Their cards,

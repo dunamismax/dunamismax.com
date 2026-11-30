@@ -67,7 +67,7 @@
                 <span class="brand-mark brand-mark--footer" aria-hidden="true">DM</span>
                 <span>dunamismax</span>
             </a>
-            <p class="footer-copy">Stephen Sawyer · Web applications, game servers, company remote support, and systems administration. SvelteKit, TypeScript, PostgreSQL, Go, Python, Swift, and the Ubuntu infrastructure I operate myself.</p>
+            <p class="footer-copy">Stephen Sawyer · Web applications, a poker table server, company remote support, and systems administration. SvelteKit, TypeScript, PostgreSQL, Python, Swift, and the Ubuntu infrastructure I operate myself.</p>
         </div>
         <nav class="footer-columns" aria-label="Footer">
             <div class="footer-column">
@@ -94,7 +94,7 @@
     </div>
     <div class="footer-meta">
         <div class="footer-meta__inner">
-            <p>&copy; {new Date().getUTCFullYear()} Stephen Sawyer.</p>
+            <p>&copy; Stephen Sawyer.</p>
             <p class="footer-meta__claim">SvelteKit · TypeScript · Tailwind CSS · PostgreSQL · Served behind Caddy</p>
         </div>
     </div>
