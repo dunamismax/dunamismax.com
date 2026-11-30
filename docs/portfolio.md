@@ -6,6 +6,102 @@ HTTPS response before changing a status, stack or description, and record the
 evidence here. Sections below are dated; older ones are history, not the
 current state.
 
+## November 30, 2026 additions: four cards, the site count and the résumé
+
+The owner asked for every project in his GitHub folder to be on the site, for
+a new résumé, and said his personal contact details may be published. Each
+addition was checked on November 30, 2026 against the repository's README and
+BUILD.md, the public HTTPS response from outside the server, and, for what
+runs on the host, a read-only look at `ubuntu-vm` (18:03 UTC: twenty running
+application services, none failed).
+
+- **Redemption Paid in Full** (`RJ-Website`, private): https://redemptionpaidinfull.org
+  answers 200 with no `noindex`. Its README and BUILD.md say it has been live
+  since October 13, 2026, with a home page, 33 photos and a 404 page, as plain
+  HTML, one stylesheet and one script, edited by the group's leader in his
+  hosting account, with photo metadata stripped. It runs on the group's shared
+  hosting, not on the owner's server, and the card says so. It takes Dunamis
+  Status's place among Home's six featured cards as the client website.
+- **HollerKey** (`hollerkey`, public): https://hollerkey.com answers 200 with no
+  `noindex`, from `hollerkey-web.service` on the host. Its README says Phase 0
+  is done, the site is a placeholder and "nobody can talk on it yet", and that
+  it ports RiverMind Poker's SFrame-under-MLS table voice. The card says in
+  development and repeats those limits.
+- **go-web-server** (`go-web-server`, public): the repository answers 200;
+  release 5.0.0 is dated November 22, 2026. The card repeats the README's
+  stack table. GitHub shows 66 stars, second to C From The Ground Up's 177
+  among the public repositories.
+- **Imaging Services office automation** (`imagingservices_work`, private):
+  its BUILD.md says in daily use since November 11, 2026, 30 commands and 360
+  tests, and its README says what the agents do and what waits for approval.
+  The card describes it in general terms and names no customer, price or
+  address.
+- **Not added**: `toolworks` (its README says it holds no tools),
+  `imagingservices_marketing` (no commits), `dunamismax` (the profile README),
+  and `xrayservice` and `imagingservices`, which the RustDesk remote support
+  and Imaging Services website cards already cover.
+- **Site count**: from outside the server, eight sites answer 200 with no
+  `noindex` (cfromthegroundup.com, dunamismax.com, graceandfootnotes.com,
+  hollerkey.com, rivermindpoker.com, status.dunamismax.com, vincentsawyer.org,
+  xrayservice.net) and three are `noindex` previews (daybyword.com,
+  demo.xrayservice.net, fieldcadence.app). Home now says "eight public
+  websites, three development previews", and no longer says everything shown
+  runs on the owner's server, because the Redemption site does not.
+- **The résumé** (`resume/resume.html`, published as `/resume.pdf`): the
+  employers, titles, dates and the figures for the earlier roles are from the
+  owner's previous résumé. The IT Director entry adds work recorded above and
+  in the cards (the office automation, RustDesk, the replacement website) and
+  the `imagingservices_work` README's statement that HubSpot was retired into
+  QuickBooks. The projects section repeats the cards, plus: "nineteen DNS
+  records across eight zones" from `xrayservice` BUILD.md's **Now**, and "more
+  than 1,600 sermon recordings from 1991 to 2026, about 1,370 sermon notes, and
+  42 courses" from the `vincentsawyer.org` README. "Eleven years" is March 2015
+  to November 2026. The older résumé's project list, its React, Elixir and
+  Hono skills and its "15+ open-source projects" were left out: those
+  repositories are no longer public (ten are), and the site's reviewed stack
+  replaced them. Sawyer Visual Media and the FAA Part 107 line are carried
+  over from the previous résumé as the owner's statement.
+
+## November 30, 2026 services, pricing and résumé copy
+
+The owner asked for the site to be redesigned and recentred on his services
+(BUILD Phase 3). No project card's status, stack or description changed; only
+this site's own card says what the site now holds. What the new copy claims,
+and what it rests on:
+
+- **The offer** is the owner's statement of November 30, 2026 (BUILD D-10):
+  $100 to design and build the initial website, including the customer's
+  feedback and tweaks until it is how they want it; $10 a month after that to
+  host it on the owner's own server; a domain name included in the $100 when
+  it is available and costs $15 or less; other development work of any kind
+  by estimate. `src/lib/services.ts` holds the figures. The copy adds no
+  turnaround, page limit, refund, renewal or uptime term, and does not call
+  estimates free, because the owner stated none of those.
+- **Hosting details** on Services ("HTTPS on your own domain name",
+  "Monitored, with nightly encrypted backups", "the same server that runs
+  this site") describe the shared host as the cards below already record it:
+  Caddy issues certificates for every site, Dunamis Status checks website
+  health every five minutes, and the nightly age-encrypted host backup
+  archives every site. They are written as what a hosted customer site would
+  get; no customer site is cited as evidence, and the owner should confirm
+  them before release (BUILD 3.4).
+- **Examples** on Services link only to existing cards (Dunamis Status, the
+  Imaging Services demo, Dynamic DNS automation, MTG Card Bot, RiverMind
+  Poker, the apps in development, Server backup & recovery, RustDesk remote
+  support) and repeat what those cards say.
+- **Work history** on About (`src/lib/resume.ts`) is from the owner's résumé,
+  supplied in the session: five roles from March 2015 to the present, with
+  the employers, titles, dates and figures as the résumé gives them (the
+  20-minute installation, 200 hours a year, 95% first-visit resolution, 50,000
+  miles, 30 calls a day). "More than ten years" is March 2015 to November 2026. The
+  résumé's phone numbers, personal email address and location were left out at
+  first; the owner then said they may be published (section above).
+  Its project list and skills table predate the November reviews below (they
+  name React, Elixir, Hono and projects that are not in the portfolio), so
+  the site keeps its own reviewed skills and project copy instead.
+- Home keeps "seven public websites, three development previews" from the
+  recheck below.
+
 ## November 30, 2026 copy correction
 
 Owner-approved wording (BUILD step 2.2). No card in `src/lib/projects.ts`

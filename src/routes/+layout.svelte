@@ -2,6 +2,7 @@
     import type { Snippet } from 'svelte';
     import { page } from '$app/state';
     import NavLink from '#lib/components/NavLink.svelte';
+    import { mailto, pricing, usd } from '#lib/services.ts';
     import type { LayoutProps } from './$types';
     let { data, children }: LayoutProps & { children: Snippet } = $props();
     const { origin, production, cssVersion } = $derived(data.site);
@@ -14,14 +15,14 @@
     const pathname = $derived(page.url.pathname);
     const section = $derived(pathname.startsWith('/blog') ? '/blog' : pathname);
     const noindex = $derived(status !== 200 || !production);
-    const links = [['/projects', 'Projects'], ['/blog', 'Blog'], ['/about', 'About'], ['/contact', 'Contact']] as const;
+    const links = [['/services', 'Services'], ['/projects', 'Work'], ['/about', 'About'], ['/blog', 'Blog'], ['/contact', 'Contact']] as const;
 </script>
 
 <svelte:head>
     <title>{fullTitle}</title>
     <meta name="description" content={description}>
-    <meta name="theme-color" content="#0d1117" media="(prefers-color-scheme: dark)">
-    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0d0f13" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#faf8f3" media="(prefers-color-scheme: light)">
     <meta name="color-scheme" content="dark light">
     <meta name="application-name" content="dunamismax">
     {#if noindex}<meta name="robots" content="noindex">{/if}
@@ -52,6 +53,7 @@
         <div class="desktop-nav">
             {#each links as [href, label] (href)}<NavLink {href} {label} {section} />{/each}
         </div>
+        <a href="/contact" class="button button-primary button-small nav-cta">Start a project</a>
     </nav>
     <nav class="mobile-nav" aria-label="Section navigation">
         {#each links as [href, label] (href)}<NavLink {href} {label} {section} />{/each}
@@ -67,15 +69,16 @@
                 <span class="brand-mark brand-mark--footer" aria-hidden="true">DM</span>
                 <span>dunamismax</span>
             </a>
-            <p class="footer-copy">Stephen Sawyer · Web applications, a poker table server, company remote support, and systems administration. SvelteKit, TypeScript, PostgreSQL, Python, Swift, and the Ubuntu infrastructure I operate myself.</p>
+            <p class="footer-copy">Stephen Sawyer · Web design, development, and hosting. Websites for {usd(pricing.build)} to build and {usd(pricing.hosting)} a month to host, custom software and IT work by estimate, all on Ubuntu infrastructure I operate myself.</p>
         </div>
         <nav class="footer-columns" aria-label="Footer">
             <div class="footer-column">
                 <p class="footer-column__title">Site</p>
                 <a href="/">Home</a>
-                <a href="/projects">Projects</a>
-                <a href="/blog">Blog</a>
+                <a href="/services">Services</a>
+                <a href="/projects">Work</a>
                 <a href="/about">About</a>
+                <a href="/blog">Blog</a>
                 <a href="/contact">Contact</a>
             </div>
             <div class="footer-column">
@@ -87,7 +90,7 @@
             </div>
             <div class="footer-column">
                 <p class="footer-column__title">Elsewhere</p>
-                <a href="mailto:dunamismax@tutamail.com" rel="me">Email</a>
+                <a href={mailto} rel="me">Email</a>
                 <a href="https://www.reddit.com/user/DunamisMax/" rel="noopener noreferrer me" target="_blank">Reddit</a>
             </div>
         </nav>

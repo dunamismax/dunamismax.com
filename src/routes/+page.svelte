@@ -1,7 +1,10 @@
 <script lang="ts">
     import ProjectCard from '#lib/components/ProjectCard.svelte';
     import LatestCard from '#lib/components/LatestCard.svelte';
+    import Icon from '#lib/components/Icon.svelte';
+    import CallToAction from '#lib/components/CallToAction.svelte';
     import { featuredProjects, allProjects } from '#lib/projects.js';
+    import { email, mailto, pricing, usd } from '#lib/services.ts';
     import type { PageProps } from './$types';
     let { data }: PageProps = $props();
     const { latest, postCount } = $derived(data);
@@ -11,14 +14,118 @@
     <div class="hero-background" aria-hidden="true"></div>
     <div class="section-inner hero-grid">
         <div class="hero-copy">
-            <p class="eyebrow">Stephen Sawyer · dunamismax</p>
-            <h1 id="home-title">I build the software.<br>I run the servers.</h1>
-            <p class="lede lede--strong">I’m Stephen Sawyer: a full-stack developer and hands-on sysadmin. I build web applications with SvelteKit, TypeScript, and PostgreSQL, and reach for Python and Swift when a project calls for a poker AI or an iPhone app.</p>
-            <p class="lede">Everything I ship runs on Ubuntu infrastructure I operate myself: seven public websites, three development previews, a live poker table server, company-wide RustDesk support, monitoring, and encrypted backups. I take responsibility for the code and for the service people actually use.</p>
+            <p class="eyebrow">Websites · Software · Hosting</p>
+            <h1 id="home-title">Your website, designed, built, and hosted <span class="accent-text">by one person.</span></h1>
+            <p class="lede lede--strong">I’m Stephen Sawyer. I design and build websites by hand, then host them on my own server. A new site is {usd(pricing.build)} to build and {usd(pricing.hosting)} a month to host, with a domain name included.</p>
+            <p class="lede">I also take on custom work of any kind: web applications, automation, bots, apps, servers, and IT. Tell me what you need and I’ll send you an estimate.</p>
             <div class="hero-actions">
-                <a href="/projects" class="button button-primary">View projects</a>
-                <a href="/about" class="button button-secondary">Experience &amp; skills</a>
+                <a href="/services" class="button button-primary">See pricing</a>
+                <a href="/projects" class="button button-secondary">View my work</a>
             </div>
+            <p class="fine-print">Or email me at <a href={mailto} rel="me">{email}</a>.</p>
+        </div>
+        <aside class="hero-aside" aria-labelledby="offer-title">
+            <div class="offer-card">
+                <div class="offer-card__head">
+                    <h2 class="offer-card__title" id="offer-title">The website package</h2>
+                    <span class="tag">Flat price</span>
+                </div>
+                <dl class="offer-card__prices">
+                    <div><dt>Design &amp; build</dt><dd><span class="price">{usd(pricing.build)}</span> <span class="price-unit">one time</span></dd></div>
+                    <div><dt>Hosting</dt><dd><span class="price">{usd(pricing.hosting)}</span> <span class="price-unit">a month</span></dd></div>
+                    <div><dt>Domain name</dt><dd><span class="price price--word">Included</span><span class="price-unit">*</span></dd></div>
+                </dl>
+                <div class="offer-card__body">
+                    <ul class="check-list">
+                        <li>Designed and built for you, start to finish</li>
+                        <li>Your feedback and tweaks until it’s exactly how you want it</li>
+                        <li>Hosted on my own server, with HTTPS</li>
+                    </ul>
+                    <a href="/services#website" class="button button-primary button-block">See what’s included</a>
+                    <p class="offer-card__note">* The domain name must be available and cost {usd(pricing.domainLimit)} or less.</p>
+                </div>
+            </div>
+        </aside>
+    </div>
+</section>
+<section class="signal-bar" aria-label="At a glance">
+    <div class="section-inner">
+        <dl class="signal-grid">
+            <div class="signal-card"><dt>Online now</dt><dd>Eight public websites</dd></div>
+            <div class="signal-card"><dt>Portfolio</dt><dd>{allProjects.length} projects &amp; services</dd></div>
+            <div class="signal-card"><dt>Experience</dt><dd>Eleven years in IT</dd></div>
+            <div class="signal-card"><dt>Hosting</dt><dd>A server I run myself</dd></div>
+        </dl>
+    </div>
+</section>
+<section class="page-section" aria-labelledby="services-title">
+    <div class="section-inner">
+        <div class="section-heading">
+            <p class="eyebrow">What I do</p>
+            <h2 id="services-title">Three ways I can help.</h2>
+            <p>A flat price for a website, and an estimate for everything else. One person does the work, and you talk to that person.</p>
+        </div>
+        <div class="service-grid">
+            <article class="service-card">
+                <span class="icon-badge"><Icon name="window" /></span>
+                <h3>Websites</h3>
+                <p>A clean, fast website for your business, church, or project, built around what you need it to say and tweaked until you’re happy with it.</p>
+                <p class="service-card__price">{usd(pricing.build)} to build · {usd(pricing.hosting)} a month to host</p>
+                <a href="/services#website" class="section-link">Website pricing</a>
+            </article>
+            <article class="service-card">
+                <span class="icon-badge"><Icon name="code" /></span>
+                <h3>Custom software</h3>
+                <p>Web applications, databases, automation, bots, and iPhone apps. If a website isn’t the right shape for the job, I’ll build what is.</p>
+                <p class="service-card__price">By estimate</p>
+                <a href="/services#custom" class="section-link">Custom projects</a>
+            </article>
+            <article class="service-card">
+                <span class="icon-badge"><Icon name="server" /></span>
+                <h3>Self-hosting &amp; IT</h3>
+                <p>Servers, self-hosted services, backups, monitoring, and remote support, set up carefully and kept running.</p>
+                <p class="service-card__price">By estimate</p>
+                <a href="/services#hosting" class="section-link">Hosting &amp; IT work</a>
+            </article>
+        </div>
+    </div>
+</section>
+<section class="page-section page-section--quiet" aria-labelledby="process-title">
+    <div class="section-inner">
+        <div class="section-heading">
+            <p class="eyebrow">How it works</p>
+            <h2 id="process-title">From first email to live website.</h2>
+        </div>
+        <ol class="step-list">
+            <li><h3>Tell me what you need</h3><p>Email me what the site is for, the pages you have in mind, and the domain name you’d like.</p></li>
+            <li><h3>I build it</h3><p>I design and build the site, then show it to you so you can look it over.</p></li>
+            <li><h3>You give feedback</h3><p>Tell me what to change. I keep making tweaks until it’s exactly how you want it.</p></li>
+            <li><h3>It goes live</h3><p>Your site goes live on your domain, and I host it on my server for {usd(pricing.hosting)} a month.</p></li>
+        </ol>
+    </div>
+</section>
+<section class="page-section" aria-labelledby="featured-title">
+    <div class="section-inner">
+        <div class="section-heading section-heading--split">
+            <div>
+                <p class="eyebrow">Selected work</p>
+                <h2 id="featured-title">Live work you can click through.</h2>
+            </div>
+            <p>Everything here is work I built, and most of it runs on my own server. Open the sites, use them, and judge the work for yourself.</p>
+        </div>
+        <ul class="card-list card-list--projects">
+            {#each featuredProjects as project (project.id)}<ProjectCard {project} />{/each}
+        </ul>
+        <p class="section-foot"><a href="/projects" class="section-link">See all {allProjects.length} projects by area of work</a></p>
+    </div>
+</section>
+<section class="page-section" aria-labelledby="profile-title">
+    <div class="section-inner split-grid">
+        <div>
+            <p class="eyebrow">Who you’ll work with</p>
+            <h2 id="profile-title">One person, from the design to the server.</h2>
+            <p class="split-grid__text">I’m an IT director and full-stack developer with eleven years in IT support, medical imaging systems, VoIP, and web development. I build with SvelteKit, TypeScript, and PostgreSQL, and reach for Python and Swift when a project calls for them.</p>
+            <p class="split-grid__text">On Ubuntu infrastructure I operate myself, I run eight public websites, three development previews, a live poker table server, company-wide RustDesk support, monitoring, and encrypted backups.</p>
             <ul class="stack-row" aria-label="Primary stack">
                 <li class="stack-chip stack-chip--strong">SvelteKit</li>
                 <li class="stack-chip stack-chip--strong">TypeScript</li>
@@ -31,93 +138,14 @@
                 <li class="stack-chip">Caddy</li>
                 <li class="stack-chip">Docker</li>
             </ul>
-            <p class="fine-print">Code lives on <a href="https://github.com/dunamismax" rel="noopener noreferrer me" target="_blank">GitHub</a> and mirrors to <a href="https://codeberg.org/dunamismax" rel="noopener noreferrer me" target="_blank">Codeberg</a>.</p>
+            <div class="hero-actions">
+                <a href="/about" class="button button-secondary">Read my résumé</a>
+            </div>
         </div>
-        <aside class="hero-aside" aria-label="Infrastructure I operate">
-            <section class="system-panel" aria-label="Self-hosted infrastructure">
-                <div class="system-panel__header">
-                    <span class="system-panel__label">On my server</span>
-                    <span class="status-dot">Self-hosted</span>
-                </div>
-                <dl class="system-panel__rows">
-                    <div>
-                        <dt>Web applications</dt>
-                        <dd>SvelteKit apps on Node behind Caddy, with separate service accounts and least-privilege PostgreSQL 18 roles.</dd>
-                    </div>
-                    <div>
-                        <dt>Long-running services</dt>
-                        <dd>A poker table server, a Discord bot, and the company’s RustDesk server and relay.</dd>
-                    </div>
-                    <div>
-                        <dt>Operations</dt>
-                        <dd>Five-minute monitoring, scheduled DNS updates, nightly age-encrypted backups, and immutable release directories.</dd>
-                    </div>
-                </dl>
-                <p class="system-panel__link"><a href="/projects#group-infrastructure">See the infrastructure work <span aria-hidden="true">→</span></a></p>
-            </section>
+        <aside class="hero-aside" aria-label="From the blog">
 <LatestCard {latest} {postCount} />
+            <p class="fine-print">Code lives on <a href="https://github.com/dunamismax" rel="noopener noreferrer me" target="_blank">GitHub</a> and mirrors to <a href="https://codeberg.org/dunamismax" rel="noopener noreferrer me" target="_blank">Codeberg</a>.</p>
         </aside>
     </div>
 </section>
-<section class="signal-bar" aria-label="At a glance">
-    <div class="section-inner">
-        <div class="signal-grid">
-            <article class="signal-card"><p>Stack</p><strong>SvelteKit, TypeScript, PostgreSQL, Python</strong></article>
-            <article class="signal-card"><p>Portfolio</p><strong>{allProjects.length} projects &amp; services</strong></article>
-            <article class="signal-card"><p>Writing</p><strong>{postCount === null ? 'Notes on the blog' : postCount === 1 ? '1 published note' : `${postCount} published notes`}</strong></article>
-            <article class="signal-card"><p>Responsibility</p><strong>First commit through operations</strong></article>
-        </div>
-    </div>
-</section>
-<section class="page-section page-section--tight" aria-label="How I work">
-    <div class="section-inner">
-        <div class="workflow-grid">
-            <article class="workflow-card">
-                <p class="workflow-card__title">Web</p>
-                <p>SvelteKit, Svelte 5, strict TypeScript, Tailwind CSS, and PostgreSQL with Drizzle. Server-rendered, accessible pages that work without JavaScript.</p>
-            </article>
-            <article class="workflow-card">
-                <p class="workflow-card__title">Games &amp; realtime</p>
-                <p>A fuzz-tested poker engine and table server streaming hands to the browser over WebSockets, with bots trained in Python.</p>
-            </article>
-            <article class="workflow-card">
-                <p class="workflow-card__title">Apps &amp; scripting</p>
-                <p>Swift and SwiftUI for iPhone and iPad clients; Python with uv and Ruff for bots, AI training, and office automation; Bash for server glue.</p>
-            </article>
-            <article class="workflow-card">
-                <p class="workflow-card__title">Operations</p>
-                <p>Ubuntu, Caddy, systemd services and timers, Docker, PostgreSQL roles, Tailscale, monitoring, and encrypted backups with restore checks.</p>
-            </article>
-        </div>
-    </div>
-</section>
-<section class="page-section" aria-labelledby="featured-title">
-    <div class="section-inner">
-        <div class="section-heading section-heading--split">
-            <div>
-                <p class="eyebrow">Selected work</p>
-                <h2 id="featured-title">Built, hosted, and maintained.</h2>
-            </div>
-            <p>Games, websites, teaching, and company IT, all running on infrastructure I operate. The full portfolio also covers apps in development and automation.</p>
-        </div>
-        <ul class="card-list card-list--projects">
-            {#each featuredProjects as project (project.id)}<ProjectCard {project} />{/each}
-        </ul>
-        <p class="section-foot"><a href="/projects" class="section-link">See all {allProjects.length} projects by area of work</a></p>
-    </div>
-</section>
-<section class="page-section page-section--quiet" aria-labelledby="contact-title">
-    <div class="section-inner">
-        <div class="section-heading section-heading--split">
-            <div>
-                <p class="eyebrow">Get in touch</p>
-                <h2 id="contact-title">Let’s talk about the work.</h2>
-            </div>
-            <p>Web applications, self-hosted services, automation, or systems administration. Start with the problem you need to solve.</p>
-        </div>
-        <div class="hero-actions">
-            <a href="/contact" class="button button-primary">Contact Stephen</a>
-            <a href="/about" class="button button-secondary">Read my professional profile</a>
-        </div>
-    </div>
-</section>
+<CallToAction />

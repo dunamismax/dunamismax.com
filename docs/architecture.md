@@ -8,17 +8,22 @@ Status is in [BUILD Phase 1](../BUILD.md#phase-1--sveltekit-stack-migration-nove
 the earlier Astro implementation is historical (BUILD Phase 0).
 
 Caddy → loopback Node → SvelteKit adapter-node handler → PostgreSQL for writing.
-The Node web process is read-only and receives only web.env. About, Contact
-and Projects are prerendered; Home, Blog, Post and RSS read current data.
-All share the preserved semantic layout, CSS, icon and approved portfolio.
+The Node web process is read-only and receives only web.env. About, Contact,
+Projects and Services are prerendered; Home, Blog, Post and RSS read current data.
+All share the semantic layout, CSS, icon and approved portfolio.
 The website sends zero browser scripts: the root `+layout.ts` sets `csr = false`,
 so SvelteKit emits server-rendered HTML with no hydration or client bundle.
 Svelte components live in `src/lib/components/` and are imported via the
 `#lib/*` subpath import declared in package.json (SvelteKit 3 replaced `$lib`).
 
-Styling is the preserved hand-written stylesheet (`src/styles/site.css`)
+Styling is the hand-written stylesheet (`src/styles/site.css`)
 compiled by Tailwind CSS 4 (`src/app.css`, `@tailwindcss/vite`) into the
-components layer. Preflight is omitted so base rendering is unchanged, and
+components layer. The owner had it redesigned on November 30, 2026 (BUILD
+Phase 3): design tokens on `:root` for a charcoal dark scheme and a warm paper
+light scheme that follow `prefers-color-scheme`, one gold accent, system fonts
+only, icons as inline SVG paths, and the Services questions as native
+`<details>`, so the look needs no script, font file or image. Preflight is
+omitted, so the sheet sets its own base rules, and
 utilities are generated only from classes used in `.svelte` markup. The
 compiled CSS is a prerendered endpoint at the stable `/css/site.css` URL,
 linked with a content-hash query, rather than a hashed `/_app` asset.

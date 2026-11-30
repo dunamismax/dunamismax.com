@@ -10,6 +10,8 @@ import { ALLOW_HEADER, RETRY_MESSAGE, SECURITY_HEADERS, failResponse, readOnlyMe
 import { configuration } from '../src/lib/config.js';
 import { protectedEnv } from '../src/lib/credentials.js';
 import { rss } from '../src/lib/rss.js';
+import { email, pricing, projectMailto, usd } from '../src/lib/services.js';
+import { roles } from '../src/lib/resume.js';
 const post = {slug:'synthetic-test',title:'Synthetic title',excerpt:'',body:'Synthetic body.',status:'draft',published_at:null};
 test('plain text escaping and Unicode reading time', () => {
  assert.equal(paragraphs('First\r\n\r\nSecond'),'<p>First</p>\n<p>Second</p>');
@@ -79,5 +81,21 @@ test('portfolio inventory is structurally sound', () => {
   for(const link of project.links) {const url=new URL(link.href);assert.ok(url.protocol==='https:'&&!url.username&&!url.password&&!url.search&&link.label.trim().length>0,project.id+' '+link.href);}
   // A card shows its links or, failing that, a note saying why there are none.
   assert.ok(project.links.length>0?project.note===undefined:Boolean(project.note?.trim()),project.id+' needs links or a note, not both');
+ }
+});
+test('the offer has one definition and the site description quotes it', () => {
+ assert.deepEqual(pricing,{build:100,hosting:10,domainLimit:15},'the owner settled these figures (BUILD D-10); change them only with the owner');
+ assert.equal(usd(pricing.build),'$100');
+ assert.ok(configuration({}).description.includes('Websites for $100 to build and $10 a month to host'));
+ const link=new URL(projectMailto);assert.equal(link.protocol,'mailto:');assert.equal(link.pathname,email);assert.equal(link.searchParams.get('subject'),'Project inquiry');
+});
+test('work history is complete and well formed', () => {
+ assert.equal(roles.length,5);
+ // The About page keys its each blocks on these values; a duplicate key fails the render.
+ assert.equal(new Set(roles.map(role => role.dates)).size,roles.length);
+ for(const role of roles) {
+  for(const field of ['title','employer','place','dates'] as const) assert.ok(role[field].trim()===role[field]&&role[field].length>0,role.dates+' '+field);
+  assert.match(role.dates,/^[A-Z][a-z]+ \d{4} – (?:[A-Z][a-z]+ \d{4}|Present)$/);
+  assert.ok(role.points.length>0&&new Set(role.points).size===role.points.length,role.dates+' points');
  }
 });

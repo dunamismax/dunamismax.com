@@ -77,8 +77,8 @@ const site: Project = {
   name: 'dunamismax.com',
   status: 'Live',
   tone: 'active',
-  role: 'Portfolio · Development & hosting',
-  tagline: 'This portfolio and blog: SvelteKit, Svelte, strict TypeScript, PostgreSQL with Drizzle ORM, semantic HTML, and Tailwind CSS. No browser JavaScript.',
+  role: 'Services & portfolio · Development & hosting',
+  tagline: 'This site, with my services, résumé, portfolio, and blog: SvelteKit, Svelte, strict TypeScript, PostgreSQL with Drizzle ORM, semantic HTML, and Tailwind CSS. No browser JavaScript.',
   detail: 'Prerendered pages, server-rendered posts and RSS, a read-only public database account, and immutable, versioned releases behind Caddy keep the application small and inspectable.',
   stack: ['SvelteKit', 'TypeScript', 'Tailwind CSS', 'PostgreSQL', 'Node.js', 'Caddy'],
   links: [{ label: 'Source', href: gh('dunamismax.com') }],
@@ -95,6 +95,18 @@ const imaging: Project = {
   stack: ['SvelteKit', 'TypeScript', 'Tailwind CSS', 'PostgreSQL', 'Drizzle'],
   links: [],
   note: 'Demo under review · Private source',
+};
+
+const redemption: Project = {
+  id: 'redemption-paid-in-full',
+  name: 'Redemption Paid in Full',
+  status: 'Live',
+  tone: 'active',
+  role: 'Outreach website · Design & development',
+  tagline: 'The outreach website for a Christian biker group in Southwest Florida. Its address is printed on the card members hand to other riders; the site shares the Gospel in plain words, invites them to the monthly ride, and gives them a phone number and an email address.',
+  detail: 'A home page, a gallery of 33 photos, and a friendly “wrong turn” page, live since October 13, 2026. It is deliberately plain HTML, one stylesheet, and one small script, so the group’s leader changes the wording and adds photos himself in his hosting account’s editor. Nothing loads from anyone else: no third-party scripts, fonts, or trackers, and photos are published with their location data removed. It runs on the group’s own shared hosting.',
+  stack: ['HTML', 'CSS', 'JavaScript', 'Python', 'Apache'],
+  links: [{ label: 'Visit website', href: 'https://redemptionpaidinfull.org' }],
 };
 
 const fieldcadence: Project = {
@@ -122,6 +134,21 @@ const daybyword: Project = {
   links: [{ label: 'Source', href: gh('daybyword') }],
 };
 
+const hollerkey: Project = {
+  id: 'hollerkey',
+  name: 'HollerKey',
+  status: 'In development',
+  tone: 'phase-0',
+  role: 'Encrypted voice · Product & engineering',
+  tagline: 'Anonymous, self-hosted, end-to-end encrypted walkie-talkie, voice calls, and group audio meetings in the browser, with a native iPhone and iPad app planned. No sign-up, no text chat, and no server that can hear what is said.',
+  detail: 'It carries over the encrypted table voice already running in RiverMind Poker: SFrame (RFC 9605) media encryption under MLS (RFC 9420) group keys, relayed by a mediasoup server that cannot decrypt it. hollerkey.com serves a placeholder page while the voice stack is ported; nobody can talk on it yet.',
+  stack: ['SvelteKit', 'TypeScript', 'PostgreSQL', 'WebRTC', 'MLS', 'SFrame'],
+  links: [
+    { label: 'Website', href: 'https://hollerkey.com' },
+    { label: 'Source', href: gh('hollerkey') },
+  ],
+};
+
 const rustdesk: Project = {
   id: 'rustdesk',
   name: 'RustDesk remote support',
@@ -133,6 +160,19 @@ const rustdesk: Project = {
   stack: ['RustDesk', 'Docker', 'Ubuntu', 'Caddy', 'SvelteKit', 'Windows'],
   links: [{ label: 'Support website', href: 'https://xrayservice.net' }],
   highlight: true,
+};
+
+const office: Project = {
+  id: 'office-automation',
+  name: 'Imaging Services office automation',
+  status: 'In service',
+  tone: 'active',
+  role: 'Company operations · AI agents & automation',
+  tagline: 'The back office of the imaging company I work for, run by AI agents under my approval. They answer customer email, send quotes and estimates, prepare renewal invoices, follow up on unpaid support invoices, and keep the support-contract tracker current.',
+  detail: 'A Python tool joins QuickBooks Online with the contract and calibration trackers into one record per customer, gives each a coverage status, and turns the differences into guarded, cell-by-cell updates. It has 30 commands and 360 tests, and has been in daily use since November 11, 2026. Anything that changes what a customer pays waits for my approval.',
+  stack: ['Python', 'uv', 'QuickBooks Online', 'Microsoft 365', 'MCP'],
+  links: [],
+  note: 'Private company tooling',
 };
 
 const status: Project = {
@@ -188,6 +228,18 @@ const mtg: Project = {
   links: [{ label: 'Source', href: gh('mtg-card-bot') }],
 };
 
+const gowebserver: Project = {
+  id: 'go-web-server',
+  name: 'go-web-server',
+  status: 'Published',
+  tone: 'shipped',
+  role: 'Open-source template · Go',
+  tagline: 'A starting point for server-rendered web applications in Go: sign-up and sign-in, role-based access, an admin screen, PostgreSQL with migrations, and tests that run against a real database, all compiled into one static binary.',
+  detail: 'The standard library’s net/http router, templ components, htmx, Tailwind CSS from its standalone CLI, pgx with sqlc-generated queries, goose migrations, server-side sessions, and Argon2id passwords. The whole toolchain is Go, with no Node.js and no bundler. It is my second most-starred public repository.',
+  stack: ['Go', 'templ', 'htmx', 'PostgreSQL', 'sqlc', 'Tailwind CSS'],
+  links: [{ label: 'Source', href: gh('go-web-server') }],
+};
+
 const cbook: Project = {
   id: 'c-from-the-ground-up',
   name: 'C From The Ground Up',
@@ -214,30 +266,30 @@ export const projectGroups: readonly ProjectGroup[] = [
   {
     id: 'group-apps',
     title: 'Websites & publishing',
-    summary: 'Purpose-built SvelteKit, TypeScript, and PostgreSQL applications, from family and personal publishing to a business website replacement.',
-    projects: [vincentsawyer, grace, site, imaging],
+    summary: 'Websites I have designed and built: SvelteKit, TypeScript, and PostgreSQL applications for family, personal, and business publishing, and a plain hand-edited site for a local group.',
+    projects: [vincentsawyer, grace, redemption, site, imaging],
   },
   {
     id: 'group-in-development',
     title: 'Apps in development',
     summary: 'Products under active construction, built in the open where the source is public and described only as far as they actually go.',
-    projects: [fieldcadence, daybyword],
+    projects: [fieldcadence, daybyword, hollerkey],
   },
   {
     id: 'group-infrastructure',
     title: 'Infrastructure & support',
-    summary: 'Services I operate: remote access for the company, visibility into system health, DNS, and recovery workflows.',
-    projects: [rustdesk, status, backups, ddns],
+    summary: 'Services I operate: remote access and office automation for the company, visibility into system health, DNS, and recovery workflows.',
+    projects: [rustdesk, office, status, backups, ddns],
   },
   {
     id: 'group-developer-tools',
     title: 'Bots, tools & teaching',
     summary: 'Small, focused programs and open-source teaching material that other people actually use.',
-    projects: [mtg, cbook],
+    projects: [mtg, cbook, gowebserver],
   },
 ];
 
 export const allProjects: readonly Project[] = projectGroups.flatMap((group) => group.projects);
 
 /** Shown on the home page, in this order. */
-export const featuredProjects: readonly Project[] = [rustdesk, rivermind, vincentsawyer, grace, status, cbook];
+export const featuredProjects: readonly Project[] = [rustdesk, redemption, rivermind, vincentsawyer, grace, cbook];

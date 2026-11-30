@@ -8,12 +8,12 @@ this file records what is done.
 
 | | |
 | --- | --- |
-| **Current work** | [Phase 2 · Review follow-up](#phase-2--review-follow-up-opened-november-30-2026), opened 2026-11-30 from a code review of `97a2f85`. Live since 2026-11-30 at `1a35f90`: 2.1–2.12 ([record](#phase-2-release-november-30-2026)). Left: 2.13 and 2.14 (owner gate), 2.15 (owner), 2.16 and 2.17 (blocked on Q-3 and Q-4), 2.18's last batch. Before it: M.7 (two retired game projects removed from the portfolio) is live at `a1be687`. M.6 (five portfolio cards corrected against the live host) is live at `1e324bc`. M.5 (host web-platform contract: pnpm 12.18.0, Node 26.13.1, baseline pins, fix-forward deploy with a candidate check) is live at `f2cb23c`. |
-| **Next step** | Ask the owner about link-preview metadata (2.13 `article:published_time`, 2.14 a preview image whose design they approve). Otherwise nothing is planned for an agent; the largest visible gap is the first posts (2.15, owner). |
+| **Current work** | [Phase 3 · Services redesign](#phase-3--services-redesign-opened-november-30-2026), opened 2026-11-30 at the owner's request: a new look, a Services page with the owner's pricing (D-10), About as a résumé with a downloadable PDF (D-11), and four more portfolio cards. 3.1–3.3, 3.6 and 3.7 are built; the owner authorized the commit, push and release (3.5). Before it: [Phase 2 · Review follow-up](#phase-2--review-follow-up-opened-november-30-2026), opened 2026-11-30 from a code review of `97a2f85`. Live since 2026-11-30 at `1a35f90`: 2.1–2.12 ([record](#phase-2-release-november-30-2026)). Left: 2.13 and 2.14 (owner gate), 2.15 (owner), 2.16 and 2.17 (blocked on Q-3 and Q-4), 2.18's last batch. Before it: M.7 (two retired game projects removed from the portfolio) is live at `a1be687`. M.6 (five portfolio cards corrected against the live host) is live at `1e324bc`. M.5 (host web-platform contract: pnpm 12.18.0, Node 26.13.1, baseline pins, fix-forward deploy with a candidate check) is live at `f2cb23c`. |
+| **Next step** | Phase 3: release (3.5) and write its record; the copy questions in 3.4 stay open for the owner. After that, ask the owner about link-preview metadata (2.13 `article:published_time`, 2.14 a preview image whose design they approve); the largest visible gap is the first posts (2.15, owner). |
 | **In progress** | Nothing claimed. |
-| **Open items** | Waiting on the owner: link-preview metadata (2.13, 2.14); the first posts (2.15); whether anything should expire the pre-migration dumps (2.6, nothing does today; four dumps of 21,568 bytes); Q-3 and Q-4. |
+| **Open items** | Waiting on the owner: review of the Phase 3 redesign and the questions in 3.4; link-preview metadata (2.13, 2.14); the first posts (2.15); whether anything should expire the pre-migration dumps (2.6, nothing does today; four dumps of 21,568 bytes); Q-3 and Q-4. |
 | **Live site** | https://dunamismax.com. `/srv/www/dunamismax.com/current` → `1a35f90`, `dunamismax` active on `/opt/node-26/bin/node`. Last recorded release: `a1be687` → `1a35f90`, November 30, 2026 at 13:05:51 UTC ([record](#phase-2-release-november-30-2026)). |
-| **`main`** | `1a35f90` (live) plus its release record, pushed to GitHub and Codeberg. |
+| **`main`** | `1a35f90` (live) plus its release record and the Phase 3 work, awaiting release. |
 | **Last updated** | 2026-11-30 |
 
 ## How to use this file
@@ -45,13 +45,15 @@ record the change here with the date.
 | --- | --- |
 | D-1 | **Stack** (owner, 2026-11-20): SvelteKit 3 · Svelte 5 · TypeScript · Tailwind CSS 4 · PostgreSQL 18 + Drizzle ORM · Node (adapter-node) · Caddy, replacing Astro (Phase 1). No further framework change. |
 | D-2 | **Data** (owner, 2026-11-02): PostgreSQL is authoritative for posts. `src/db/schema.ts` and reviewed `drizzle/` migrations are the only schema source; `bin/schema.ts` is the only applier (Phase 0, live since `e1c292c`). No SQLite, Litestream or hosted database. |
-| D-3 | **Script-free site:** zero browser JavaScript (`csr = false`), semantic HTML, the preserved stylesheet compiled by Tailwind CSS 4 without preflight, the existing CSP. |
+| D-3 | **Script-free site:** zero browser JavaScript (`csr = false`), semantic HTML, the preserved stylesheet compiled by Tailwind CSS 4 without preflight, the existing CSP. **Amended by the owner, 2026-11-30:** the stylesheet and page layouts were redesigned on purpose (Phase 3). It is still one hand-written sheet, `src/styles/site.css`, compiled without preflight; still no script, font file, image or third-party asset; the CSP is unchanged. |
 | D-4 | **Posts:** plain text, published through the independent publishing role and CLI. Visibility is the database-clock view `app.public_posts`; no rebuild, timer or cache for scheduled posts. |
 | D-5 | **Hosting** (owner, 2026-11-02): self-hosted on the owner's Ubuntu server under systemd, behind the shared custom Caddy, with immutable releases and the shared deployment lock. DNS is owner-managed, DNS-only Cloudflare records; Caddy gets its own Let's Encrypt certificates. No DNS challenge, Caddy DNS plugin, token or proxy mode. Production runs as a systemd unit on `/opt/node-26/bin/node`, never in a container (owner, 2026-11-21, host web-platform contract); containers only for local development and tests. Releases fix forward: each is checked as a candidate before it takes traffic, and there is no way back to an older release (owner, 2026-11-21). |
 | D-6 | **Python and Swift** only for a real project need or explicit request. Existing TypeScript operator tools stay TypeScript; no native app is planned. |
 | D-7 | **Superseded:** the Next.js rewrite and the SQLite plan do not apply. |
 | D-8 | **No public writes:** no admin, forms, accounts, tracking or new public API. |
 | D-9 | **Releases** need the owner's authorization each time, and a fresh verified host backup before cutover. |
+| D-10 | **Services and pricing** (owner, 2026-11-30): the site offers the owner's work. A website is **$100** to design and build, which covers the initial site, the customer's feedback and tweaks until it is how they want it; then **$10 a month** for the owner to host it on his own server; a domain name is included in the $100 when it is available and costs **$15 or less**. Development work of any other kind is offered by estimate. `src/lib/services.ts` is the one definition. The site stays without forms or accounts (D-8): enquiries go to the owner's email. |
+| D-11 | **Résumé and personal details** (owner, 2026-11-30): the owner's résumé is published on the site as a PDF (`/resume.pdf`), and his résumé contact details (city, phone number, email address) and his side business may appear there and on About: "I'm a public person when it comes to things like this". Security practices, credentials, server addresses, backup locations and private communications stay private as before. |
 
 ## Open questions
 
@@ -586,6 +588,88 @@ Recorded so a later session does not reopen them without new evidence.
   keeps Tailwind, and AGENTS.md section 7 says to use utilities for new
   styling.
 
+### Phase 3 · Services redesign (opened November 30, 2026)
+
+The owner asked for the frontend, layout, look and copy to be redone after
+the designs of hollerkey, rivermind-poker and vincentsawyer.org, and for the
+site to centre on his résumé, his demos and his services, with the pricing in
+D-10. He supplied his résumé during the session.
+
+What was taken from the three sites: hollerkey's and RiverMind's token-driven
+charcoal surfaces, single warm accent, system fonts and monospaced labels;
+vincentsawyer.org's warm paper ground, large balanced headings, generous
+spacing and soft card lift. This site keeps both schemes: charcoal in the
+dark, warm paper in the light, one gold accent in each.
+
+- [x] **3.1 · Redesign the stylesheet and layout.** `src/styles/site.css`
+  rewritten (D-3 amendment); header with a call to action; footer; icon,
+  theme colors and manifest colors; `Icon` and `CallToAction` components.
+  - Done when: every page renders in the new look at 320, 375, 768 and 1440 px
+    in light and dark with no horizontal overflow and no `<script>`; skip
+    link, `aria-current`, one `h1` per page and the CSP are intact.
+  - Evidence: not committed. Headless Chromium over the dev server: 56 views
+    (7 pages × 4 widths × 2 schemes) with no overflow, no script and one `h1`
+    each, plus a read of the screenshots. Gates as in the handoff entry.
+- [x] **3.2 · Services page and the offer.** New prerendered `/services`
+  (website package, custom projects, self-hosting and IT, questions as native
+  `<details>`); the path added to `routes` in `bin/server.ts`; Home rebuilt
+  around the offer; Contact rebuilt around starting a project; prices only
+  from `src/lib/services.ts`; site description, manifest and feed description
+  updated.
+  - Done when: the three figures appear only through `src/lib/services.ts`;
+    `tests/http.ts` pins the Services heading, the offer on Home and Services,
+    the cache policy and the description; the unit tests pin the figures.
+  - Evidence: not committed. Tests updated and passing; see the handoff entry.
+- [x] **3.3 · About as a résumé.** Work history from the owner's résumé in
+  `src/lib/resume.ts` (five roles), above the existing reviewed sections;
+  dated evidence note in `docs/portfolio.md`.
+  - Done when: About shows the five roles and tests pin them. (The first
+    criterion also kept the résumé's contact details off the site; D-11
+    replaced that the same day.)
+  - Evidence: not committed. Tests updated and passing.
+- [ ] **3.4 · Owner review of the copy.** Owner. The copy states only what
+  the owner said. The owner authorized the release on 2026-11-30 with these
+  still open, and answered the fourth (D-11: publish them). Confirm or correct:
+  - Services says a hosted site gets HTTPS on its own domain, monitoring and
+    nightly encrypted backups, as the owner's own sites do. Is that what
+    customer sites get?
+  - What happens to the domain name after the first year (who pays the
+    renewal, who owns the name) is not stated anywhere. Should it be?
+  - Whether estimates are free, how long a build takes, and how many pages
+    $100 covers are not stated. Should any be?
+  - The résumé's location (and the drone business under "Additional") are
+    left out. Should either be on the site?
+  - The résumé's project list and skills table are older than the reviewed
+    portfolio and were not used. Is the résumé itself due an update?
+- [x] **3.6 · The résumé.** A new two-page résumé written from the owner's
+  previous one, the portfolio evidence and the three repositories he named
+  (`imagingservices_work`, `xrayservice`, `imagingservices`). Source
+  `resume/resume.html`; `resume/build.sh` prints it to `static/resume.pdf`
+  and checks the result; served at `/resume.pdf` (in `routes` and
+  `cachePolicy`), linked from About with a download button; About's IT
+  Director entry and Home's experience line follow it.
+  - Done when: the PDF is two pages, tagged, with every font embedded and its
+    text extractable in section order; `/resume.pdf` answers 200 as
+    `application/pdf` with the five-minute cache policy; tests pin all of it;
+    every line is the owner's statement or recorded in `docs/portfolio.md`.
+  - Evidence: `bash resume/build.sh` (2 pages, tagged, six sections in order);
+    tests updated; evidence note in `docs/portfolio.md`.
+- [x] **3.7 · Four missing projects.** Owner asked for every project in his
+  GitHub folder to be on the site. Added Redemption Paid in Full, HollerKey,
+  go-web-server and Imaging Services office automation (seventeen cards);
+  Redemption replaces Dunamis Status among Home's six featured cards; Home
+  says eight public websites.
+  - Done when: each card is backed by a dated note in `docs/portfolio.md`
+    from its repository, its public response and the host; counts and names
+    are pinned in `tests/http.ts`.
+  - Evidence: the November 30 additions note in `docs/portfolio.md`.
+- [ ] **3.5 · Commit, push and release.** Owner gates, each on its own
+  (AGENTS.md section 2). The rehearsal covers the new paths. Authorized by the
+  owner on 2026-11-30 ("commit and push and deploy the live site").
+  - Done when: a release record meets the
+    [release record contents](#release-record-contents) and **Now** names the
+    live commit.
+
 ### Release record contents
 
 Every release record lists, each on its own evidence: source commit and both
@@ -614,6 +698,8 @@ else is saved: copy the output into the record as you run it.
 - [ ] **Phase 2 · Review follow-up** (opened November 30, 2026). Steps
   2.1–2.18 [above](#phase-2--review-follow-up-opened-november-30-2026);
   2.1–2.12 live at `1a35f90` since November 30, 2026.
+- [ ] **Phase 3 · Services redesign** (opened November 30, 2026). Steps
+  3.1–3.7 [above](#phase-3--services-redesign-opened-november-30-2026).
 
 ## Gates
 
@@ -648,6 +734,42 @@ release record below.
 
 Newest first; keep eight. Date, step IDs, what changed, checks actually run,
 next action.
+
+**2026-11-30 · 3.6 and 3.7 built; Phase 3 committed for release.** The owner
+asked for a new résumé as a PDF, for it to be downloadable from the site, for
+every project in his GitHub folder to be on the site, and for the work to be
+committed, pushed and deployed; he said his personal details may be published
+(D-11). Résumé written (`resume/resume.html`, `resume/build.sh`,
+`static/resume.pdf` at `/resume.pdf`), four cards added (seventeen), Home
+corrected to eight public websites, tests and docs in step, evidence in
+`docs/portfolio.md`. Checks run on the Mac: `make verify` (check 0/0,
+db:check, 13 unit tests, build, rehearsal 245 / 237 / 245 HTTP, `bash -n`,
+shellcheck, `git diff --check`), `shellcheck resume/build.sh`, the résumé
+build's own checks (two pages, tagged, fonts embedded, sections in order),
+headless Chromium on the built server (56 views, no overflow, no script, one
+`h1`), and public HTTPS checks of twelve sites. Not checked: whether browsers
+show the PDF inline under the site's CSP (the About button downloads it
+either way). Next action: release (3.5) and its record.
+
+**2026-11-30 · Phase 3 opened; 3.1–3.3 built, not committed.** The owner
+asked for the look, layout and copy to be redone after hollerkey,
+rivermind-poker and vincentsawyer.org, centred on his résumé, demos and
+services, gave the pricing (D-10) and supplied his résumé. Stylesheet
+rewritten (D-3 amended), new prerendered `/services`, Home, Contact and the
+footer rebuilt around the offer, About given a work history
+(`src/lib/resume.ts`), prices in `src/lib/services.ts`, icon and theme
+colors changed, tests and docs brought in step, evidence note in
+`docs/portfolio.md`. Checks run on the Mac: `make verify` (check 0/0,
+db:check, 13 unit tests, build, rehearsal 234 / 226 / 234 HTTP, `bash -n`,
+shellcheck, `git diff --check`); headless Chromium over the built server at
+320, 375, 768 and 1440 px in light and dark, 56 views with no overflow, no
+`<script>` and one `h1` each, and a read of the screenshots. Not run:
+`pnpm audit` (no dependency changed). The résumé was read from the owner's
+local copy; the Drive-synced path timed out. An untracked
+`.claude/launch.json` (local preview config) is in the checkout and must not
+be committed. Nothing committed, pushed or deployed. Next action: owner
+review and the questions in 3.4, then commit and release with approval (3.5).
+(Later the same day the owner authorized all three; see the entry above.)
 
 **2026-11-30 · 2.2 and 2.3 built; Phase 2 released: `a1be687` →
 `1a35f90`.** Owner approved the proposed copy and footer wording as
@@ -762,18 +884,6 @@ packages and were left pinned. Three logs from this release remain on the
 host: `/root/dunamismax-{pre,post}release-backup-be15ef5.log` and
 `/home/sawyer/web-candidates/dunamismax-prepare-be15ef5.log`. Next action:
 none planned; the open items in **Now** are the owner's.
-
-**2026-11-20 · M.2 released: `fb9ea59` → `eeeb06d`.** Owner-authorized. Ships
-a since-retired project card (`3605c15`) and the portfolio recheck (`eeeb06d`:
-Imaging Services and the support site on SvelteKit, the C course at
-cfromthegroundup.com; evidence in docs/portfolio.md). The first pre-release
-host backup failed twice for reasons outside this site: Vincent Sawyer's new
-25 GiB media tree did not fit the `/tmp` staging tmpfs, and the RiverMind web
-archive still required a retired `200.html`. Both were fixed in
-ubuntu-vm-backup (`d05d4f8`, `58a8a44`, `b931862`) before cutover; see the
-[record](#portfolio-updates-november-20-2026). Next action: M.1.
-
----
 
 ## Release history
 

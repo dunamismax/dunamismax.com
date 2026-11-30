@@ -6,11 +6,11 @@ import { isValidSlug } from '../src/lib/validation.js';
 const entry = await import(new URL('../../web/handler.js', import.meta.url).href) as { handler: (request: IncomingMessage, response: ServerResponse) => unknown };
 if (process.env.HOST && process.env.HOST !== '127.0.0.1') throw new Error('Only loopback binding is supported');
 const port = Number(process.env.PORT ?? '4311');
-const routes = new Set(['/', '/about', '/contact', '/projects', '/blog', '/feed.xml', '/robots.txt', '/manifest.webmanifest', '/healthz', '/css/site.css', '/icon.svg']);
+const routes = new Set(['/', '/about', '/contact', '/projects', '/services', '/blog', '/feed.xml', '/robots.txt', '/manifest.webmanifest', '/healthz', '/css/site.css', '/icon.svg', '/resume.pdf']);
 // Prerendered files are served as static assets, so headers their endpoints declare never
 // reach the client; the cache policy for every cacheable path is therefore set here.
 const brief = 'public, max-age=300, must-revalidate';
-const cachePolicy: Record<string,string> = {'/css/site.css': brief, '/robots.txt': brief, '/manifest.webmanifest': brief, '/icon.svg': 'public, max-age=86400'};
+const cachePolicy: Record<string,string> = {'/css/site.css': brief, '/robots.txt': brief, '/manifest.webmanifest': brief, '/resume.pdf': brief, '/icon.svg': 'public, max-age=86400'};
 const server = createServer((req,res) => {
   for (const [name, value] of Object.entries(SECURITY_HEADERS)) res.setHeader(name, value);
   res.setHeader('Cache-Control','no-store');

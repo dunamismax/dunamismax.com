@@ -34,9 +34,10 @@ Contents:
 
 ## 1. What this site is
 
-Stephen Sawyer's (`dunamismax`) personal portfolio and blog at
-https://dunamismax.com. It shows his projects, an about page, contact links and
-plain-text posts. It is small on purpose: a script-free, server-rendered
+Stephen Sawyer's (`dunamismax`) services, résumé and portfolio site at
+https://dunamismax.com. It offers his work (websites at a flat price, custom
+software and IT work by estimate), and shows his résumé, his projects, contact
+links and plain-text posts. It is small on purpose: a script-free, server-rendered
 SvelteKit site that reads published posts from PostgreSQL and is self-hosted on
 the owner's Ubuntu server behind Caddy.
 
@@ -85,8 +86,8 @@ Make the call, record it in BUILD.md if a future session would wonder, and
 keep going:
 
 - Code structure, naming, tests, helper scripts and internal refactors.
-- Tailwind utilities and markup for new presentation that keeps the preserved
-  stylesheet and the approved look.
+- Tailwind utilities and markup for new presentation that keeps the
+  stylesheet's tokens and the approved look.
 - Wording in README, BUILD, AGENTS and `docs/` (not the site's public copy).
 - Splitting, adding or rewording unchecked BUILD.md steps to match real work.
 - Read-only inspection of production over `ssh root@ubuntu-vm` (service state,
@@ -250,11 +251,13 @@ directly; this database-backed blog keeps Node server rendering.
 
 - Zero browser JavaScript: `csr = false` in `src/routes/+layout.ts`. No inline
   scripts, inline styles or event handlers; the CSP forbids them.
-- Prerender genuinely static pages (About, Contact, Projects). Home, Blog,
-  posts and RSS query PostgreSQL on each request.
-- The preserved stylesheet is `src/styles/site.css`, compiled by Tailwind CSS 4
-  through `src/app.css` with no preflight and served at `/css/site.css`. Use
-  Tailwind utilities in `.svelte` markup for new styling.
+- Prerender genuinely static pages (About, Contact, Projects, Services). Home,
+  Blog, posts and RSS query PostgreSQL on each request.
+- The stylesheet is `src/styles/site.css` (the owner's November 30, 2026
+  redesign: tokens on `:root`, one gold accent, system fonts), compiled by
+  Tailwind CSS 4 through `src/app.css` with no preflight and served at
+  `/css/site.css`. Build new presentation from its tokens and classes, or
+  Tailwind utilities in `.svelte` markup; no font files, images or scripts.
 - Theme follows `prefers-color-scheme`. Preserve skip links, `aria-current`
   and the CSP.
 
@@ -301,6 +304,21 @@ change to either needs the test changed with it.
   `{"status":"ok","revision":"<commit>","database":"ok"}` after a real query as
   the web role, `503` when PostgreSQL cannot answer. `revision` comes from the
   release's `REVISION` file.
+
+### Services and résumé
+
+The offer has one definition, `src/lib/services.ts` (D-10): the build price,
+the monthly hosting price and the domain limit. Pages read the figures from
+it; never type a price into markup. The work history on About is
+`src/lib/resume.ts`, which follows the owner's résumé. Both are the owner's statements:
+change them only on the owner's word, and do not add terms the owner has not
+stated (turnaround, page limits, refunds, renewals, uptime, "free" estimates).
+The résumé itself is `resume/resume.html`, printed to `static/resume.pdf` by
+`bash resume/build.sh` and served at `/resume.pdf`; rebuild and commit both
+after any edit ([docs/content.md](docs/content.md)). The owner's résumé contact
+details (city, phone, email) may be published (owner, 2026-11-30); section 10
+still applies to everything else. A new public page or file needs its path in
+`routes` in `bin/server.ts` and a pin in `tests/http.ts`.
 
 ### Portfolio
 
@@ -416,7 +434,10 @@ Release rules:
   only, never in a log, commit or report.
 - Never put credentials on command arguments or in diagnostic output.
 - Never publish private sources, addresses, keys, backup locations, record IDs
-  or drafts in portfolio copy or docs.
+  or drafts in portfolio copy or docs. The owner's own résumé contact details
+  are the one exception he has made (section 7, Services and résumé). Cards
+  for private or company work describe it in general terms: no customer
+  names, prices, account details or internal addresses.
 
 ---
 
@@ -466,6 +487,9 @@ README in the same commit.
 
 ## 13. Known pitfalls
 
+- A later rule of equal specificity wins: `.button` sets `display`, so hiding a
+  button needs a more specific selector (`.button.nav-cta`), and a card's
+  `h3` rule outranks a single label class.
 - SvelteKit 3 passes routine 404s to `handleError`; the hook logs only
   `kind === 'unknown'` errors, so a 404 is not an error line.
 - adapter-node serves static and prerendered files before the hook runs; header

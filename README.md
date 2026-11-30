@@ -1,7 +1,7 @@
 # dunamismax.com
 
-**Stephen Sawyer's personal site: portfolio, about page, contact links and a
-plain-text blog.** It is server-rendered SvelteKit with no browser JavaScript,
+**Stephen Sawyer's site: his services and pricing, résumé, portfolio, contact
+links and a plain-text blog.** It is server-rendered SvelteKit with no browser JavaScript,
 reads published posts from PostgreSQL, and is self-hosted behind Caddy.
 
 | | |
@@ -12,12 +12,20 @@ reads published posts from PostgreSQL, and is self-hosted behind Caddy.
 
 ## What's on the site
 
-- **Home** with six featured projects and the latest post.
-- **Projects**: thirteen projects in five groups (games and play, websites and
+- **Home**: the offer (a website for $100 to build and $10 a month to host,
+  with a domain name of $15 or less included), the three kinds of work, how a
+  website job goes, six featured projects and the latest post.
+- **Services**: the website package, custom projects and self-hosting or IT
+  work by estimate, and short answers to common questions. The figures have
+  one definition, `src/lib/services.ts` (BUILD.md D-10).
+- **Work** (`/projects`): seventeen projects in five groups (games and play, websites and
   publishing, apps in development, infrastructure and support, and bots, tools
   and teaching), each with a stable anchor. Every claim is checked against the project's running service and
   repository; the evidence is in [docs/portfolio.md](docs/portfolio.md).
-- **About** and **Contact**.
+- **About**, a résumé: work history (`src/lib/resume.ts`), what Stephen builds
+  and runs, skills and working approach, with the full résumé to download as
+  a PDF (`/resume.pdf`, built from `resume/resume.html`).
+- **Contact**: email first, with what to include when asking for a price.
 - **Blog** and an **RSS feed** of plain-text posts. Drafts and scheduled posts
   stay private until the database clock says they are due.
 
@@ -33,7 +41,7 @@ Drizzle ORM · Node (adapter-node) · Caddy**
 | --- | --- |
 | Framework | SvelteKit 3.4.0 and Svelte 5.58.1 on Vite 8.3.8, configured in `vite.config.ts`; `csr = false`, so pages ship no JavaScript |
 | Language | TypeScript 6.0.3, strict, with `noUncheckedIndexedAccess` and `exactOptionalPropertyTypes` |
-| Styling | The preserved hand-written stylesheet (`src/styles/site.css`), compiled by Tailwind CSS 4.3.5 without preflight and served at `/css/site.css` |
+| Styling | The hand-written stylesheet (`src/styles/site.css`, redesigned November 30, 2026: system fonts, one gold accent, light and dark), compiled by Tailwind CSS 4.3.5 without preflight and served at `/css/site.css` |
 | Data | PostgreSQL 18 through Drizzle ORM 0.45.4 (node-postgres); reviewed SQL migrations in `drizzle/` |
 | Server | `@sveltejs/adapter-node` 6.0.5 behind `bin/server.ts`, which enforces methods, headers and the public path list |
 | Hosting | systemd on the owner's Ubuntu server, loopback port 4311, behind Caddy with automatic HTTPS |
@@ -44,13 +52,14 @@ Drizzle ORM · Node (adapter-node) · Caddy**
 | URL | Behavior |
 | --- | --- |
 | `/` | Latest post and post count; stays 200 during a database outage |
-| `/about`, `/contact`, `/projects` | Prerendered HTML; no database access |
+| `/about`, `/contact`, `/projects`, `/services` | Prerendered HTML; no database access |
 | `/blog`, `/blog?page=2` | Ten published posts per page |
 | `/blog/{slug}` | One published post, escaped into paragraphs |
 | `/feed.xml` | The latest twenty published posts, RSS 2.0, `application/xml` |
 | `/robots.txt`, `/manifest.webmanifest` | Crawler rules and web manifest, cacheable for five minutes |
 | `/healthz` | `{"status":"ok","revision":"<commit>","database":"ok"}` after a real database query; 503 when PostgreSQL cannot answer |
 | `/css/site.css`, `/icon.svg` | The compiled stylesheet (five minutes) and the icon (one day) |
+| `/resume.pdf` | Stephen's résumé, a static two-page PDF, cacheable for five minutes |
 
 Only GET and HEAD are allowed (other methods get 405). Unknown and private
 paths return 404 with noindex. Every other response is no-store. The www hostname redirects permanently to the
@@ -109,7 +118,9 @@ with `MIGRATION_CONFIG`) is the only thing that applies migrations; never run
 
 ### Editing pages and the portfolio
 
-Pages are in `src/routes/`. Every project card comes from the typed inventory
+Pages are in `src/routes/`. Prices come from `src/lib/services.ts` and the
+work history from `src/lib/resume.ts`; both are the owner's statements and
+change only on the owner's word. Every project card comes from the typed inventory
 in `src/lib/projects.ts`; check a project's evidence in
 [docs/portfolio.md](docs/portfolio.md) before changing its card, and keep
 `tests/http.ts` in step. [docs/content.md](docs/content.md) covers pages and
@@ -131,17 +142,19 @@ credentials or post data. See [docs/content.md](docs/content.md),
 | Path | Purpose |
 | --- | --- |
 | `src/routes/` | Pages, loads and endpoints; static pages set `prerender = true` |
-| `src/routes/+layout.svelte`, `src/lib/components/` | Metadata, navigation, footer and the shared project card (imported as `#lib/*`) |
+| `src/routes/+layout.svelte`, `src/lib/components/` | Metadata, navigation, footer, the shared project card, call to action and icons (imported as `#lib/*`) |
 | `src/lib/projects.ts` | Typed portfolio inventory: groups, order, anchors and featured projects |
+| `src/lib/services.ts`, `src/lib/resume.ts` | The offer's prices and contact address; the work history on About |
 | `src/lib/` | Post reads, publishing, validation, safe text, RSS and the shared HTTP boundary constants |
-| `src/app.css`, `src/styles/site.css` | Tailwind CSS 4 entry and the preserved stylesheet |
+| `src/app.css`, `src/styles/site.css` | Tailwind CSS 4 entry and the hand-written stylesheet |
 | `src/hooks.server.ts`, `src/app.html` | Response headers, sanitized errors and the HTML shell |
 | `src/db/` | Drizzle schema, website and operator connections, catalog and content digests |
 | `drizzle/` | Reviewed SQL migrations, journal and snapshots |
 | `database/baseline-catalog.json` | Production's pre-Drizzle catalog, required for adoption |
 | `bin/` | HTTP server, publishing CLI, schema applier, database verification |
 | `tests/` | Unit, HTTP and isolated database tests |
-| `static/` | The icon |
+| `static/` | The icon and the résumé PDF |
+| `resume/` | The résumé's source (`resume.html`) and `build.sh`, which prints it to `static/resume.pdf` |
 | `deploy/` | systemd unit, Caddy template, build (`build.sh`), locked fix-forward deploy with a candidate check (`deploy.sh`), rehearsal, publishing wrapper |
 | `docs/` | Architecture, content, production runbook, portfolio evidence, migration history |
 

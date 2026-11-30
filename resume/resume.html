@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Stephen Sawyer - Résumé</title>
+<meta name="author" content="Stephen Sawyer">
+<meta name="description" content="Résumé of Stephen Sawyer: IT Director, Full-Stack Software Engineer, AI Automation and Self-Hosted Infrastructure.">
+<meta name="keywords" content="IT Director, Full-Stack Software Engineer, TypeScript, SvelteKit, Python, PostgreSQL, Swift, Go, AI agents, automation, Linux, Ubuntu, DevOps, self-hosting, RMM, disaster recovery, help desk, end-to-end encryption">
+<!--
+  Source of static/resume.pdf. One column, real text, standard section headings and no
+  tables, images or icons, so applicant-tracking systems and language models read it in
+  order. Rebuild the PDF after any edit: see docs/content.md ("The résumé").
+-->
+<style>
+  @page { size: Letter; margin: 0.45in 0.58in 0.45in; }
+  * { box-sizing: border-box; }
+  html { font-size: 9.4pt; }
+  body { margin: 0; color: #1a1c20; font-family: Helvetica, Arial, "Liberation Sans", sans-serif; line-height: 1.3; }
+  a { color: inherit; text-decoration: none; }
+  h1 { margin: 0; font-size: 23pt; line-height: 1.1; letter-spacing: 0.03em; }
+  .headline { margin: 3pt 0 0; color: #7a4f08; font-size: 10.8pt; font-weight: 700; }
+  .contact { margin: 3pt 0 0; color: #3b4049; }
+  h2 { margin: 8pt 0 3.5pt; padding-bottom: 2pt; border-bottom: 1.2pt solid #7a4f08; color: #7a4f08; font-size: 9.4pt; letter-spacing: 0.09em; text-transform: uppercase; break-after: avoid; }
+  p { margin: 0; }
+  ul { margin: 2.5pt 0 0; padding-left: 12pt; }
+  li { margin: 0 0 1.2pt; padding-left: 1pt; }
+  .skills p { margin-bottom: 1.6pt; }
+  .role { margin-top: 5.5pt; break-inside: avoid; }
+  .role:first-of-type { margin-top: 0; }
+  .role-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12pt; break-after: avoid; }
+  h3 { margin: 0; font-size: 10.6pt; }
+  .dates { flex: none; color: #3b4049; font-weight: 700; white-space: nowrap; }
+  .org { color: #3b4049; font-style: italic; break-after: avoid; }
+  .project { margin-bottom: 2.4pt; break-inside: avoid; }
+  strong { color: #111317; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Stephen Sawyer</h1>
+  <p class="headline">IT Director | Full-Stack Software Engineer | AI Automation &amp; Self-Hosted Infrastructure</p>
+  <p class="contact">Port Charlotte, FL | (815) 355-4747 | <a href="mailto:stephenvsawyer@gmail.com">stephenvsawyer@gmail.com</a> | <a href="https://dunamismax.com">dunamismax.com</a> | <a href="https://github.com/dunamismax">github.com/dunamismax</a></p>
+</header>
+
+<section>
+  <h2>Professional Summary</h2>
+  <p>IT director and full-stack software engineer with eleven years across IT operations, medical imaging systems, VoIP, and web application development. Directs all IT and technical support for a nationwide digital X-ray dealer, and designs, builds, deploys, and operates production software end to end: eleven websites on a self-administered Linux server, an AI-agent back office in daily use, and end-to-end encrypted voice running in production. A consistent record of automation that removes manual work, including a deployment tool that cut a two-hour installation to under 20 minutes and saved more than 200 engineering hours a year.</p>
+</section>
+
+<section class="skills">
+  <h2>Technical Skills</h2>
+  <p><strong>Languages:</strong> TypeScript (strict), Python, Swift, Go, SQL, Bash, C, HTML, CSS</p>
+  <p><strong>Web:</strong> SvelteKit, Svelte 5, Node.js, Tailwind CSS 4, server-side rendering, accessible semantic HTML, WebSockets, WebRTC (mediasoup), REST APIs, htmx</p>
+  <p><strong>Data:</strong> PostgreSQL 18, Drizzle ORM, sqlc, reviewed SQL migrations, least-privilege database roles</p>
+  <p><strong>AI and Automation:</strong> AI agent workflows (Claude Code), Model Context Protocol (MCP) connectors, human-in-the-loop approval design, scheduled agents, Python tooling (uv, Ruff, pyright, pytest)</p>
+  <p><strong>Infrastructure and DevOps:</strong> Linux (Ubuntu), Caddy, systemd, Docker, GitHub Actions CI, immutable releases, Cloudflare DNS, Tailscale, Hyper-V</p>
+  <p><strong>Security:</strong> End-to-end encryption (MLS RFC 9420, SFrame RFC 9605), Content Security Policy, UFW, fail2ban, encrypted backups with restore testing, code-signature verification</p>
+  <p><strong>IT Operations:</strong> Remote monitoring and management (RMM), cloud backup and disaster recovery, help desk leadership, Windows, macOS, Microsoft 365, QuickBooks Online, RustDesk, VoIP/SIP, DICOM</p>
+  <p><strong>Apple Platforms:</strong> Swift 6, SwiftUI, Xcode (iPhone and iPad)</p>
+</section>
+
+<section>
+  <h2>Professional Experience</h2>
+
+  <div class="role">
+    <div class="role-head"><h3>IT Director</h3><span class="dates">April 2024 – Present</span></div>
+    <p class="org">Imaging Services Inc. | Remote | Digital X-ray sales, installation, and service nationwide</p>
+    <ul>
+      <li>Direct all IT operations and manage the technical support department, including remote monitoring and management (RMM), cloud backup, and help desk delivery.</li>
+      <li>Built an AI-agent back office, in daily use since November 2026, that answers customer email, sends quotes and estimates, prepares renewal invoices, follows up on unpaid invoices, and keeps the support-contract tracker current. Every change to what a customer pays requires human approval.</li>
+      <li>Wrote the Python tool behind it (30 commands, 360 automated tests), which reconciles QuickBooks Online against the contract and calibration trackers and applies guarded, verified spreadsheet updates.</li>
+      <li>Retired HubSpot by consolidating its customer records, ticket history, and support tasks into QuickBooks Online.</li>
+      <li>Self-host RustDesk remote support for the entire company: the relay server, a customer download site (xrayservice.net) with a preconfigured Windows client, weekly installer builds verified by SHA-256 digest and Authenticode signature, and daily backups.</li>
+      <li>Designed and built the company's replacement website (13 pages, SvelteKit, PostgreSQL), now in team review, with the migration off WordPress built and rehearsed.</li>
+      <li>Architect and manage cloud backup and disaster recovery with reliable restore procedures, and serve as the primary escalation point for support calls across hardware, software, networking, and vendor systems.</li>
+      <li>Hire, train, and lead the support team and write its process documentation.</li>
+    </ul>
+  </div>
+
+  <div class="role">
+    <div class="role-head"><h3>Technical Lead / Tier 2 Engineer</h3><span class="dates">April 2023 – April 2024</span></div>
+    <p class="org">Lightspeedvoice | Remote | Cloud VoIP platform</p>
+    <ul>
+      <li>Led Tier 2 escalation for a cloud VoIP platform, diagnosing and resolving SIP trunking, networking, and provisioning issues across enterprise customer deployments.</li>
+      <li>Built internal tooling and automation that streamlined provisioning, diagnostics, and customer onboarding, reducing manual steps and speeding resolution.</li>
+      <li>Mentored junior technicians in troubleshooting methodology, VoIP protocols, and network diagnostics.</li>
+      <li>Worked directly with engineering to identify, reproduce, and resolve platform defects and performance bottlenecks.</li>
+    </ul>
+  </div>
+
+  <div class="role">
+    <div class="role-head"><h3>X-Ray Service Engineer</h3><span class="dates">January 2022 – December 2022</span></div>
+    <p class="org">Browns Medical Imaging | Field, Southeast US</p>
+    <ul>
+      <li>Installed, calibrated, and repaired diagnostic X-ray imaging systems at hospitals and medical facilities across the Southeast as a solo field engineer.</li>
+      <li>Troubleshot imaging hardware, embedded Windows systems, DICOM networking, and proprietary medical software.</li>
+      <li>Trained physicians and radiologic technologists on system operation and maintenance, reducing repeat service calls.</li>
+      <li>Maintained a first-visit resolution rate above 95% across a territory averaging more than 50,000 miles of travel a year.</li>
+    </ul>
+  </div>
+
+  <div class="role">
+    <div class="role-head"><h3>Software/Hardware Support Engineer, promoted to Tier 2 Support Engineer</h3><span class="dates">April 2016 – December 2021</span></div>
+    <p class="org">20/20 Imaging (Konica Minolta Healthcare) | Crystal Lake, IL</p>
+    <ul>
+      <li>Promoted to Tier 2 for technical proficiency and contributions across the development, QA, and infrastructure teams.</li>
+      <li>Built a one-click deployment script that cut a two-hour system installation to under 20 minutes, saving more than 200 engineering hours a year.</li>
+      <li>Developed a diagnostic utility that resolved the majority of recurring system issues in a single run, reducing Tier 1 escalations.</li>
+      <li>Owned all operating-system image builds for the organization: creation, versioning, and distribution to every deployment.</li>
+      <li>Led QA testing for new software releases and X-ray system integrations, and built the knowledge base shared by support and development.</li>
+    </ul>
+  </div>
+
+  <div class="role">
+    <div class="role-head"><h3>Software/Hardware Support Technician</h3><span class="dates">March 2015 – January 2016</span></div>
+    <p class="org">VITIL Solutions | Sarasota, FL</p>
+    <ul>
+      <li>Provided Tier 1 and 2 desktop support for Sarasota County Government, the School Board, and Seminole County Government, handling more than 30 support calls a day.</li>
+      <li>Carried out mass hardware deployments to schools and government facilities: imaging, configuration, asset tracking, and software provisioning.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>Selected Projects</h2>
+  <p class="project"><strong>Self-hosted production platform.</strong> Operates eight public websites and three previews on one Ubuntu server: Caddy with automatic HTTPS, systemd services, PostgreSQL 18 with least-privilege roles, five-minute health monitoring (status.dunamismax.com), nightly encrypted backups with isolated restore verification, and immutable releases that pass a candidate health check before taking traffic. A TypeScript updater manages nineteen DNS records across eight zones.</p>
+  <p class="project"><strong>RiverMind Poker (rivermindpoker.com).</strong> Free no-limit Texas hold'em at two to nine seats against labelled bots. A TypeScript engine (fuzz tested) and table server inside SvelteKit stream play over WebSockets with PostgreSQL persistence; the bots are trained in Python with Monte Carlo counterfactual regret minimization. Table voice is end-to-end encrypted (SFrame under MLS group keys) through a media relay that cannot decrypt it. Open source.</p>
+  <p class="project"><strong>HollerKey (hollerkey.com), in development.</strong> Anonymous, self-hosted, end-to-end encrypted push-to-talk and voice calling that generalizes RiverMind's voice stack, with a native iPhone and iPad app planned.</p>
+  <p class="project"><strong>vincentsawyer.org.</strong> Permanent archive of a pastor's ministry: more than 1,600 sermon recordings from 1991 to 2026, about 1,370 sermon notes, and 42 courses, browsable by Scripture passage. SvelteKit, PostgreSQL, and Drizzle, with original files preserved byte for byte behind a checksummed catalog.</p>
+  <p class="project"><strong>Field Cadence, in development.</strong> Field-service platform for X-ray and imaging dealers: computed maintenance due dates, a dispatch board, and a SwiftUI technician app that works offline. SvelteKit, PostgreSQL, Drizzle, and Better Auth.</p>
+  <p class="project"><strong>Open source.</strong> C From The Ground Up (cfromthegroundup.com, 170+ GitHub stars), a free 38-lesson C course from Hello World to sockets and threads. go-web-server (60+ stars), a Go web application template with authentication, role-based access, PostgreSQL, and a single static binary.</p>
+  <p class="project"><strong>Client and publishing websites.</strong> redemptionpaidinfull.org, an outreach site its owner edits himself; graceandfootnotes.com; and dunamismax.com, which offers web design, development, and hosting and ships zero browser JavaScript.</p>
+</section>
+
+<section>
+  <h2>Additional</h2>
+  <p class="project"><strong>Sawyer Visual Media.</strong> Owner and FAA Part 107 certified commercial drone pilot: aerial photography and video for construction, real estate, insurance, and events in Southwest Florida.</p>
+</section>
+</body>
+</html>

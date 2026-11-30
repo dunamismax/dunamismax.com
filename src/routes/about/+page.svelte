@@ -1,20 +1,52 @@
+<script lang="ts">
+    import CallToAction from '#lib/components/CallToAction.svelte';
+    import { roles } from '#lib/resume.ts';
+    import { email, mailto } from '#lib/services.ts';
+</script>
+
 <section class="page-hero" aria-labelledby="about-title">
+    <div class="hero-background" aria-hidden="true"></div>
     <div class="section-inner">
-        <p class="eyebrow">Professional profile · dunamismax</p>
-        <h1 id="about-title">Stephen Sawyer.</h1>
-        <p class="lede">Full-stack developer, sysadmin, and the person responsible for keeping the service running.</p>
+        <p class="eyebrow">Résumé · dunamismax</p>
+        <h1 id="about-title">Stephen Sawyer</h1>
+        <p class="lede lede--strong">IT director, full-stack developer, and web designer in Port Charlotte, Florida, with eleven years across IT operations, medical imaging systems, VoIP, and web development.</p>
         <p class="profile-intro">SvelteKit and TypeScript web development, Python for automation and bot training, Swift for Apple clients, and practical Ubuntu systems administration. I connect application work with company IT, remote support, and the infrastructure I operate myself.</p>
-        <p><a href="mailto:dunamismax@tutamail.com" rel="me">dunamismax@tutamail.com</a></p>
+        <p class="profile-intro">Available for website builds, custom development, and self-hosting or IT work.</p>
+        <ul class="profile-links" aria-label="Contact and code">
+            <li><a href={mailto} rel="me">{email}</a></li>
+            <li><a href="https://github.com/dunamismax" rel="noopener noreferrer me" target="_blank">github.com/dunamismax</a></li>
+            <li><a href="https://codeberg.org/dunamismax" rel="noopener noreferrer me" target="_blank">codeberg.org/dunamismax</a></li>
+        </ul>
         <div class="hero-actions">
-            <a href="/contact" class="button button-primary">Get in touch</a>
-            <a href="/projects" class="button button-secondary">Explore my work</a>
+            <a href="/resume.pdf" class="button button-primary" download="Stephen_Sawyer_Resume.pdf" type="application/pdf">Download résumé (PDF)</a>
+            <a href="/services" class="button button-secondary">Services &amp; pricing</a>
+            <a href="/projects" class="button button-secondary">See my work</a>
         </div>
     </div>
 </section>
-<section class="page-section" aria-labelledby="experience-title">
+<section class="page-section" aria-labelledby="history-title">
     <div class="section-inner profile-grid">
         <div class="section-heading">
-            <p class="eyebrow">Practical experience</p>
+            <p class="eyebrow">Work history</p>
+            <h2 id="history-title">Where I’ve worked.</h2>
+            <p>From a county help desk to X-ray systems in the field to directing IT for a medical imaging company. The same history, with skills and projects, is in <a href="/resume.pdf">my résumé (PDF)</a>.</p>
+        </div>
+        <ol class="timeline">
+            {#each roles as role (role.dates)}
+                <li class="timeline-item">
+                    <p class="timeline-item__dates">{role.dates}</p>
+                    <h3>{role.title}</h3>
+                    <p class="timeline-item__org">{role.employer} · {role.place}</p>
+                    <ul>{#each role.points as point (point)}<li>{point}</li>{/each}</ul>
+                </li>
+            {/each}
+        </ol>
+    </div>
+</section>
+<section class="page-section page-section--quiet" aria-labelledby="experience-title">
+    <div class="section-inner profile-grid">
+        <div class="section-heading">
+            <p class="eyebrow">What I build and run</p>
             <h2 id="experience-title">What I take responsibility for.</h2>
             <p>My work combines building applications with the everyday work of hosting, supporting, monitoring, and maintaining them.</p>
         </div>
@@ -52,10 +84,10 @@
         </div>
     </div>
 </section>
-<section class="page-section page-section--quiet" aria-labelledby="skills-title">
+<section class="page-section" aria-labelledby="skills-title">
     <div class="section-inner">
         <div class="section-heading">
-            <p class="eyebrow">Technical skills</p>
+            <p class="eyebrow">Skills</p>
             <h2 id="skills-title">The tools behind the work.</h2>
         </div>
         <dl class="skills-grid">
@@ -70,7 +102,7 @@
         </dl>
     </div>
 </section>
-<section class="page-section" aria-labelledby="approach-title">
+<section class="page-section page-section--quiet" aria-labelledby="approach-title">
     <div class="section-inner profile-grid">
         <div class="section-heading">
             <p class="eyebrow">Working approach</p>
@@ -81,7 +113,8 @@
             <p><strong>Make security part of the design.</strong> Parameterized queries, escaped output, separate publishing and read-only database roles, and credentials outside the release directory give each component a clear boundary.</p>
             <p><strong>Plan in writing, then own the operating work.</strong> Each project carries its build plan and decision records in the repository. Shipping includes deployment, monitoring, backups, and recovery documentation; I want to understand how a service behaves and how to put it back together.</p>
             <p><strong>Be precise about what is ready.</strong> A working demo, a running service, and a verified recovery are different milestones. I describe the work according to what has actually been done.</p>
-            <p>For project questions or work conversations, <a href="/contact">get in touch</a>. Source for my public code is on <a href="https://github.com/dunamismax" rel="noopener noreferrer me" target="_blank">GitHub</a> and <a href="https://codeberg.org/dunamismax" rel="noopener noreferrer me" target="_blank">Codeberg</a>.</p>
+            <p>For a website, a custom project, or a work conversation, see <a href="/services">services and pricing</a> or <a href="/contact">get in touch</a>. Source for my public code is on <a href="https://github.com/dunamismax" rel="noopener noreferrer me" target="_blank">GitHub</a> and <a href="https://codeberg.org/dunamismax" rel="noopener noreferrer me" target="_blank">Codeberg</a>.</p>
         </article>
     </div>
 </section>
+<CallToAction heading="Need this kind of work done?" text="Websites at a flat price, and custom development or IT work by estimate. Email me what you need." />
