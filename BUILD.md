@@ -8,12 +8,12 @@ this file records what is done.
 
 | | |
 | --- | --- |
-| **Current work** | [Phase 2 · Review follow-up](#phase-2--review-follow-up-opened-november-30-2026), opened 2026-11-30 from a code review of `97a2f85`. Committed and pushed, not released: 2.1, 2.4, 2.5 and 2.7–2.12, and 2.6's script change (its retention question is open). Before it: M.7 (two retired game projects removed from the portfolio) is live at `a1be687`. M.6 (five portfolio cards corrected against the live host) is live at `1e324bc`. M.5 (host web-platform contract: pnpm 12.18.0, Node 26.13.1, baseline pins, fix-forward deploy with a candidate check) is live at `f2cb23c`. |
-| **Next step** | 2.2 and 2.3 with the owner's wording (a full proposal was sent on 2026-11-30), then a release (2.18); batches (a) and (b) are ready. 2.3 should be settled before January 1, 2027. |
+| **Current work** | [Phase 2 · Review follow-up](#phase-2--review-follow-up-opened-november-30-2026), opened 2026-11-30 from a code review of `97a2f85`. Live since 2026-11-30 at `1a35f90`: 2.1–2.12 ([record](#phase-2-release-november-30-2026)). Left: 2.13 and 2.14 (owner gate), 2.15 (owner), 2.16 and 2.17 (blocked on Q-3 and Q-4), 2.18's last batch. Before it: M.7 (two retired game projects removed from the portfolio) is live at `a1be687`. M.6 (five portfolio cards corrected against the live host) is live at `1e324bc`. M.5 (host web-platform contract: pnpm 12.18.0, Node 26.13.1, baseline pins, fix-forward deploy with a candidate check) is live at `f2cb23c`. |
+| **Next step** | Ask the owner about link-preview metadata (2.13 `article:published_time`, 2.14 a preview image whose design they approve). Otherwise nothing is planned for an agent; the largest visible gap is the first posts (2.15, owner). |
 | **In progress** | Nothing claimed. |
-| **Open items** | Waiting on the owner: a release of the finished Phase 2 steps (2.18); wording for the stale copy in 2.2, which takes in the two earlier items (Home says "eight public websites" while on 2026-11-30 the host served seven indexed public websites and three `noindex` previews, and About lists Alembic; RiverMind's table server is TypeScript now, [portfolio evidence](docs/portfolio.md)); the footer year (2.3); whether anything should expire the pre-migration dumps (2.6, nothing does today); link-preview metadata (2.13, 2.14); the first posts (2.15); Q-3 and Q-4. |
-| **Live site** | https://dunamismax.com. `/srv/www/dunamismax.com/current` → `a1be687`, `dunamismax` active on `/opt/node-26/bin/node`. Last recorded release: `1e324bc` → `a1be687`, November 27, 2026 at 00:35 UTC ([record](#retired-projects-removed-november-27-2026)). |
-| **`main`** | `06ac15a` (`a1be687` plus its release record and the Phase 2 plan), pushed to GitHub and Codeberg, plus the commit with the finished Phase 2 steps (2026-11-30), pushed to both. |
+| **Open items** | Waiting on the owner: link-preview metadata (2.13, 2.14); the first posts (2.15); whether anything should expire the pre-migration dumps (2.6, nothing does today; four dumps of 21,568 bytes); Q-3 and Q-4. |
+| **Live site** | https://dunamismax.com. `/srv/www/dunamismax.com/current` → `1a35f90`, `dunamismax` active on `/opt/node-26/bin/node`. Last recorded release: `a1be687` → `1a35f90`, November 30, 2026 at 13:05:51 UTC ([record](#phase-2-release-november-30-2026)). |
+| **`main`** | `1a35f90` (live) plus its release record, pushed to GitHub and Codeberg. |
 | **Last updated** | 2026-11-30 |
 
 ## How to use this file
@@ -210,11 +210,11 @@ step carries one tag:
   - Done when: both read correctly; a search of README, AGENTS and the
     undated parts of `docs/` for "fifteen" and "4322" finds nothing stale;
     `git diff --check`.
-  - Evidence: the commit after `06ac15a`, not released (2026-11-30). README says thirteen projects;
+  - Evidence: `c8b25f8`, released in `1a35f90` on 2026-11-30 ([record](#phase-2-release-november-30-2026)). README says thirteen projects;
     AGENTS.md names 54311. The search finds neither word outside dated records;
     `git diff --check` clean.
 
-- [ ] **2.2 · Correct the public copy left stale by M.6 and M.7.** Owner gate:
+- [x] **2.2 · Correct the public copy left stale by M.6 and M.7.** Owner gate:
   the wording. The most important step here (priority 1, Honest). No card in
   `src/lib/projects.ts` lists Go in its stack, and the only game project is
   RiverMind Poker, whose table server is TypeScript with bots trained in
@@ -262,9 +262,14 @@ step carries one tag:
     `tests/http.ts` pins the new Home text, the manifest and feed
     descriptions, and the absence of "game servers", "Go and Python", "eight
     public" and "Alembic" on every page. `make verify`: 212 / 204 / 212 HTTP.
-  - Remaining: the release and its public check.
+  - Evidence: `1a35f90`, released 2026-11-30 at 13:05:51 UTC
+    ([record](#phase-2-release-november-30-2026)). Over public HTTPS: Home
+    reads "seven public websites, three development previews, a live poker
+    table server"; the manifest and the feed carry the new description; Home,
+    About, Projects, Contact, Blog and the 404 page contain none of the stale
+    phrases.
 
-- [ ] **2.3 · Make the footer year agree on every page.** Owner gate: the
+- [x] **2.3 · Make the footer year agree on every page.** Owner gate: the
   wording. Settle it before January 1, 2027.
   - `src/routes/+layout.svelte:97` renders `new Date().getUTCFullYear()`.
     Home, Blog and posts compute it on each request; About, Contact and
@@ -282,7 +287,9 @@ step carries one tag:
     at 320, 375, 768 and 1440 px in both schemes: footer text identical
     everywhere, no horizontal overflow, no `<script>` (only the off-screen
     skip link and nav link the baseline also has).
-  - Remaining: the release.
+  - Evidence: `1a35f90`, released 2026-11-30; over public HTTPS every one
+    of Home, About, Projects, Contact, Blog and the 404 page reads
+    "© Stephen Sawyer.".
 
 #### Code and deploy hardening
 
@@ -301,7 +308,7 @@ step carries one tag:
     `isValidSlug`; `tests/http.ts` has `/blog/` plus a 181-character slug in
     its 404 list; the rehearsal passes; `docs/architecture.md` and AGENTS.md
     section 7 name the helper where they name the slug grammar.
-  - Evidence: the commit after `06ac15a`, not released. `isValidSlug` and `SLUG_MAX_LENGTH` in
+  - Evidence: `c8b25f8`, released in `1a35f90` on 2026-11-30 ([record](#phase-2-release-november-30-2026)). `isValidSlug` and `SLUG_MAX_LENGTH` in
     `src/lib/validation.ts`, used by `bin/server.ts`, the post route and
     `validateSlug`; the unit test covers 180 and 181 characters (plain and
     hyphenated) and pins that the pattern alone has no limit. `/blog/` plus 181
@@ -318,13 +325,13 @@ step carries one tag:
     The HTTP checks cannot trigger this path; say in `Evidence:` how it was
     exercised (for example a unit test of the extracted error handler) or
     that it was not.
-  - Evidence: the commit after `06ac15a`, not released. The handler's failure path is
+  - Evidence: `c8b25f8`, released in `1a35f90` on 2026-11-30 ([record](#phase-2-release-november-30-2026)). The handler's failure path is
     `failResponse` in `src/lib/http.ts` (500 and the message before headers,
     `destroy()` after). A unit test drives both paths with a fake response; the
     path was not triggered through the real server, which the HTTP checks
     cannot do. Gates and rehearsal pass.
 
-- [ ] **2.6 · Write the pre-migration dump atomically, and confirm its
+- [x] **2.6 · Write the pre-migration dump atomically, and confirm its
   retention.** Agent for the script; retention belongs to ubuntu-vm-backup.
   - `deploy/deploy.sh:42` streams `pg_dump` straight to
     `pre-migrate-<commit>.dump`, so an interrupted dump leaves a partial file
@@ -343,7 +350,7 @@ step carries one tag:
     record shows the dump under its final name with no `.tmp` left; the
     retention answer is recorded here, and in `docs/production.md` if a rule
     exists.
-  - Done so far (the commit after `06ac15a`, not released): `deploy/deploy.sh` writes
+  - Done so far (`c8b25f8`, released in `1a35f90` on 2026-11-30 ([record](#phase-2-release-november-30-2026))): `deploy/deploy.sh` writes
     `pre-migrate-<commit>.dump.tmp` under the same umask, removes a leftover
     first, renames it on success and prints the final name and size; `bash -n`
     and shellcheck pass; `docs/production.md` describes it.
@@ -354,9 +361,12 @@ step carries one tag:
     under `/var/backups`; the host contract (`docs/web-platform.md` section 8,
     step 3) and `docs/BACKUPS.md` name the dump path but no retention. Three
     dumps of 21,568 bytes, so it is not urgent.
-  - Remaining: the next release record shows the dump under its final name
-    with no `.tmp`; the owner decides in ubuntu-vm-backup whether anything
-    should expire these dumps (raise it there, do not delete by hand).
+  - Evidence: the `1a35f90` deploy printed `Pre-migration dump
+    /var/backups/dunamismax.com/pre-migrate-1a35f90….dump (21568 bytes)`, and
+    the directory then held four dumps under their final names, mode 0600, and
+    no `.tmp` ([record](#phase-2-release-november-30-2026)).
+  - Open, for the owner in ubuntu-vm-backup: whether anything should expire
+    these dumps. Do not delete them by hand.
 
 - [x] **2.7 · Remove dead files.** Agent.
   - `deploy/strip-caddy-blocks.awk`: nothing in the repository refers to it
@@ -372,7 +382,7 @@ step carries one tag:
     wanted, and validate the result with the host's Caddy binary.
   - Done when: the files are gone and the gates pass, including the shell
     checks.
-  - Evidence: the commit after `06ac15a`, not released. `deploy/strip-caddy-blocks.awk`,
+  - Evidence: `c8b25f8`, released in `1a35f90` on 2026-11-30 ([record](#phase-2-release-november-30-2026)). `deploy/strip-caddy-blocks.awk`,
     `storage/.gitkeep` and the two `.gitignore` lines are gone; a read-only
     host check found no `storage` in ubuntu-vm-backup's
     `config/applications.json` or `bin/web-conformance`. `/storage/drafts/test.txt`
@@ -390,7 +400,7 @@ step carries one tag:
     input, invalid input, no row created) and on an existing slug (behavior
     unchanged); `docs/content.md` describes it; the rehearsal passes; no post
     body or credential appears in any output.
-  - Evidence: the commit after `06ac15a`, not released. `changePost` returns `{post, isNew}`;
+  - Evidence: `c8b25f8`, released in `1a35f90` on 2026-11-30 ([record](#phase-2-release-november-30-2026)). `changePost` returns `{post, isNew}`;
     `validate` on a missing slug checks the fields as `create` would, writes
     nothing and the CLI says "new slug". `tests/database.ts` covers a valid new
     slug, a missing title and a missing body (no row created, no body in
@@ -407,7 +417,7 @@ step carries one tag:
     about the look; default: unchanged.
   - Done when: the built Home and Projects HTML is byte-identical before and
     after; the unit tests are updated; the gates pass.
-  - Evidence: the commit after `06ac15a`, not released. `Project.highlight`; the unit test pins it
+  - Evidence: `c8b25f8`, released in `1a35f90` on 2026-11-30 ([record](#phase-2-release-november-30-2026)). `Project.highlight`; the unit test pins it
     to RustDesk alone. The baseline build and the 2.4–2.9 build served from one
     populated disposable database answered 13 paths (Home, Projects, About,
     Contact, Blog and page 2, a post, the feed, a 404, robots, manifest,
@@ -428,7 +438,7 @@ step carries one tag:
     schemes, with each page in turn as the current one; the indicator is
     still visible; the header height before and after is noted; browser
     review.
-  - Evidence: the commit after `06ac15a`, not released. `.desktop-nav a { position: relative }` and
+  - Evidence: `c8b25f8`, released in `1a35f90` on 2026-11-30 ([record](#phase-2-release-november-30-2026)). `.desktop-nav a { position: relative }` and
     an absolute `::after` (2 px, inset 0.9 rem, at the link's bottom edge).
     Headless Chrome against the baseline and new builds, Home, Projects, Blog,
     About and Contact at 768 and 1440 px in both schemes: before, the current
@@ -451,7 +461,7 @@ step carries one tag:
     `<h1>`; the cards' computed styles are unchanged; the rehearsal passes;
     browser review with posts present (production has none, so use the
     rehearsal data or a local database).
-  - Evidence: the commit after `06ac15a`, not released. `<h2 class="post-card__title">` with a
+  - Evidence: `c8b25f8`, released in `1a35f90` on 2026-11-30 ([record](#phase-2-release-november-30-2026)). `<h2 class="post-card__title">` with a
     reset (`margin`, `line-height`, `letter-spacing`, `overflow-wrap`,
     `unicode-bidi`); Home's latest card wraps its date in
     `<time datetime="YYYY-MM-DD">`. Populated HTTP checks assert ten `<h2>`s
@@ -478,7 +488,7 @@ step carries one tag:
     Projects, About, Contact, Blog and the 404 page are identical before and
     after at the four widths in both schemes (the method of the Phase 1
     local record); the compiled `/css/site.css` is smaller; the gates pass.
-  - Evidence: the commit after `06ac15a`, not released. The `.nav-card*` and `.post-tags` selectors
+  - Evidence: `c8b25f8`, released in `1a35f90` on 2026-11-30 ([record](#phase-2-release-november-30-2026)). The `.nav-card*` and `.post-tags` selectors
     and the `max-width: 420px` block are gone; `profile-contact`, `brand-word`
     and `footer-brand-block` were dropped from the markup (rendering stays).
     Measured on its own, before 2.10 and 2.11: headless Chrome compared every
@@ -557,6 +567,9 @@ step carries one tag:
   - Done when: every finished code step above is live in a release whose
     record meets the [release record contents](#release-record-contents),
     and **Now** names the live commit.
+  - Done so far: batches (a), (b) and the 2.2 and 2.3 part of (c) are live in
+    `1a35f90` ([record](#phase-2-release-november-30-2026)).
+  - Remaining: 2.13 and 2.14 when the owner approves them, then their release.
 
 #### Checked and left alone
 
@@ -599,7 +612,8 @@ else is saved: copy the output into the record as you run it.
   five groups.
 - Maintenance (**M.n** steps above).
 - [ ] **Phase 2 · Review follow-up** (opened November 30, 2026). Steps
-  2.1–2.18 [above](#phase-2--review-follow-up-opened-november-30-2026).
+  2.1–2.18 [above](#phase-2--review-follow-up-opened-november-30-2026);
+  2.1–2.12 live at `1a35f90` since November 30, 2026.
 
 ## Gates
 
@@ -634,6 +648,18 @@ release record below.
 
 Newest first; keep eight. Date, step IDs, what changed, checks actually run,
 next action.
+
+**2026-11-30 · 2.2 and 2.3 built; Phase 2 released: `a1be687` →
+`1a35f90`.** Owner approved the proposed copy and footer wording as
+suggested and asked for a deploy. Copy applied (Go stays in About's language
+list, which the proposal left unchanged), tests pin it, dated evidence in
+`docs/portfolio.md`. Checks run: `make verify` on the Mac (212 / 204 / 212
+HTTP), headless-Chrome footer and overflow review at the four widths in both
+schemes, `deploy/build.sh` on the VM, a fresh host backup (`5c86320`,
+restore verification passed), `deploy/deploy.sh`, then independent public
+and host checks. Another session's host backup held the lock first; this
+release waited for it and did not touch it. Next action: ask the owner about
+2.13 and 2.14.
 
 **2026-11-30 · Phase 2 agent steps built: 2.1, 2.4, 2.5, 2.7–2.12, and
 2.6's script.** Owner asked for the next steps and as much as could be done.
@@ -747,23 +773,59 @@ archive still required a retired `200.html`. Both were fixed in
 ubuntu-vm-backup (`d05d4f8`, `58a8a44`, `b931862`) before cutover; see the
 [record](#portfolio-updates-november-20-2026). Next action: M.1.
 
-**2026-11-20 · Docs: README, BUILD and AGENTS restructured.** Asked to bring
-the three files in line with the owner's other repositories (RiverMind
-Poker, C From The Ground Up). BUILD gains **Now**, settled decisions,
-open questions with defaults, maintenance steps, this log and a fixed list of
-release record contents; every earlier record below is unchanged. AGENTS is
-reorganized into roles and autonomy, session workflow, git, parallel sessions,
-conventions, gates, deployment, security, toolchain and pitfalls. README
-describes the site as it is now. A read-only check found production on
-`fb9ea59` with no release record (M.1). Docs only: `git diff --check`; no code
-changed. Next action: M.1.
-
 ---
 
 ## Release history
 
 Dated records, newest first. They are evidence as written at the time and are
 not rewritten; later sections supersede earlier directions where they say so.
+
+## Phase 2 release (November 30, 2026)
+
+Phase 2 steps 2.1–2.12 (`c8b25f8` and `1a35f90`): HTTP boundary and deploy
+hardening, `validate` on new slugs, level nav labels, post headings, the
+stylesheet tidy, corrected public copy and a footer without a year. No schema
+or Caddy change.
+
+- [x] Released to production (owner-authorized), November 30, 2026 at
+  13:05:51 UTC: `a1be687` → `1a35f90`.
+  - Source: `1a35f9063cae1c47a193f40c7396ebbeaa48302a` pushed to GitHub and
+    Codeberg (`ls-remote` shows it on both); VM checkout pulled clean to it.
+  - Build (`deploy/build.sh`, sawyer, outside the lock, Node 26.13.1 and pnpm
+    12.18.0): check, db:check, unit tests, production build and shell checks
+    passed; `rehearsal.log`: PostgreSQL suite passed, 212 populated / 204
+    outage / 212 recovered HTTP checks.
+  - Pre-release backup (D-9): `bin/backup --push` ran 13:00:17–13:05:30 UTC
+    and committed snapshot `5c86320` in ubuntu-vm-backup; restore
+    verification passed (`postgres-verify` restored every database, including
+    `dunamismax`; `applications-verify` PASS, 12 artifacts, dunamismax.com
+    `a1be687` answering 200 from the recovered copy); GitHub and Codeberg both
+    verified `5c86320`. Another session's backup (snapshot `9ce7557`) ran
+    just before and was left alone.
+  - Deploy (`with-deploy-lock bash …/deploy/deploy.sh 1a35f90…`, 13:05:45–
+    13:05:52 UTC): staged `releases/1a35f90…`; pre-migration dump
+    `pre-migrate-1a35f90….dump` (21,568 bytes, final name, no `.tmp` left);
+    schema step `adopted: false`, 1 migration of 1 available, 0 rows;
+    privilege report: production roles verified. Candidate: 203 HTTP checks
+    (empty blog). Switch and restart; 203 HTTP checks on the live port;
+    `web-live`: `/opt/node-v26.13.1-linux-x64/bin/node`, `releases/1a35f90…`,
+    revision `1a35f90…`, `current`. Caddy fragment unchanged, not applied.
+    Public HTTPS: 203 HTTP checks; `web-deploy` journal line at 13:05:51.
+  - Independent checks: `current` → `releases/1a35f90…`; `dunamismax`,
+    `caddy` and `postgresql@18-main` active; the main process runs as
+    `dunamismax-web` on `/opt/node-26/bin/node`, listening only on
+    127.0.0.1:4311, with no candidate listener left; no failed units; the
+    unit journal since the restart shows only the stop, start and listening
+    lines. From outside: `/healthz` reports `1a35f90` with `"database":"ok"`;
+    Home, About, Projects, Contact and Blog answer 200 and the 404 page 404,
+    each with "© Stephen Sawyer.", no `<script>` and none of the stale
+    phrases; the manifest and feed carry the new description; the CSP and
+    no-store headers are unchanged; `/blog/` plus 181 characters answers 404;
+    the www redirect answers 301 with path and query; nine sibling sites
+    answer 200. On About at 1440 px all four nav labels share one text top
+    (20.09 px) and the header is 58.27 px (66.66 px before).
+  - Post-release backup: not run; the daily snapshot at about 07:30 UTC will
+    include this release.
 
 ## Retired projects removed (November 27, 2026)
 
