@@ -8,13 +8,13 @@ this file records what is done.
 
 | | |
 | --- | --- |
-| **Current work** | Maintenance. Every planned phase is complete. M.7 (two retired game projects removed from the portfolio) is live at `a1be687`. M.6 (five portfolio cards corrected against the live host) is live at `1e324bc`. M.5 (host web-platform contract: pnpm 12.18.0, Node 26.13.1, baseline pins, fix-forward deploy with a candidate check) is live at `f2cb23c`. No feature work is planned. |
-| **Next step** | None planned. The open items below wait on the owner. |
+| **Current work** | [Phase 2 · Review follow-up](#phase-2--review-follow-up-opened-november-30-2026), opened 2026-11-30 from a code review of `97a2f85`: public copy left stale by M.6 and M.7, small hardening, accessibility and metadata polish, and owner decisions about content. Eighteen steps, none started. Before it: M.7 (two retired game projects removed from the portfolio) is live at `a1be687`. M.6 (five portfolio cards corrected against the live host) is live at `1e324bc`. M.5 (host web-platform contract: pnpm 12.18.0, Node 26.13.1, baseline pins, fix-forward deploy with a candidate check) is live at `f2cb23c`. |
+| **Next step** | 2.1 (internal doc drift) needs no decision. Then the code steps 2.4–2.9 and the presentation steps 2.10–2.12, in any order. 2.2 (stale public copy) matters most and waits on the owner's wording: propose it in one message. 2.3 (footer year) should be settled before January 1, 2027. |
 | **In progress** | Nothing claimed. |
-| **Open items** | Public copy outside the project cards is still the owner's call: Home says "eight public websites" (the host serves seven public websites and four `noindex` previews), and About lists Alembic; RiverMind's table server is TypeScript now ([portfolio evidence](docs/portfolio.md)). |
+| **Open items** | Waiting on the owner: wording for the stale copy in 2.2, which takes in the two earlier items (Home says "eight public websites" while the host serves seven public websites and four `noindex` previews, and About lists Alembic; RiverMind's table server is TypeScript now, [portfolio evidence](docs/portfolio.md)); the footer year (2.3); link-preview metadata (2.13, 2.14); the first posts (2.15); Q-3 and Q-4. Unverified: whether anything on the host expires the pre-migration dumps (2.6). |
 | **Live site** | https://dunamismax.com. `/srv/www/dunamismax.com/current` → `a1be687`, `dunamismax` active on `/opt/node-26/bin/node`. Last recorded release: `1e324bc` → `a1be687`, November 27, 2026 at 00:35 UTC ([record](#retired-projects-removed-november-27-2026)). |
-| **`main`** | `a1be687` plus this release record, pushed to GitHub and Codeberg. |
-| **Last updated** | 2026-11-27 |
+| **`main`** | `97a2f85` (`a1be687` plus its release record) plus the Phase 2 plan, a docs-only commit to this file, pushed to GitHub and Codeberg. |
+| **Last updated** | 2026-11-30 |
 
 ## How to use this file
 
@@ -61,6 +61,8 @@ Use the default until the owner decides otherwise.
 | --- | --- | --- |
 | Q-1 | ~~Retire the MySQL migration tooling?~~ | **Decided by the owner, 2026-11-21:** removed in M.5 (`bin/migrate-data.ts`, `migrate:data`, `mysql2`); MySQL is retired on the host and nothing else used them. |
 | Q-2 | Prune the retained PHP/MySQL recovery material? | Keep as recovery evidence. Older release directories are expired by the host's `server-disk-cleanup` (it keeps five); they are not a way back. |
+| Q-3 | Allow a strict Markdown subset in posts (headings, code blocks, lists, links)? It changes D-4. | Keep plain text. Step 2.16 stays unstarted until the owner decides; ask again once a few posts exist and the limit has been felt. |
+| Q-4 | Add `/sitemap.xml`, a new public URL? | Not before the first post is published (2.15); then ask. Step 2.17. |
 
 ## Steps
 
@@ -175,6 +177,309 @@ Use the default until the owner decides otherwise.
     `a1be687` on November 27, 2026 at 00:35 UTC,
     [record](#retired-projects-removed-november-27-2026).
 
+### Phase 2 · Review follow-up (opened November 30, 2026)
+
+From a code review of `97a2f85`. Every finding below was rechecked on November
+30, 2026 against the code, and where a step says so against the live site and
+a read-only look at the host. The review found the design sound (three
+least-privilege roles, checked migrations, the rehearsal, fix-forward
+deploys); this phase is the list of what it found to fix or improve. Nothing
+here changes a settled decision unless the owner answers Q-3.
+
+Baseline when the phase opened (Mac, Node 26.13.1, pnpm 12.18.0):
+`pnpm run check` 0 errors and 0 warnings, `pnpm run db:check`, 10 unit tests.
+The build, rehearsal, shell checks and audit were not run in that session.
+
+File and line references are to `97a2f85`; recheck them before editing. Each
+step carries one tag:
+
+- **Agent**: do it. Committing and releasing stay owner gates (AGENTS.md
+  section 2).
+- **Presentation**: an agent step that also needs the browser review gate
+  (320, 375, 768 and 1440 px, light and dark).
+- **Owner gate**: get the owner's approval of the named thing first.
+- **Owner**: only the owner can do it.
+
+#### Honesty first
+
+- [ ] **2.1 · Fix internal doc drift.** Agent.
+  - `README.md:16` says "fifteen projects in five groups"; the inventory has
+    thirteen since M.7.
+  - `AGENTS.md:342` says `TEST_WEB_PORT` replaces 4322; `deploy/rehearse.sh:8`
+    has defaulted to 54311 since M.5 (`README.md:98` is already right).
+  - Done when: both read correctly; a search of README, AGENTS and the
+    undated parts of `docs/` for "fifteen" and "4322" finds nothing stale;
+    `git diff --check`.
+
+- [ ] **2.2 · Correct the public copy left stale by M.6 and M.7.** Owner gate:
+  the wording. The most important step here (priority 1, Honest). No card in
+  `src/lib/projects.ts` lists Go in its stack, and the only game project is
+  RiverMind Poker, whose table server is TypeScript with bots trained in
+  Python ([evidence](docs/portfolio.md)). These places still say otherwise:
+  - `src/lib/config.ts:7`, the site description: "Go and Python game
+    servers". It is the default meta description, the Open Graph and Twitter
+    descriptions, the manifest description and the feed's channel description
+    (`src/lib/rss.ts:9`).
+  - `src/routes/blog/+page.svelte:8`, the lede: "Go and Python game servers".
+  - `src/routes/+layout.svelte:70`, the footer copy on every page: "game
+    servers", and "Go" in the language list. (Line 98, the colophon, is
+    correct.)
+  - `src/routes/+page.svelte:17`: "eight public websites" (seven public
+    websites and four `noindex` previews when last counted; recount on the
+    host). Line 26: "Go" as a `stack-chip--strong` primary chip. Line 117:
+    "game servers".
+  - `src/routes/about/+page.svelte:6`: "Go and Python on the server". Line
+    64: "Authoritative game servers". Line 65: Alembic. Line 80: "reach for
+    Go, Python, or Swift" (Home line 16 already says "Python and Swift").
+    Line 63 lists Go among the languages.
+  - `src/routes/about/+page.ts:3`, the About meta description: "game
+    servers".
+  - `src/lib/projects.ts:210`, the Games & play summary: "Game projects with
+    real servers behind them", for a group that now holds one card. The
+    single card also leaves the second column empty from 768 px up. Default:
+    keep the group and make the summary singular.
+  - Whether Go stays as a skill the owner has (About line 63) is the owner's
+    statement about their own experience. The fix is for claims that the
+    site's current projects use it.
+  - Do: send the owner one message with exact replacement wording for every
+    line above, then apply what they approve.
+  - Done when: the approved wording is in; `docs/portfolio.md` has a dated
+    entry for the claims; `tests/http.ts` pins text that is still true (it
+    pins "SvelteKit and TypeScript web development" on `/about`); a search of
+    `src/` for "Go and Python", "game servers", "eight public" and "Alembic"
+    finds only what the owner chose to keep; the gates pass; a release serves
+    it, and its public check reads the live pages, the manifest and the feed.
+
+- [ ] **2.3 · Make the footer year agree on every page.** Owner gate: the
+  wording. Settle it before January 1, 2027.
+  - `src/routes/+layout.svelte:97` renders `new Date().getUTCFullYear()`.
+    Home, Blog and posts compute it on each request; About, Contact and
+    Projects are prerendered and keep the year of the build. From January 1,
+    2027 until the next release the two sets would disagree (2027 and 2026).
+    The live About page read "© 2026 Stephen Sawyer." on November 30, 2026.
+  - Default: drop the year ("© Stephen Sawyer."), which cannot drift. The
+    alternative is a release early each January.
+  - Done when: every page renders the same line whatever the date; if the
+    wording changed, the owner approved it; the footer passes the browser
+    review.
+
+#### Code and deploy hardening
+
+- [ ] **2.4 · Enforce the 180-character slug limit at the HTTP boundary.**
+  Agent.
+  - `SLUG_PATTERN` has no length limit; only `validateSlug` adds `<= 180`
+    (`src/lib/validation.ts:4-5`). `bin/server.ts:23` and
+    `src/routes/blog/[slug]/+page.server.ts:7` test the pattern alone, so
+    `/blog/` followed by a longer slug passes the allowlist and reaches
+    `posts.find` and a PostgreSQL query. The column is `varchar(180)`, so it
+    can never match. The cost is small (a parameterized query, bounded by
+    Node's request-line limit), but the allowlist should equal the grammar.
+  - Do: export `isValidSlug(slug)` (length and pattern) and use it in
+    `bin/server.ts`, the post route and `validateSlug`.
+  - Done when: a unit test covers 180 and 181 characters through
+    `isValidSlug`; `tests/http.ts` has `/blog/` plus a 181-character slug in
+    its 404 list; the rehearsal passes; `docs/architecture.md` and AGENTS.md
+    section 7 name the helper where they name the slug grammar.
+
+- [ ] **2.5 · Do not append to a response that has already started.** Agent.
+  - `bin/server.ts:25-29`: if the handler rejects after headers are sent,
+    `res.end('Please try again shortly.')` adds plain text to a partial HTML
+    or XML body.
+  - Do: destroy the response when `res.headersSent`; otherwise answer 500
+    with the message, as now.
+  - Done when: both paths are in the code and the gates and rehearsal pass.
+    The HTTP checks cannot trigger this path; say in `Evidence:` how it was
+    exercised (for example a unit test of the extracted error handler) or
+    that it was not.
+
+- [ ] **2.6 · Write the pre-migration dump atomically, and confirm its
+  retention.** Agent for the script; retention belongs to ubuntu-vm-backup.
+  - `deploy/deploy.sh:42` streams `pg_dump` straight to
+    `pre-migrate-<commit>.dump`, so an interrupted dump leaves a partial file
+    under the name of a good one.
+  - Do: write to `pre-migrate-<commit>.dump.tmp` in the same directory under
+    the same umask, `mv -f` it on success, and remove a leftover `.tmp`
+    first. The final path and mode stay as the host contract gives them
+    (section 8, step 3).
+  - Retention: on November 30, 2026 `/var/backups/dunamismax.com/` held three
+    dumps, one for each deploy since November 21 (21,568 bytes each), and a
+    search of `/usr/local/sbin/server-disk-cleanup` found no mention of
+    `pre-migrate` or `/var/backups`. Whether anything expires them is
+    unverified. Confirm it in ubuntu-vm-backup; if nothing does, raise it
+    with the owner there. Do not delete dumps by hand.
+  - Done when: the script passes `bash -n` and shellcheck; the next release
+    record shows the dump under its final name with no `.tmp` left; the
+    retention answer is recorded here, and in `docs/production.md` if a rule
+    exists.
+
+- [ ] **2.7 · Remove dead files.** Agent.
+  - `deploy/strip-caddy-blocks.awk`: nothing in the repository refers to it
+    since M.5 moved Caddy updates to `caddy-apply`.
+  - `storage/.gitkeep` and `.gitignore:11-12`: nothing reads or writes
+    `storage/`. Keep `/storage/drafts/test.txt` in the 404 list of
+    `tests/http.ts`. First confirm that the host backup inventory
+    (`config/applications.json` in ubuntu-vm-backup) and `web-conformance` do
+    not expect the directory.
+  - Optional: `deploy/Caddyfile` mixes spaces (lines 2, 6 and 17) with tabs.
+    Any byte change makes the next deploy run `caddy-apply`
+    (`deploy/deploy.sh:91-93`), so change it only in a release where that is
+    wanted, and validate the result with the host's Caddy binary.
+  - Done when: the files are gone and the gates pass, including the shell
+    checks.
+
+- [ ] **2.8 · Let `dunamismax-posts validate` check a post that does not
+  exist yet.** Agent.
+  - `src/lib/publisher.ts:19-20`: `validate` selects the row first and fails
+    with "Post not found", so a new draft cannot be checked before `create`.
+  - Do: when the command is `validate` and the slug is new, validate the
+    supplied fields as `create` would, write nothing, and say the slug is
+    new.
+  - Done when: `tests/database.ts` covers `validate` on a new slug (valid
+    input, invalid input, no row created) and on an existing slug (behavior
+    unchanged); `docs/content.md` describes it; the rehearsal passes; no post
+    body or credential appears in any output.
+
+- [ ] **2.9 · Rename the card accent flag.** Agent.
+  - `Project.featured` (`src/lib/projects.ts:23`, set only on RustDesk at
+    line 134) adds the accent top border through `project-card--featured`.
+    `featuredProjects` (line 242) is something else: the six cards on Home.
+  - Do: rename the property to `highlight`. The class name can stay.
+    Whether other cards should carry the border is the owner's decision
+    about the look; default: unchanged.
+  - Done when: the built Home and Projects HTML is byte-identical before and
+    after; the unit tests are updated; the gates pass.
+
+#### Presentation and accessibility
+
+- [ ] **2.10 · Keep the active desktop nav label level with the others.**
+  Presentation.
+  - `src/styles/site.css:162-171`: `.desktop-nav a.is-current::after` is in
+    normal flow, so the active link is taller and its label is centered
+    higher. Measured on the live site at 1440 px on November 30, 2026: the
+    active label's text top is at 20.09 px and the other three at 24.29 px;
+    the link boxes are 43.27 px and 34.88 px tall.
+  - Do: `position: relative` on `.desktop-nav a` and an absolutely
+    positioned `::after`.
+  - Done when: all four labels share one text top at 768 and 1440 px in both
+    schemes, with each page in turn as the current one; the indicator is
+    still visible; the header height before and after is noted; browser
+    review.
+
+- [ ] **2.11 · Give blog cards real headings and dates.** Presentation.
+  - `src/routes/blog/+page.svelte:10`: each post title is a
+    `<span class="post-card__title">`, so heading navigation skips every
+    post. Use `<h2 class="post-card__title">` with a reset in the stylesheet
+    so the card looks the same.
+  - `src/lib/components/LatestCard.svelte:9`: the date is plain text. Wrap
+    it in `<time datetime="…">` as `/blog` and the post page do.
+  - Done when: the populated HTTP checks assert an `<h2>` per post on `/blog`
+    and a `<time datetime=` in Home's latest card; every page still has one
+    `<h1>`; the cards' computed styles are unchanged; the rehearsal passes;
+    browser review with posts present (production has none, so use the
+    rehearsal data or a local database).
+
+- [ ] **2.12 · Tidy the preserved stylesheet.** Presentation. A deliberate
+  change to a preserved file: prove that nothing renders differently.
+  - Unused selectors: `.nav-card`, `.nav-card-grid`, `.nav-card__title`,
+    `.nav-card__detail` and `.post-tags` (`src/styles/site.css` lines 292,
+    455, 469, 503, 508-509, 516, 524-525, 596 and 739). No markup uses them.
+  - Redundant: `@media (max-width: 420px)` at lines 756-758 sets the padding
+    that the `max-width: 767px` rule at lines 759-761 sets again.
+  - Classes in markup with no rule: `profile-contact`
+    (`src/routes/about/+page.svelte:7`), `brand-word` and
+    `footer-brand-block` (`src/routes/+layout.svelte:50` and `:65`). Drop the
+    class or add a rule only where one is wanted; default: rendering stays
+    as it is.
+  - Done when: the computed styles and box sizes of every element on Home,
+    Projects, About, Contact, Blog and the 404 page are identical before and
+    after at the four widths in both schemes (the method of the Phase 1
+    local record); the compiled `/css/site.css` is smaller; the gates pass.
+
+#### Metadata
+
+- [ ] **2.13 · Emit `article:published_time` on posts.** Owner gate:
+  metadata.
+  - `src/routes/+layout.svelte:31-37` emits `og:type` `article` for a post
+    but no time. Pass the ISO time through the page `meta` from
+    `src/routes/blog/[slug]/+page.server.ts`.
+  - Done when: the populated HTTP checks assert the tag on a post and its
+    absence elsewhere; the rehearsal passes.
+
+- [ ] **2.14 · Add a link-preview image.** Owner gate: branding and
+  metadata.
+  - `static/` holds only `icon.svg`; there is no `og:image`, and
+    `twitter:card` is `summary`. Most unfurlers ignore SVG, so shared links
+    show no image.
+  - Do: one self-hosted 1200×630 PNG whose design the owner approves;
+    `og:image` as an absolute URL from `APP_URL`, with width, height and alt;
+    `twitter:card` `summary_large_image`. Add the path to `routes` and
+    `cachePolicy` in `bin/server.ts` and to the content-type and cache pins
+    in `tests/http.ts`.
+  - Done when: the tags are on every 200 page and absent from error pages;
+    the image answers 200 with the pinned headers; the gates and rehearsal
+    pass; no third-party asset is involved.
+
+#### Content and owner decisions
+
+- [ ] **2.15 · Publish the first posts.** Owner.
+  - The review's largest gap between the engineering and what a visitor
+    sees: production had 0 posts at the November 27 release, so `/blog`
+    shows the empty state. Two or three short technical posts would do; the
+    review suggested why the site is script-free SvelteKit with
+    least-privilege PostgreSQL roles, and how the age-encrypted backups and
+    isolated restore checks work.
+  - An agent may help draft in conversation if the owner asks. Drafts never
+    go into the repository, a log or a report. Publishing uses
+    `dunamismax-posts` on the host ([docs/content.md](docs/content.md)).
+  - Done when: at least one post is public and `/blog`, the feed and Home's
+    latest card show it over public HTTPS; record the date here, not the
+    content.
+
+- [ ] **2.16 · A strict Markdown subset for posts.** Blocked on Q-3, which
+  changes D-4. Default: do not build it.
+  - `src/lib/text.ts:3-5` turns blank lines into paragraphs and newlines
+    into breaks, and nothing else: no subheadings, code blocks, lists or
+    links. `src/styles/site.css:598-655` already styles those elements
+    inside `.post-body`.
+  - If the owner approves: server-side only; escape first, so raw HTML stays
+    literal; links limited to `https:` and `mailto:`; no images or embeds
+    unless asked for; the same CSP and zero browser JavaScript; correct in
+    both RSS encoding layers; a small renderer in the repository rather than
+    a new dependency, or else one pinned and audited package; unit tests for
+    escaping and for every construct; D-4, `docs/content.md`,
+    `docs/architecture.md` and README updated in the same change.
+
+- [ ] **2.17 · Add `/sitemap.xml`.** Blocked on Q-4. Default: not before
+  2.15.
+  - If the owner approves: a server-rendered endpoint listing the static
+    pages and the slugs in `app.public_posts`, read as the web role;
+    canonical URLs from `APP_URL`; no-store; 503 with `Retry-After: 60`
+    during an outage; a `Sitemap:` line in `robots.txt`; the path in
+    `routes` in `bin/server.ts` and pinned in `tests/http.ts`.
+
+- [ ] **2.18 · Release the Phase 2 work.** Owner gate, for each release.
+  - Suggested batches: (a) 2.1 and 2.4–2.9, no visible change; (b)
+    2.10–2.12, presentation; (c) 2.2, 2.3, 2.13 and 2.14, copy and
+    metadata.
+  - Done when: every finished code step above is live in a release whose
+    record meets the [release record contents](#release-record-contents),
+    and **Now** names the live commit.
+
+#### Checked and left alone
+
+Recorded so a later session does not reopen them without new evidence.
+
+- `StateDirectory=dunamismax` (`deploy/dunamismax.service:18`). The review
+  called it unused. The application does not write there, but the line
+  matches the unit template in the host contract (`StateDirectory=example`),
+  and `/var/lib/dunamismax` exists and is empty. Keep it unless the contract
+  drops it.
+- Tailwind CSS 4. No Tailwind utility class is used in any `.svelte` file
+  today; all styling comes from `src/styles/site.css`, and `source(none)` in
+  `src/app.css` keeps unused utilities out of the served stylesheet. D-1
+  keeps Tailwind, and AGENTS.md section 7 says to use utilities for new
+  styling.
+
 ### Release record contents
 
 Every release record lists, each on its own evidence: source commit and both
@@ -200,6 +505,8 @@ else is saved: copy the output into the record as you run it.
 - [x] **Portfolio refresh** (November 20, 2026, `4fbdc4f`). Fifteen cards in
   five groups.
 - Maintenance (**M.n** steps above).
+- [ ] **Phase 2 · Review follow-up** (opened November 30, 2026). Steps
+  2.1–2.18 [above](#phase-2--review-follow-up-opened-november-30-2026).
 
 ## Gates
 
@@ -234,6 +541,21 @@ release record below.
 
 Newest first; keep eight. Date, step IDs, what changed, checks actually run,
 next action.
+
+**2026-11-30 · Phase 2 opened from a code review (plan only).** The owner
+asked for the findings of a review of `97a2f85` to be double-checked and
+written here as steps. Every finding was confirmed against the code; the
+active nav label's 4.2 px offset was measured and the "© 2026" footer read on
+the live site, and a read-only look at the host found three pre-migration dumps
+and nothing visibly expiring them. Two things the review missed are in the
+steps: `brand-word` and `footer-brand-block` also have no rule (2.12), and Go
+is in About's language list (2.2). One finding was not adopted:
+`StateDirectory=` matches the host contract's unit template and stays. Q-3
+and Q-4 are new. Checks run: `pnpm run check`, `pnpm run db:check`, 10 unit
+tests, `git diff --check`. Not run: build, rehearsal, shell checks, audit (no
+code changed). BUILD.md only, committed and pushed with the owner's
+approval; not a release. Next action: 2.1, then
+2.4–2.12; ask the owner for the 2.2 wording.
 
 **2026-11-27 · M.7 built and released: `1e324bc` → `a1be687`.** Owner asked
 for two retired game projects to be removed everywhere. Their cards, featured
