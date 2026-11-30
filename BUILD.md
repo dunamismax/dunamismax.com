@@ -663,7 +663,7 @@ dark, warm paper in the light, one gold accent in each.
     from its repository, its public response and the host; counts and names
     are pinned in `tests/http.ts`.
   - Evidence: the November 30 additions note in `docs/portfolio.md`.
-- [ ] **3.5 · Commit, push and release.** Owner gates, each on its own
+- [x] **3.5 · Commit, push and release.** Owner gates, each on its own
   (AGENTS.md section 2). The rehearsal covers the new paths. Authorized by the
   owner on 2026-11-30 ("commit and push and deploy the live site").
   - Done when: a release record meets the
@@ -699,7 +699,8 @@ else is saved: copy the output into the record as you run it.
   2.1–2.18 [above](#phase-2--review-follow-up-opened-november-30-2026);
   2.1–2.12 live at `1a35f90` since November 30, 2026.
 - [ ] **Phase 3 · Services redesign** (opened November 30, 2026). Steps
-  3.1–3.7 [above](#phase-3--services-redesign-opened-november-30-2026).
+  3.1–3.7 [above](#phase-3--services-redesign-opened-november-30-2026);
+  live at `11ef657` since November 30, 2026, with 3.4's questions open.
 
 ## Gates
 
@@ -734,6 +735,22 @@ release record below.
 
 Newest first; keep eight. Date, step IDs, what changed, checks actually run,
 next action.
+
+**2026-11-30 · Phase 3 released: `1a35f90` → `11ef657`.** Owner-authorized.
+`deploy/build.sh` on the VM passed (rehearsal 245 / 237 / 245 HTTP).
+`bin/backup --push` uploaded a fresh off-site snapshot (`10e885dc`) but
+twice refused to publish: its applications drill fails on HollerKey's voice
+probe, added to `ubuntu-vm-backup` by another session at 18:14 UTC; this
+site's database and release recovered and answered 200 in both runs. The
+checks AGENTS.md section 9 names were then run on their own against that
+snapshot and passed (`restore check`, `restore postgres-verify`: 18
+databases), and the release went ahead on that evidence; nothing in
+`ubuntu-vm-backup` was changed. `deploy/deploy.sh`: 236 HTTP checks on the
+candidate, the live port and public HTTPS. Independent host and public checks
+are in the record. The record was committed in two parts (`f7799ed`, then
+this one) because the script writing it stopped early. Next action: the
+owner's answers to 3.4, and the HollerKey drill failure, which blocks every
+host snapshot until its owning repository fixes it.
 
 **2026-11-30 · 3.6 and 3.7 built; Phase 3 committed for release.** The owner
 asked for a new résumé as a PDF, for it to be downloadable from the site, for
@@ -837,58 +854,68 @@ items), because that copy is an owner gate; no browser review at the four
 widths, since only text inside existing cards changed. Next action: none
 planned.
 
-**2026-11-21 · M.5 built and released: `be15ef5` → `f2cb23c`.** Owner asked to align the site with the host
-web-platform contract. pnpm 12.18.0 (`pnpm import`, then a clean
-`pnpm-lock.yaml`: the import had carried a `mysql2` peer resolution of
-drizzle-orm, removed), `pnpm-workspace.yaml` (`saveExact`, `engineStrict`,
-`allowBuilds: esbuild`, the `@esbuild-kit` override moved from `overrides` in
-`package.json`); Node 26.13.1 in `.node-version`, `engines`, CI, the unit and
-the publishing wrapper; `pg`/`@types/pg` 8.23.1 and `@types/node` 26.6.6 (the
-baseline); `mysql2` and the MySQL import tool removed (Q-1 decided), the
-adoption test now seeds its legacy rows with SQL. Rollback removed:
-`rollback.sh`, `cutover.sh`, `prepare.sh` and their docs, replaced by
-`deploy/build.sh` (sawyer, outside the lock) and `deploy/deploy.sh` (root,
-one lock: stage, dump, migrate as the service account, candidate, switch,
-verify, Caddy if changed, record). `/healthz` now runs a real query and
-reports `REVISION`, so it answers 503 during a database outage (previously
-always 200). The HTTP smoke check is compiled into the release
-(`dist/cli/tests/http.js`); the rehearsal's default web port moved from 4322
-(Field Cadence's) to 54311. Checks run on the VM with `node-26`: check (0
-errors, 0 warnings), db:check, 10 unit tests, build, rehearsal (database
-suite; 197 populated / 194 outage / 197 recovered HTTP checks), `bash -n`,
-shellcheck, `git diff --check`, `web-conformance` (conforms). tsx 4.20.6
-prints a Node 26 `module.register()` deprecation warning in dev and test runs
-only. The first build showed `install --prod` leaves dev packages in pnpm's
-virtual store, fixed forward in `f2cb23c`. Released with the new flow at
-15:39 UTC ([record](#host-contract-alignment-november-21-2026)); the old
-rollback pointer and the restore copies in the `/root` checkpoint were
-removed. Next action: none planned.
-
-**2026-11-20 · M.1 recorded, M.3 built, M.4 released: `eeeb06d` → `be15ef5`.** Asked to continue BUILD.md
-and improve the project. M.1: a read-only host inspection found two
-unrecorded cutovers, not one (`4fbdc4f` → `aef964e` at 14:26 UTC and
-`aef964e` → `fb9ea59` at 15:45 UTC) and a host-side unit rename between
-them; the [record](#refresh-record-and-deployment-names-november-20-2026)
-gives what survives and lists what does not. M.3 (added this session): one
-definition of the HTTP boundary, the robots and manifest cache fix, pinned
-headers in the HTTP checks, four new unit tests, release evidence kept by
-`cutover.sh` and `prepare.sh`, `make verify`, shell checks in CI. Checks
-run: baseline gates, then `make verify` (10 unit tests; 195 / 192 / 195
-HTTP; shellcheck; `git diff --check`) and a byte comparison of thirteen
-built responses. Not run: a browser review (no presentation change) and the
-host-only scripts, which the release then exercised. Committed, pushed and
-released with the owner's approval (M.4: backups, cutover, independent checks
-and rollback check all passed; see the record). `npm audit` is
-clean; newer versions exist for pg, svelte, tsx, typescript and the type
-packages and were left pinned. Three logs from this release remain on the
-host: `/root/dunamismax-{pre,post}release-backup-be15ef5.log` and
-`/home/sawyer/web-candidates/dunamismax-prepare-be15ef5.log`. Next action:
-none planned; the open items in **Now** are the owner's.
-
 ## Release history
 
 Dated records, newest first. They are evidence as written at the time and are
 not rewritten; later sections supersede earlier directions where they say so.
+
+## Phase 3 release (November 30, 2026)
+
+Phase 3 steps 3.1–3.3, 3.6 and 3.7 (`11ef657`): the redesigned stylesheet and
+pages, `/services`, About as a résumé, `/resume.pdf`, four more portfolio
+cards and the corrected site count. Two new public paths (`/services`,
+`/resume.pdf`). No schema, unit or Caddy change.
+
+- [x] Released to production (owner-authorized), November 30, 2026 at
+  18:27:17 UTC: `1a35f90` → `11ef657`.
+  - Source: `11ef657bbfb335165f557822fd7ccbeae476ca15` pushed to GitHub and
+    Codeberg (`ls-remote` shows it on both); VM checkout pulled clean to it.
+  - Build (`deploy/build.sh`, sawyer, outside the lock, Node 26.13.1 and pnpm
+    12.18.0): check, db:check, unit tests, production build and shell checks
+    passed; `rehearsal.log`: PostgreSQL suite passed, 245 populated / 237
+    outage / 245 recovered HTTP checks.
+  - Pre-release backup (D-9), **not published**: `bin/backup --push` was run
+    twice (18:12:55–18:17:49 and 18:18:38–18:23:57 UTC). Each run collected,
+    restored every database in its drill (including `dunamismax`) and
+    recovered dunamismax.com `1a35f90` answering 200; the second uploaded
+    off-site snapshot `10e885dc` (45 files, 544 MiB). Both then stopped with
+    "restore verification failed before publication": the applications drill
+    fails with `OSError` at "hollerkey-web …: probing recovered voice
+    service", a probe committed to `ubuntu-vm-backup` as `62e8038` at 18:14:59
+    UTC by another session. No snapshot commit was made, and that repository
+    was left as the runs left it (generated files modified, nothing
+    committed). The checks AGENTS.md section 9 names were then run on their
+    own against `10e885dc`, 18:24:31–18:26:14 UTC: `bin/restore check` exit 0
+    (89 secrets decrypted, 45 off-site files restored and matched the
+    manifest) and `bin/restore postgres-verify` PASS (18 databases, isolated
+    Unix socket). The release went ahead on that evidence. The last published
+    host snapshot is `1bfb4ae` (13:53 UTC the same day).
+  - Deploy (`with-deploy-lock bash …/deploy/deploy.sh 11ef657…`, started
+    18:27:05 UTC; the command returned at 18:32:25): staged
+    `releases/11ef657…`; pre-migration dump `pre-migrate-11ef657….dump`
+    (21,568 bytes); schema step `adopted: false`, 1 migration of 1 available,
+    0 rows; privilege report: production roles verified. Candidate: 236 HTTP
+    checks (empty blog). Switch and restart at 18:27:17; 236 HTTP checks on
+    the live port; `web-live`: `/opt/node-v26.13.1-linux-x64/bin/node`,
+    `releases/11ef657…`, revision `11ef657…`, `current`. Caddy fragment
+    unchanged, not applied. Public HTTPS: 236 HTTP checks; `web-deploy`
+    journal line at 18:27:25.
+  - Independent checks: `current` → `releases/11ef657…`; `dunamismax`,
+    `caddy` and `postgresql@18-main` active; the main process runs as
+    `dunamismax-web` on `/opt/node-26/bin/node`, listening only on
+    127.0.0.1:4311, with no candidate unit or listener left; no failed units;
+    the unit journal since the restart shows only the stop, start and
+    listening lines. From outside: `/healthz` reports `11ef657` with
+    `"database":"ok"`; Home, Services, About, Projects, Contact and Blog
+    answer 200 and the 404 page 404, each with no `<script>`; Home says
+    "eight public websites, three development previews"; Services carries its
+    heading and prices; Projects has 17 cards; About has the download button;
+    `/resume.pdf` answers 200 as `application/pdf` with the five-minute cache
+    policy, 109,130 bytes, the same SHA-256 as `static/resume.pdf`; the CSP
+    and no-store headers are unchanged; the www redirect answers 301 with
+    path and query; ten sibling sites answer 200.
+  - Post-release backup: not run, and none can publish until the HollerKey
+    drill is fixed in `ubuntu-vm-backup`.
 
 ## Phase 2 release (November 30, 2026)
 
