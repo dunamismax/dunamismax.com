@@ -10,7 +10,7 @@
         <p class="eyebrow">Résumé · dunamismax</p>
         <h1 id="about-title">Stephen Sawyer</h1>
         <p class="lede lede--strong">IT director, full-stack developer, and web designer in Port Charlotte, Florida, with eleven years across IT operations, medical imaging systems, VoIP, and web development.</p>
-        <p class="profile-intro">SvelteKit and TypeScript web development, Python for automation and bot training, Swift for Apple clients, and practical Ubuntu systems administration. I connect application work with company IT, remote support, and the infrastructure I operate myself.</p>
+        <p class="profile-intro">SvelteKit and TypeScript web development, Rust for compute-heavy engines and APIs, Python for automation, Swift for Apple clients, and practical Ubuntu systems administration. I connect application work with company IT, remote support, and the infrastructure I operate myself.</p>
         <p class="profile-intro">Available for website builds, custom development, and self-hosting or IT work.</p>
         <ul class="profile-links" aria-label="Contact and code">
             <li><a href={mailto} rel="me">{email}</a></li>
@@ -58,22 +58,22 @@
             </article>
             <article class="experience-item">
                 <h3>Web applications &amp; publishing</h3>
-                <p>I build bespoke SvelteKit applications with strict TypeScript, PostgreSQL, and Drizzle, server-rendered with semantic HTML and Tailwind CSS. My work includes this portfolio, Grace &amp; Footnotes, my father’s ministry archive at vincentsawyer.org, and an Imaging Services website replacement currently hosted as a demo.</p>
-                <a href="/projects#group-apps">Websites &amp; publishing <span aria-hidden="true">→</span></a>
+                <p>I build bespoke SvelteKit applications with strict TypeScript, PostgreSQL, and Drizzle, server-rendered with semantic HTML and Tailwind CSS. My work includes HollerKey (end-to-end encrypted voice on web and iOS), my father’s ministry archive at vincentsawyer.org, Grace &amp; Footnotes, this portfolio, and an Imaging Services website replacement currently hosted as a demo.</p>
+                <a href="/projects#group-apps">Websites &amp; web apps <span aria-hidden="true">→</span></a>
             </article>
             <article class="experience-item">
-                <h3>Games &amp; realtime systems</h3>
-                <p>RiverMind Poker runs no-limit hold’em tables over WebSockets, with bots trained by counterfactual regret minimization.</p>
-                <a href="/projects#group-games">Games &amp; play <span aria-hidden="true">→</span></a>
+                <h3>Games, solvers &amp; realtime systems</h3>
+                <p>FeltPrep runs a native multi-threaded Rust postflop GTO poker solver behind a Svelte 5 studio, and RiverMind Poker runs no-limit hold’em tables over WebSockets with Rust-trained MCCFR bots and end-to-end encrypted table voice.</p>
+                <a href="/projects#group-games">Games &amp; poker <span aria-hidden="true">→</span></a>
             </article>
             <article class="experience-item">
                 <h3>Product development</h3>
-                <p>I plan and build products end to end, from decision records and build plans to tested code. Field Cadence is a field-service platform for imaging dealers with a SwiftUI technician app; Day by Word is a Bible reading companion for iPhone, iPad, and the web.</p>
+                <p>I plan and build products end to end, from decision records and build plans to tested code. FileFerry is a zero-knowledge encrypted file transfer web app; Day by Word is a Bible reading companion for iPhone, iPad, and the web; Field Cadence is a field-service platform for imaging dealers with a SwiftUI technician app.</p>
                 <a href="/projects#group-in-development">Apps in development <span aria-hidden="true">→</span></a>
             </article>
             <article class="experience-item">
                 <h3>Ubuntu systems administration</h3>
-                <p>I administer the shared server: Caddy for HTTPS, dedicated Node and Python services under systemd, PostgreSQL 18 with separate least-privilege roles, Docker, and scheduled jobs. Operations include Tailscale access, fail2ban, Lynis audits, monitoring, and age-encrypted backups with restore checks and rebuild procedures.</p>
+                <p>I administer the shared server: Caddy for HTTPS, dedicated Node, Rust, and Python services under systemd, PostgreSQL 18 with separate least-privilege roles, Docker, and scheduled jobs. Operations include Tailscale access, fail2ban, Lynis audits, monitoring, and age-encrypted backups with off-site restic copies and isolated restore drills.</p>
                 <a href="/projects#group-infrastructure">Infrastructure &amp; recovery <span aria-hidden="true">→</span></a>
             </article>
             <article class="experience-item">
@@ -92,8 +92,8 @@
         </div>
         <dl class="skills-grid">
             <div><dt>Web applications</dt><dd>SvelteKit 3, Svelte 5, strict TypeScript, Tailwind CSS 4, PostgreSQL 18, Drizzle ORM, Better Auth, semantic HTML, and accessible, script-free server rendering.</dd></div>
-            <div><dt>Languages</dt><dd>TypeScript, Go, Python, Swift, SQL, C, and Bash.</dd></div>
-            <div><dt>Games &amp; realtime</dt><dd>A WebSocket poker table server, a fuzz-tested no-limit engine, and MCCFR poker training.</dd></div>
+            <div><dt>Languages</dt><dd>Rust, TypeScript, Go, Python, Swift, SQL, C, and Bash.</dd></div>
+            <div><dt>Solvers &amp; realtime</dt><dd>Native Rust GTO poker solver (Axum, Tokio, Rayon), WebSocket poker table server, Rust MCCFR training, and end-to-end encrypted WebRTC voice (SFrame, MLS, mediasoup).</dd></div>
             <div><dt>Python &amp; automation</dt><dd>uv, Ruff, pytest, discord.py, httpx, the Scryfall and Cloudflare APIs, and QuickBooks reconciliation tooling.</dd></div>
             <div><dt>Apple platforms</dt><dd>Swift 6, SwiftUI, and Xcode for iPhone and iPad clients that share HTTPS APIs with the web apps.</dd></div>
             <div><dt>Hosting &amp; operations</dt><dd>Ubuntu, Caddy, Node.js, systemd services and timers, Docker, Git with GitHub and Codeberg mirrors, GitHub Actions, and immutable, versioned releases.</dd></div>
@@ -109,7 +109,7 @@
             <h2 id="approach-title">Keep it understandable.</h2>
         </div>
         <article class="prose">
-            <p><strong>Choose simple tools deliberately.</strong> I standardize on one web stack and reach for Python or Swift only when a project needs them. I prefer readable TypeScript, explicit schemas, and pages that work without scripts. Dependencies need to justify their ongoing maintenance cost.</p>
+            <p><strong>Choose simple tools deliberately.</strong> I standardize on one web stack and reach for Rust, Python, or Swift when a project calls for compute performance, automation, or native clients. I prefer readable code, explicit schemas, and pages that work without scripts. Dependencies need to justify their ongoing maintenance cost.</p>
             <p><strong>Make security part of the design.</strong> Parameterized queries, escaped output, separate publishing and read-only database roles, and credentials outside the release directory give each component a clear boundary.</p>
             <p><strong>Plan in writing, then own the operating work.</strong> Each project carries its build plan and decision records in the repository. Shipping includes deployment, monitoring, backups, and recovery documentation; I want to understand how a service behaves and how to put it back together.</p>
             <p><strong>Be precise about what is ready.</strong> A working demo, a running service, and a verified recovery are different milestones. I describe the work according to what has actually been done.</p>

@@ -91,14 +91,14 @@
                 <a href="/projects#mtg-card-bot">MTG Card Bot <span aria-hidden="true">→</span></a>
             </article>
             <article class="example-card">
-                <h3>Realtime &amp; games</h3>
-                <p>Servers that push live updates to the browser over WebSockets, like the table server behind a full poker site.</p>
-                <a href="/projects#rivermind-poker">RiverMind Poker <span aria-hidden="true">→</span></a>
+                <h3>Realtime &amp; compute</h3>
+                <p>Native Rust engines, WebSocket servers, and end-to-end encrypted voice relays built for low latency and reliability.</p>
+                <a href="/projects#feltprep">FeltPrep &amp; RiverMind <span aria-hidden="true">→</span></a>
             </article>
             <article class="example-card">
                 <h3>iPhone &amp; iPad apps</h3>
-                <p>Swift and SwiftUI apps that share one backend with a website. Two are in development now.</p>
-                <a href="/projects#group-in-development">Apps in development <span aria-hidden="true">→</span></a>
+                <p>Swift and SwiftUI apps that share one backend with a website, from TestFlight betas to App Store submissions.</p>
+                <a href="/projects#hollerkey">HollerKey &amp; iOS apps <span aria-hidden="true">→</span></a>
             </article>
         </div>
     </div>

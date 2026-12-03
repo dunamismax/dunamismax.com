@@ -18,8 +18,8 @@ reads published posts from PostgreSQL, and is self-hosted behind Caddy.
 - **Services**: the website package, custom projects and self-hosting or IT
   work by estimate, and short answers to common questions. The figures have
   one definition, `src/lib/services.ts` (BUILD.md D-10).
-- **Work** (`/projects`): seventeen projects in five groups (games and play, websites and
-  publishing, apps in development, infrastructure and support, and bots, tools
+- **Work** (`/projects`): nineteen projects in five groups (games and poker, websites and
+  web apps, apps in development, infrastructure and support, and bots, tools
   and teaching), each with a stable anchor. Every claim is checked against the project's running service and
   repository; the evidence is in [docs/portfolio.md](docs/portfolio.md).
 - **About**, a résumé: work history (`src/lib/resume.ts`), what Stephen builds

@@ -51,7 +51,7 @@
 <section class="signal-bar" aria-label="At a glance">
     <div class="section-inner">
         <dl class="signal-grid">
-            <div class="signal-card"><dt>Online now</dt><dd>Eight public websites</dd></div>
+            <div class="signal-card"><dt>Online now</dt><dd>Ten public websites</dd></div>
             <div class="signal-card"><dt>Portfolio</dt><dd>{allProjects.length} projects &amp; services</dd></div>
             <div class="signal-card"><dt>Experience</dt><dd>Eleven years in IT</dd></div>
             <div class="signal-card"><dt>Hosting</dt><dd>A server I run myself</dd></div>
@@ -124,13 +124,14 @@
         <div>
             <p class="eyebrow">Who you’ll work with</p>
             <h2 id="profile-title">One person, from the design to the server.</h2>
-            <p class="split-grid__text">I’m an IT director and full-stack developer with eleven years in IT support, medical imaging systems, VoIP, and web development. I build with SvelteKit, TypeScript, and PostgreSQL, and reach for Python and Swift when a project calls for them.</p>
-            <p class="split-grid__text">On Ubuntu infrastructure I operate myself, I run eight public websites, three development previews, a live poker table server, company-wide RustDesk support, monitoring, and encrypted backups.</p>
+            <p class="split-grid__text">I’m an IT director and full-stack developer with eleven years in IT support, medical imaging systems, VoIP, and web development. I build with SvelteKit, TypeScript, Rust, and PostgreSQL, and reach for Python and Swift when a project calls for them.</p>
+            <p class="split-grid__text">On Ubuntu infrastructure I operate myself, I run ten public websites, three development previews, a native Rust poker solver, a live poker table server, encrypted voice relays, company-wide RustDesk support, monitoring, and encrypted backups.</p>
             <ul class="stack-row" aria-label="Primary stack">
+                <li class="stack-chip stack-chip--strong">Rust</li>
                 <li class="stack-chip stack-chip--strong">SvelteKit</li>
                 <li class="stack-chip stack-chip--strong">TypeScript</li>
                 <li class="stack-chip stack-chip--strong">PostgreSQL</li>
-                <li class="stack-chip stack-chip--strong">Python</li>
+                <li class="stack-chip">Python</li>
                 <li class="stack-chip">Swift</li>
                 <li class="stack-chip">Tailwind CSS</li>
                 <li class="stack-chip">Drizzle</li>

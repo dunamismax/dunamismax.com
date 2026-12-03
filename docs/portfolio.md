@@ -6,6 +6,59 @@ HTTPS response before changing a status, stack or description, and record the
 evidence here. Sections below are dated; older ones are history, not the
 current state.
 
+## December 3, 2026 review: FeltPrep, FileFerry, v1.0.0 releases, Rust stack, and counts
+
+Reviewed on December 3, 2026 against every repository in `~/github`, public
+HTTPS responses and headers, and `root@ubuntu-vm` (21 active services, 0
+failed units, 15 Caddy site fragments, 26 DDNS A records across 11 zones, and
+updated `ubuntu-vm-backup` and `status.dunamismax.com`).
+
+- **FeltPrep** (`feltprep`, public, MIT): added to `group-games` ("Games &
+  poker") and Home's six featured cards. `https://feltprep.com/` and `/healthz`
+  answer 200 with no `noindex` (`feltprep-api.service` active on loopback
+  4326). `v1.0.0` released on December 3, 2026 (`b4e73a9`) with native
+  multi-threaded Rust DCFR/CFR+/PCFR+ solver, measured best-response
+  exploitability and tournament ICM NashConv, Svelte 5 studio, `.fpsol`
+  archives in PostgreSQL 18, and a Docker Compose self-hosting kit.
+- **FileFerry** (`fileferry`, public, MIT): added to `group-in-development`
+  ("Apps in development"). `https://fileferry.app/` and `/healthz` answer 200
+  with no `noindex` (`fileferry-web.service` active on loopback 4327,
+  `status: ok`, `database: ok`, `storage: ok`). Phase 0, Phase 1, and Phase 2
+  (`e66df14`) are live; active development continues toward `v1.0.0`.
+- **HollerKey** (`hollerkey`, public, GPL-3.0): updated from placeholder / in
+  development to **Live** (`v1.0.0`) and moved to `group-apps` ("Websites &
+  web apps") and Home's featured cards, preserving `#hollerkey`.
+  `https://hollerkey.com/` and `/healthz` answer 200 (`hollerkey-web` +
+  `hollerkey-voice` active). Live web console with Walkie-Talkie, Direct/Group
+  Calls, and Moderated Group Meetings over SFrame (RFC 9605) + MLS (RFC 9420)
+  + mediasoup, 60-second Docker self-hosting kit, and invite-only iOS
+  TestFlight (Build 5, SwiftUI + Rust `mls-rs`/`str0m`).
+- **RiverMind Poker** (`rivermind-poker`, public, GPL-3.0): updated to reflect
+  `v1.0.0` release (December 3, 2026), removal of the old Python trainer in
+  favor of the Rust core and offline MCCFR trainers (`crates/`), E2E encrypted
+  table voice, and native SwiftUI iPhone app (1.0.0 build 12 on TestFlight).
+- **vincentsawyer.org** (private): updated to 1,980+ published sermon
+  recordings (1,984 published of 1,993 in `BUILD.md`), ~1,370 sermon notes, 42
+  courses, podcast feeds, and shared `/api/v1/*` mobile API backing native iOS
+  (1.0.0 Build 3 submitted for Apple App Review) and Android companion apps.
+- **Day by Word** (`daybyword`, public): updated to record iOS/iPadOS `1.0.0`
+  (build 168) submitted for Apple App Review on December 2, 2026;
+  `daybyword.com` remains a `noindex` development preview until launch.
+- **Server backup & recovery** (private): updated to reflect off-site restic
+  encryption of snapshots, large media, and poker models alongside `age`, with
+  nightly isolated restore verification before publishing.
+- **Site & DNS counts**: on `ubuntu-vm`, ten public websites answer 200 with
+  no `noindex` (`cfromthegroundup.com`, `dunamismax.com`, `feltprep.com`,
+  `fileferry.app`, `graceandfootnotes.com`, `hollerkey.com`,
+  `rivermindpoker.com`, `status.dunamismax.com`, `vincentsawyer.org`,
+  `xrayservice.net`) and three are `noindex` previews (`daybyword.com`,
+  `demo.xrayservice.net`, `fieldcadence.app`), plus two internal/asset
+  subdomains (`data.xrayservice.net`, `qbo.xrayservice.net`). DDNS manages 26
+  A records across 11 zones (`a0faf67`). GitHub stars: C From The Ground Up
+  178, go-web-server 66.
+- **Stack & résumé**: added Rust (Axum, Tokio, Rayon, SQLx, `mls-rs`, `str0m`)
+  across Home, About, Services, and `resume/resume.html` → `static/resume.pdf`.
+
 ## November 30, 2026 additions: four cards, the site count and the résumé
 
 The owner asked for every project in his GitHub folder to be on the site, for

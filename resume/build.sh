@@ -19,7 +19,7 @@ trap 'rm -rf "$out"' EXIT
 exiftool -q -overwrite_original \
   -Title='Stephen Sawyer - Résumé' -Author='Stephen Sawyer' \
   -Subject='IT Director, Full-Stack Software Engineer, AI Automation and Self-Hosted Infrastructure' \
-  -Keywords='IT Director, Full-Stack Software Engineer, TypeScript, SvelteKit, Python, PostgreSQL, Swift, Go, AI agents, automation, Linux, DevOps, self-hosting, RMM, disaster recovery, help desk, end-to-end encryption' \
+  -Keywords='IT Director, Full-Stack Software Engineer, Rust, TypeScript, SvelteKit, Python, PostgreSQL, Swift, Go, AI agents, automation, Linux, DevOps, self-hosting, RMM, disaster recovery, help desk, end-to-end encryption' \
   "$out/resume.pdf"
 info=$(pdfinfo "$out/resume.pdf")
 grep -q '^Pages: *2$' <<<"$info" || { echo 'The résumé is not two pages.' >&2; exit 1; }

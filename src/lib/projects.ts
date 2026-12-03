@@ -33,15 +33,30 @@ export interface ProjectGroup {
 
 const gh = (repo: string) => `https://github.com/dunamismax/${repo}`;
 
+const feltprep: Project = {
+  id: 'feltprep',
+  name: 'FeltPrep',
+  status: 'Live',
+  tone: 'active',
+  role: 'Poker solver · Rust & SvelteKit',
+  tagline: 'MIT-licensed, self-hostable no-limit Texas hold’em postflop GTO solver and study workbench with a native multi-threaded Rust engine on the server and a Svelte 5 studio in the browser.',
+  detail: 'Multi-threaded Discounted CFR, CFR+, and PCFR+ with suit isomorphism run in a dedicated Rust Axum service (feltprep-api), streaming live measured best-response exploitability and tournament ICM NashConv. Includes interactive node locking, synchronized side-by-side comparisons, range/equity/blocker analytics, aggregate flop reports, and zstd-compressed .fpsol archives indexed in PostgreSQL 18. Released at v1.0.0 with a Docker self-hosting kit.',
+  stack: ['Rust', 'Axum', 'SvelteKit', 'TypeScript', 'PostgreSQL'],
+  links: [
+    { label: 'Open studio', href: 'https://feltprep.com' },
+    { label: 'Source', href: gh('feltprep') },
+  ],
+};
+
 const rivermind: Project = {
   id: 'rivermind-poker',
   name: 'RiverMind Poker',
   status: 'Live',
   tone: 'active',
-  role: 'Poker AI · Development & hosting',
-  tagline: 'Free no-limit Texas hold’em in the browser, at tables of two to nine seats against bots that are always labelled as bots. Play money only.',
-  detail: 'A TypeScript table server with a fuzz-tested no-limit engine and hand histories runs inside the SvelteKit application and streams play over WebSockets to desktop and mobile browsers, with tables and hands kept in PostgreSQL. A separate Python training pipeline uses Monte Carlo counterfactual regret minimization to build stronger bots. It grew out of an open-source, Pluribus-inspired codebase and stays GPL-licensed.',
-  stack: ['SvelteKit', 'TypeScript', 'PostgreSQL', 'WebSockets', 'Python'],
+  role: 'Poker AI · Web, iPhone & hosting',
+  tagline: 'Free no-limit Texas hold’em at two to nine seats on the web and iPhone, against honest poker bots and anonymous people. Play money only.',
+  detail: 'Released at v1.0.0 with a native SwiftUI iPhone app on TestFlight. A fuzz-tested TypeScript engine and table server run inside SvelteKit over WebSockets with PostgreSQL persistence, kept byte-identical to its Rust reference core. Offline Rust MCCFR trainers produce the evaluated champion bots, and table voice is end-to-end encrypted (SFrame under MLS group keys) through a mediasoup relay that cannot decrypt it. GPL-3.0 licensed.',
+  stack: ['SvelteKit', 'Rust', 'TypeScript', 'SwiftUI', 'PostgreSQL', 'WebSockets'],
   links: [
     { label: 'Play', href: 'https://rivermindpoker.com' },
     { label: 'Source', href: gh('rivermind-poker') },
@@ -53,10 +68,10 @@ const vincentsawyer: Project = {
   name: 'vincentsawyer.org',
   status: 'Live',
   tone: 'active',
-  role: 'Ministry archive · Development & hosting',
+  role: 'Ministry archive · Web, mobile & hosting',
   tagline: 'The website and permanent archive of my father’s ministry: sermons, Bible studies, and pastoral training from decades of preaching and teaching.',
-  detail: 'More than thirty courses with syllabi and teaching notes, Scripture-indexed resources, and featured sermons, served by SvelteKit and PostgreSQL with Drizzle. Original files are preserved byte-for-byte behind a validated, checksummed content catalog.',
-  stack: ['SvelteKit', 'TypeScript', 'Tailwind CSS', 'PostgreSQL', 'Drizzle'],
+  detail: 'More than 1,980 published sermon recordings, about 1,370 sermon notes, 42 courses with syllabi and teaching notes, podcast feeds, and Scripture-indexed resources, served by SvelteKit and PostgreSQL with Drizzle. Original files are preserved byte-for-byte behind a validated, checksummed catalog, with a shared mobile API backing native iOS (1.0.0 in App Review) and Android companion apps.',
+  stack: ['SvelteKit', 'TypeScript', 'Tailwind CSS', 'PostgreSQL', 'Drizzle', 'SwiftUI'],
   links: [{ label: 'Visit website', href: 'https://vincentsawyer.org' }],
 };
 
@@ -129,7 +144,7 @@ const daybyword: Project = {
   tone: 'phase-0',
   role: 'Bible reading app · iPhone, iPad & web',
   tagline: 'A Bible reading companion: find a plan that fits, see today’s reading at a glance, keep an honest record, and get a welcoming way back after missed days.',
-  detail: 'A native iPhone and iPad app in Swift and SwiftUI, with reminders and widgets, plus a web version on SvelteKit and PostgreSQL, running at daybyword.com as a development preview. It never shows Bible text itself; you keep reading in your own Bible or app. Not yet released.',
+  detail: 'A native iPhone and iPad app in Swift and SwiftUI, with reminders and widgets, plus a web version on SvelteKit and PostgreSQL. Version 1.0.0 of the iOS app has been submitted for Apple App Review while daybyword.com stays a development preview until launch. It never shows Bible text itself; you keep reading in your own Bible or app.',
   stack: ['Swift', 'SwiftUI', 'SvelteKit', 'TypeScript', 'PostgreSQL'],
   links: [{ label: 'Source', href: gh('daybyword') }],
 };
@@ -137,15 +152,30 @@ const daybyword: Project = {
 const hollerkey: Project = {
   id: 'hollerkey',
   name: 'HollerKey',
+  status: 'Live',
+  tone: 'active',
+  role: 'Encrypted voice · Web, iPhone & self-hosting',
+  tagline: 'Free, anonymous, self-hosted, end-to-end encrypted walkie-talkie, voice calls, and moderated group audio meetings. Zero sign-up, zero text chat, and no server that can hear what is said.',
+  detail: 'Released at v1.0.0 on the web, as a 60-second multi-arch Docker self-hosting kit, and on invite-only iOS TestFlight (SwiftUI with a native Rust mls-rs and str0m engine). Every Opus frame is sealed with SFrame (RFC 9605) under MLS (RFC 9420) group keys with optional #k= room secrets and relayed by a standalone mediasoup service that cannot decrypt it. GPL-3.0 licensed.',
+  stack: ['SvelteKit', 'TypeScript', 'Rust', 'SwiftUI', 'WebRTC', 'PostgreSQL'],
+  links: [
+    { label: 'Open channel', href: 'https://hollerkey.com' },
+    { label: 'Source', href: gh('hollerkey') },
+  ],
+};
+
+const fileferry: Project = {
+  id: 'fileferry',
+  name: 'FileFerry',
   status: 'In development',
   tone: 'phase-0',
-  role: 'Encrypted voice · Product & engineering',
-  tagline: 'Anonymous, self-hosted, end-to-end encrypted walkie-talkie, voice calls, and group audio meetings in the browser, with a native iPhone and iPad app planned. No sign-up, no text chat, and no server that can hear what is said.',
-  detail: 'It carries over the encrypted table voice already running in RiverMind Poker: SFrame (RFC 9605) media encryption under MLS (RFC 9420) group keys, relayed by a mediasoup server that cannot decrypt it. hollerkey.com serves a placeholder page while the voice stack is ported; nobody can talk on it yet.',
-  stack: ['SvelteKit', 'TypeScript', 'PostgreSQL', 'WebRTC', 'MLS', 'SFrame'],
+  role: 'Encrypted file transfer · Web & self-hosting',
+  tagline: 'MIT-licensed, zero-knowledge, end-to-end encrypted ephemeral file transfer. Drop a file, share a #k= link the server never sees, burn after download, with zero sign-up.',
+  detail: 'Encrypts files, filenames, folder trees, and notes client-side with WebCrypto AES-256-GCM in streaming 5 MiB chunks derived via HKDF-SHA-256, paired with atomic burn-after-download leases and zero-access-log hosting on SvelteKit, Node 26, and PostgreSQL 18. The core transfer and crypto engine are live at fileferry.app as active development continues toward v1.0.0.',
+  stack: ['SvelteKit', 'TypeScript', 'WebCrypto', 'PostgreSQL', 'Drizzle'],
   links: [
-    { label: 'Website', href: 'https://hollerkey.com' },
-    { label: 'Source', href: gh('hollerkey') },
+    { label: 'Open preview', href: 'https://fileferry.app' },
+    { label: 'Source', href: gh('fileferry') },
   ],
 };
 
@@ -196,9 +226,9 @@ const backups: Project = {
   status: 'Scheduled',
   tone: 'active',
   role: 'Infrastructure · Recovery planning',
-  tagline: 'Daily backup automation for the Ubuntu server, its PostgreSQL databases, and the RustDesk service.',
-  detail: 'Nightly PostgreSQL dumps, configuration, and service inventory are encrypted with age and kept off the server, restores are checked in an isolated PostgreSQL instance, and rebuild instructions stay current. Recovery planning is part of operating the service.',
-  stack: ['Ubuntu', 'PostgreSQL', 'age', 'systemd', 'Bash'],
+  tagline: 'Daily backup automation for the Ubuntu server, its PostgreSQL databases, application releases, large media, and the RustDesk service.',
+  detail: 'Nightly PostgreSQL dumps, exact serving releases, configuration, and service inventory are encrypted with age and uploaded off-site via restic, while large sermon media and poker models run on a separate encrypted restic schedule. Every nightly run downloads the off-site snapshot, restores every database into an isolated cluster, and boots recovered services against them before publishing.',
+  stack: ['Ubuntu', 'PostgreSQL', 'age', 'restic', 'Python', 'Bash'],
   links: [],
   note: 'Private operational tooling',
 };
@@ -259,21 +289,21 @@ const cbook: Project = {
 export const projectGroups: readonly ProjectGroup[] = [
   {
     id: 'group-games',
-    title: 'Games & play',
-    summary: 'A poker site with a live table server and bots trained by poker AI that you can sit down against.',
-    projects: [rivermind],
+    title: 'Games & poker',
+    summary: 'A native Rust postflop GTO solver and a live no-limit poker site with evaluated bots and encrypted table voice.',
+    projects: [feltprep, rivermind],
   },
   {
     id: 'group-apps',
-    title: 'Websites & publishing',
-    summary: 'Websites I have designed and built: SvelteKit, TypeScript, and PostgreSQL applications for family, personal, and business publishing, and a plain hand-edited site for a local group.',
-    projects: [vincentsawyer, grace, redemption, site, imaging],
+    title: 'Websites & web apps',
+    summary: 'Live sites and web applications I have designed, built, and shipped: encrypted voice, family and personal publishing, a business site replacement demo, and a hand-edited outreach site.',
+    projects: [hollerkey, vincentsawyer, grace, redemption, site, imaging],
   },
   {
     id: 'group-in-development',
     title: 'Apps in development',
-    summary: 'Products under active construction, built in the open where the source is public and described only as far as they actually go.',
-    projects: [fieldcadence, daybyword, hollerkey],
+    summary: 'Products under active construction or awaiting store release, built in the open where the source is public and described only as far as they actually go.',
+    projects: [fileferry, daybyword, fieldcadence],
   },
   {
     id: 'group-infrastructure',
@@ -292,4 +322,4 @@ export const projectGroups: readonly ProjectGroup[] = [
 export const allProjects: readonly Project[] = projectGroups.flatMap((group) => group.projects);
 
 /** Shown on the home page, in this order. */
-export const featuredProjects: readonly Project[] = [rustdesk, redemption, rivermind, vincentsawyer, grace, cbook];
+export const featuredProjects: readonly Project[] = [rustdesk, feltprep, hollerkey, rivermind, redemption, vincentsawyer];

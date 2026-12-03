@@ -5,7 +5,7 @@
 <title>Stephen Sawyer - Résumé</title>
 <meta name="author" content="Stephen Sawyer">
 <meta name="description" content="Résumé of Stephen Sawyer: IT Director, Full-Stack Software Engineer, AI Automation and Self-Hosted Infrastructure.">
-<meta name="keywords" content="IT Director, Full-Stack Software Engineer, TypeScript, SvelteKit, Python, PostgreSQL, Swift, Go, AI agents, automation, Linux, Ubuntu, DevOps, self-hosting, RMM, disaster recovery, help desk, end-to-end encryption">
+<meta name="keywords" content="IT Director, Full-Stack Software Engineer, Rust, TypeScript, SvelteKit, Python, PostgreSQL, Swift, Go, AI agents, automation, Linux, Ubuntu, DevOps, self-hosting, RMM, disaster recovery, help desk, end-to-end encryption">
 <!--
   Source of static/resume.pdf. One column, real text, standard section headings and no
   tables, images or icons, so applicant-tracking systems and language models read it in
@@ -44,19 +44,19 @@
 
 <section>
   <h2>Professional Summary</h2>
-  <p>IT director and full-stack software engineer with eleven years across IT operations, medical imaging systems, VoIP, and web application development. Directs all IT and technical support for a nationwide digital X-ray dealer, and designs, builds, deploys, and operates production software end to end: eleven websites on a self-administered Linux server, an AI-agent back office in daily use, and end-to-end encrypted voice running in production. A consistent record of automation that removes manual work, including a deployment tool that cut a two-hour installation to under 20 minutes and saved more than 200 engineering hours a year.</p>
+  <p>IT director and full-stack software engineer with eleven years across IT operations, medical imaging systems, VoIP, and web and systems development. Directs all IT and technical support for a nationwide digital X-ray dealer, and designs, builds, deploys, and operates production software end to end: ten public websites and three previews on a self-administered Linux server, an AI-agent back office in daily use, a native Rust poker solver, and end-to-end encrypted voice and file transfer in production. A consistent record of automation that removes manual work, including a deployment tool that cut a two-hour installation to under 20 minutes and saved more than 200 engineering hours a year.</p>
 </section>
 
 <section class="skills">
   <h2>Technical Skills</h2>
-  <p><strong>Languages:</strong> TypeScript (strict), Python, Swift, Go, SQL, Bash, C, HTML, CSS</p>
-  <p><strong>Web:</strong> SvelteKit, Svelte 5, Node.js, Tailwind CSS 4, server-side rendering, accessible semantic HTML, WebSockets, WebRTC (mediasoup), REST APIs, htmx</p>
-  <p><strong>Data:</strong> PostgreSQL 18, Drizzle ORM, sqlc, reviewed SQL migrations, least-privilege database roles</p>
+  <p><strong>Languages:</strong> Rust, TypeScript (strict), Python, Swift, Go, SQL, Bash, C, HTML, CSS</p>
+  <p><strong>Web &amp; Systems:</strong> SvelteKit, Svelte 5, Node.js, Tailwind CSS 4, Axum, Tokio, Rayon, WebSockets, WebRTC (mediasoup), WebCrypto, REST APIs, accessible semantic HTML</p>
+  <p><strong>Data:</strong> PostgreSQL 18, Drizzle ORM, SQLx, sqlc, reviewed SQL migrations, least-privilege database roles</p>
   <p><strong>AI and Automation:</strong> AI agent workflows (Claude Code), Model Context Protocol (MCP) connectors, human-in-the-loop approval design, scheduled agents, Python tooling (uv, Ruff, pyright, pytest)</p>
   <p><strong>Infrastructure and DevOps:</strong> Linux (Ubuntu), Caddy, systemd, Docker, GitHub Actions CI, immutable releases, Cloudflare DNS, Tailscale, Hyper-V</p>
-  <p><strong>Security:</strong> End-to-end encryption (MLS RFC 9420, SFrame RFC 9605), Content Security Policy, UFW, fail2ban, encrypted backups with restore testing, code-signature verification</p>
+  <p><strong>Security:</strong> End-to-end encryption (MLS RFC 9420, SFrame RFC 9605, AES-256-GCM), Content Security Policy, UFW, fail2ban, encrypted backups (age, restic) with restore drills, code-signature verification</p>
   <p><strong>IT Operations:</strong> Remote monitoring and management (RMM), cloud backup and disaster recovery, help desk leadership, Windows, macOS, Microsoft 365, QuickBooks Online, RustDesk, VoIP/SIP, DICOM</p>
-  <p><strong>Apple Platforms:</strong> Swift 6, SwiftUI, Xcode (iPhone and iPad)</p>
+  <p><strong>Apple Platforms:</strong> Swift 6, SwiftUI, Xcode (iPhone and iPad, TestFlight &amp; App Store)</p>
 </section>
 
 <section>
@@ -123,13 +123,13 @@
 
 <section>
   <h2>Selected Projects</h2>
-  <p class="project"><strong>Self-hosted production platform.</strong> Operates eight public websites and three previews on one Ubuntu server: Caddy with automatic HTTPS, systemd services, PostgreSQL 18 with least-privilege roles, five-minute health monitoring (status.dunamismax.com), nightly encrypted backups with isolated restore verification, and immutable releases that pass a candidate health check before taking traffic. A TypeScript updater manages nineteen DNS records across eight zones.</p>
-  <p class="project"><strong>RiverMind Poker (rivermindpoker.com).</strong> Free no-limit Texas hold'em at two to nine seats against labelled bots. A TypeScript engine (fuzz tested) and table server inside SvelteKit stream play over WebSockets with PostgreSQL persistence; the bots are trained in Python with Monte Carlo counterfactual regret minimization. Table voice is end-to-end encrypted (SFrame under MLS group keys) through a media relay that cannot decrypt it. Open source.</p>
-  <p class="project"><strong>HollerKey (hollerkey.com), in development.</strong> Anonymous, self-hosted, end-to-end encrypted push-to-talk and voice calling that generalizes RiverMind's voice stack, with a native iPhone and iPad app planned.</p>
-  <p class="project"><strong>vincentsawyer.org.</strong> Permanent archive of a pastor's ministry: more than 1,600 sermon recordings from 1991 to 2026, about 1,370 sermon notes, and 42 courses, browsable by Scripture passage. SvelteKit, PostgreSQL, and Drizzle, with original files preserved byte for byte behind a checksummed catalog.</p>
-  <p class="project"><strong>Field Cadence, in development.</strong> Field-service platform for X-ray and imaging dealers: computed maintenance due dates, a dispatch board, and a SwiftUI technician app that works offline. SvelteKit, PostgreSQL, Drizzle, and Better Auth.</p>
-  <p class="project"><strong>Open source.</strong> C From The Ground Up (cfromthegroundup.com, 170+ GitHub stars), a free 38-lesson C course from Hello World to sockets and threads. go-web-server (60+ stars), a Go web application template with authentication, role-based access, PostgreSQL, and a single static binary.</p>
-  <p class="project"><strong>Client and publishing websites.</strong> redemptionpaidinfull.org, an outreach site its owner edits himself; graceandfootnotes.com; and dunamismax.com, which offers web design, development, and hosting and ships zero browser JavaScript.</p>
+  <p class="project"><strong>Self-hosted production platform.</strong> Operates ten public websites and three previews on one Ubuntu server: Caddy with automatic HTTPS, systemd services (Node 26, Rust, Python), PostgreSQL 18 with least-privilege roles, five-minute health monitoring (status.dunamismax.com), nightly age/restic off-site encrypted backups with isolated restore drills, and immutable fix-forward releases. A TypeScript updater manages 26 DNS records across eleven zones.</p>
+  <p class="project"><strong>FeltPrep (feltprep.com).</strong> MIT-licensed, self-hosted no-limit Texas hold'em postflop GTO solver and study workbench (v1.0.0). Multi-threaded Rust solver and Axum API with measured best-response exploitability, ICM NashConv, node locking, aggregate flop reports, and a Svelte 5 studio backed by PostgreSQL 18.</p>
+  <p class="project"><strong>HollerKey (hollerkey.com).</strong> Anonymous, self-hosted, end-to-end encrypted walkie-talkie, voice calls, and group audio meetings (v1.0.0 web, Docker kit, and iOS TestFlight). SFrame (RFC 9605) under MLS (RFC 9420) keys relayed by mediasoup, plus a native SwiftUI/Rust (mls-rs, str0m) iOS app. GPL-3.0.</p>
+  <p class="project"><strong>RiverMind Poker (rivermindpoker.com).</strong> Free no-limit hold'em (v1.0.0 web and TestFlight iPhone app) against evaluated bots trained offline in Rust (MCCFR), with a fuzz-tested TypeScript/Rust engine, WebSocket tables in PostgreSQL, and E2E encrypted table voice. GPL-3.0.</p>
+  <p class="project"><strong>FileFerry (fileferry.app), in development.</strong> MIT-licensed, zero-knowledge encrypted ephemeral file transfer using browser-side AES-256-GCM streaming chunks, URL-fragment keys the server never sees, and atomic burn-after-download leases.</p>
+  <p class="project"><strong>vincentsawyer.org &amp; apps.</strong> Permanent ministry archive: 1,980+ sermon recordings (1991–2026), ~1,370 sermon notes, and 42 courses on SvelteKit/PostgreSQL with byte-for-byte preservation and a shared API for native iOS/Android apps. Also Day by Word (iOS 1.0.0 in App Review) and Field Cadence (imaging field-service preview).</p>
+  <p class="project"><strong>Open source &amp; client sites.</strong> C From The Ground Up (cfromthegroundup.com, 175+ GitHub stars, 38-lesson C course); go-web-server (65+ stars, single-binary Go web template); redemptionpaidinfull.org; graceandfootnotes.com; and dunamismax.com (zero browser JavaScript).</p>
 </section>
 
 <section>
