@@ -68,11 +68,14 @@ const vincentsawyer: Project = {
   name: 'vincentsawyer.org',
   status: 'Live',
   tone: 'active',
-  role: 'Ministry archive · Web, mobile & hosting',
-  tagline: 'The website and permanent archive of my father’s ministry: sermons, Bible studies, and pastoral training from decades of preaching and teaching.',
-  detail: 'More than 1,980 published sermon recordings, about 1,370 sermon notes, 42 courses with syllabi and teaching notes, podcast feeds, and Scripture-indexed resources, served by SvelteKit and PostgreSQL with Drizzle. Original files are preserved byte-for-byte behind a validated, checksummed catalog, with a shared mobile API backing native iOS (1.0.0 in App Review) and Android companion apps.',
+  role: 'Ministry archive · Web, iOS & hosting',
+  tagline: 'The website, iPhone and iPad app, and permanent archive of my father’s ministry: sermons, Bible studies, and pastoral training from decades of preaching and teaching.',
+  detail: 'More than 1,980 published sermon recordings, about 1,370 sermon notes, 42 courses with syllabi and teaching notes, podcast feeds, and Scripture-indexed resources, served by SvelteKit and PostgreSQL with Drizzle. Original files are preserved byte-for-byte behind a validated, checksummed catalog, with a shared mobile API backing a free native SwiftUI iPhone and iPad app live on the Apple App Store (zero third-party dependencies, offline audio, PDF reader, and book reader) and a finished Android app awaiting Google Play registration.',
   stack: ['SvelteKit', 'TypeScript', 'Tailwind CSS', 'PostgreSQL', 'Drizzle', 'SwiftUI'],
-  links: [{ label: 'Visit website', href: 'https://vincentsawyer.org' }],
+  links: [
+    { label: 'Visit website', href: 'https://vincentsawyer.org' },
+    { label: 'App Store', href: 'https://apps.apple.com/us/app/vincent-sawyer/id6842443242' },
+  ],
 };
 
 const grace: Project = {
@@ -140,13 +143,17 @@ const fieldcadence: Project = {
 const daybyword: Project = {
   id: 'day-by-word',
   name: 'Day by Word',
-  status: 'In development',
-  tone: 'phase-0',
+  status: 'Live',
+  tone: 'active',
   role: 'Bible reading app · iPhone, iPad & web',
-  tagline: 'A Bible reading companion: find a plan that fits, see today’s reading at a glance, keep an honest record, and get a welcoming way back after missed days.',
-  detail: 'A native iPhone and iPad app in Swift and SwiftUI, with reminders and widgets, plus a web version on SvelteKit and PostgreSQL. Version 1.0.0 of the iOS app has been submitted for Apple App Review while daybyword.com stays a development preview until launch. It never shows Bible text itself; you keep reading in your own Bible or app.',
+  tagline: 'A free Bible reading companion for iPhone, iPad, and the web: choose among eight original plans, see today’s reading at a glance, keep an honest record, and get a welcoming way back after missed days.',
+  detail: 'Version 1.0 is live on the US Apple App Store (free, native Swift 6 and SwiftUI with Home Screen and Lock Screen widgets, reminders, Siri and Shortcuts, printable weeks, and calendar export) and as an installable offline web app at daybyword.com on SvelteKit and PostgreSQL 18. One shared reading-rule specification powers both the Swift and TypeScript engines; it never shows Bible text itself and keeps every reader’s record on their own device.',
   stack: ['Swift', 'SwiftUI', 'SvelteKit', 'TypeScript', 'PostgreSQL'],
-  links: [{ label: 'Source', href: gh('daybyword') }],
+  links: [
+    { label: 'App Store', href: 'https://apps.apple.com/us/app/day-by-word/id6829425132' },
+    { label: 'Visit website', href: 'https://daybyword.com' },
+    { label: 'Source', href: gh('daybyword') },
+  ],
 };
 
 const hollerkey: Project = {
@@ -295,15 +302,15 @@ export const projectGroups: readonly ProjectGroup[] = [
   },
   {
     id: 'group-apps',
-    title: 'Websites & web apps',
-    summary: 'Live sites and web applications I have designed, built, and shipped: encrypted voice, family and personal publishing, a business site replacement demo, and a hand-edited outreach site.',
-    projects: [hollerkey, vincentsawyer, grace, redemption, site, imaging],
+    title: 'Websites & apps',
+    summary: 'Live websites, web apps, and native iOS releases I have designed, built, and shipped: encrypted voice, Bible reading, family and personal publishing, a business site replacement demo, and a hand-edited outreach site.',
+    projects: [daybyword, hollerkey, vincentsawyer, grace, redemption, site, imaging],
   },
   {
     id: 'group-in-development',
     title: 'Apps in development',
-    summary: 'Products under active construction or awaiting store release, built in the open where the source is public and described only as far as they actually go.',
-    projects: [fileferry, daybyword, fieldcadence],
+    summary: 'Products under active construction, built in the open where the source is public and described only as far as they actually go.',
+    projects: [fileferry, fieldcadence],
   },
   {
     id: 'group-infrastructure',

@@ -57,9 +57,9 @@
                 <a href="/projects#rustdesk">RustDesk &amp; xrayservice.net <span aria-hidden="true">→</span></a>
             </article>
             <article class="experience-item">
-                <h3>Web applications &amp; publishing</h3>
-                <p>I build bespoke SvelteKit applications with strict TypeScript, PostgreSQL, and Drizzle, server-rendered with semantic HTML and Tailwind CSS. My work includes HollerKey (end-to-end encrypted voice on web and iOS), my father’s ministry archive at vincentsawyer.org, Grace &amp; Footnotes, this portfolio, and an Imaging Services website replacement currently hosted as a demo.</p>
-                <a href="/projects#group-apps">Websites &amp; web apps <span aria-hidden="true">→</span></a>
+                <h3>Web applications, iOS &amp; publishing</h3>
+                <p>I build bespoke SvelteKit applications with strict TypeScript, PostgreSQL, and Drizzle, plus native SwiftUI apps on the Apple App Store. Live work includes Day by Word (iPhone, iPad, and web), HollerKey (end-to-end encrypted voice on web and iOS), my father’s ministry archive and App Store app at vincentsawyer.org, Grace &amp; Footnotes, this portfolio, and an Imaging Services website replacement currently hosted as a demo.</p>
+                <a href="/projects#group-apps">Websites &amp; apps <span aria-hidden="true">→</span></a>
             </article>
             <article class="experience-item">
                 <h3>Games, solvers &amp; realtime systems</h3>
@@ -68,7 +68,7 @@
             </article>
             <article class="experience-item">
                 <h3>Product development</h3>
-                <p>I plan and build products end to end, from decision records and build plans to tested code. FileFerry is a zero-knowledge encrypted file transfer web app; Day by Word is a Bible reading companion for iPhone, iPad, and the web; Field Cadence is a field-service platform for imaging dealers with a SwiftUI technician app.</p>
+                <p>I plan and build products end to end, from decision records and build plans to tested code. Currently in active development: FileFerry, a zero-knowledge encrypted file transfer web app, and Field Cadence, a field-service platform for imaging dealers with a SwiftUI technician app.</p>
                 <a href="/projects#group-in-development">Apps in development <span aria-hidden="true">→</span></a>
             </article>
             <article class="experience-item">
@@ -95,7 +95,7 @@
             <div><dt>Languages</dt><dd>Rust, TypeScript, Go, Python, Swift, SQL, C, and Bash.</dd></div>
             <div><dt>Solvers &amp; realtime</dt><dd>Native Rust GTO poker solver (Axum, Tokio, Rayon), WebSocket poker table server, Rust MCCFR training, and end-to-end encrypted WebRTC voice (SFrame, MLS, mediasoup).</dd></div>
             <div><dt>Python &amp; automation</dt><dd>uv, Ruff, pytest, discord.py, httpx, the Scryfall and Cloudflare APIs, and QuickBooks reconciliation tooling.</dd></div>
-            <div><dt>Apple platforms</dt><dd>Swift 6, SwiftUI, and Xcode for iPhone and iPad clients that share HTTPS APIs with the web apps.</dd></div>
+            <div><dt>Apple platforms</dt><dd>Swift 6, SwiftUI, WidgetKit, and Xcode for native iPhone and iPad apps live on the Apple App Store and TestFlight.</dd></div>
             <div><dt>Hosting &amp; operations</dt><dd>Ubuntu, Caddy, Node.js, systemd services and timers, Docker, Git with GitHub and Codeberg mirrors, GitHub Actions, and immutable, versioned releases.</dd></div>
             <div><dt>Security &amp; recovery</dt><dd>Least-privilege service and database accounts, Tailscale, fail2ban, Lynis, strict CSP headers, age-encrypted backups, and isolated restore checks.</dd></div>
             <div><dt>Support</dt><dd>RustDesk server and relay, Windows client builds with Authenticode verification, and the customer-facing support flow.</dd></div>

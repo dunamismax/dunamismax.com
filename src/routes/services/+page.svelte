@@ -97,8 +97,8 @@
             </article>
             <article class="example-card">
                 <h3>iPhone &amp; iPad apps</h3>
-                <p>Swift and SwiftUI apps that share one backend with a website, from TestFlight betas to App Store submissions.</p>
-                <a href="/projects#hollerkey">HollerKey &amp; iOS apps <span aria-hidden="true">→</span></a>
+                <p>Swift and SwiftUI apps that share one backend with a website, shipped on the Apple App Store and TestFlight.</p>
+                <a href="/projects#day-by-word">Day by Word &amp; iOS apps <span aria-hidden="true">→</span></a>
             </article>
         </div>
     </div>

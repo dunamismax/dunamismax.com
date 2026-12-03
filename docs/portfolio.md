@@ -6,6 +6,28 @@ HTTPS response before changing a status, stack or description, and record the
 evidence here. Sections below are dated; older ones are history, not the
 current state.
 
+## December 3, 2026 App Store launches: Day by Word and vincentsawyer.org
+
+Both native iPhone & iPad apps went live on the Apple App Store on December 3,
+2026 (confirmed in `daybyword/README.md` and `vincentsawyer.org/README.md`):
+
+- **Day by Word** (`daybyword`, public): promoted from *In development* to
+  **Live** (`v1.0`) and moved into `group-apps` ("Websites & apps"), preserving
+  `#day-by-word`. Free iPhone & iPad app live on the US Apple App Store
+  (`https://apps.apple.com/us/app/day-by-word/id6829425132`), with eight
+  original plans, widgets, reminders, Siri/Shortcuts, printable weeks, and
+  calendar export, paired with the installable offline web app at
+  `https://daybyword.com`.
+- **vincentsawyer.org** (private): added direct Apple App Store link
+  (`https://apps.apple.com/us/app/vincent-sawyer/id6842443242`, free iPhone &
+  iPad app, native Swift 6 / SwiftUI, zero third-party dependencies, offline
+  audio, PDFs, and book reader); Android app built with full feature parity and
+  signed release bundle awaiting Google Play registration.
+- **Counts**: updated to **eleven public websites** (`daybyword.com` moving
+  from preview to live alongside the ten public sites below) and **two
+  development previews** (`fieldcadence.app`, `demo.xrayservice.net`), plus two
+  native iPhone & iPad apps live on the Apple App Store.
+
 ## December 3, 2026 review: FeltPrep, FileFerry, v1.0.0 releases, Rust stack, and counts
 
 Reviewed on December 3, 2026 against every repository in `~/github`, public
