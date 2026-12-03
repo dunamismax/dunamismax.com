@@ -8,12 +8,12 @@ this file records what is done.
 
 | | |
 | --- | --- |
-| **Current work** | Portfolio, résumé, and stack refresh live since 2026-12-03 at `036b3c1`: 19 portfolio cards (added FeltPrep `v1.0.0` and FileFerry, updated HollerKey and RiverMind Poker to `v1.0.0`, updated Day by Word and `vincentsawyer.org` mobile status, added Rust across the site and rebuilt `/resume.pdf`, updated hosted site and DDNS counts to 10 public websites, 3 previews, and 26 records across 11 zones). Left in Phase 3: the copy questions in 3.4 (owner). Left in [Phase 2](#phase-2--review-follow-up-opened-november-30-2026): 2.13 and 2.14 (owner gate), 2.15 (owner), 2.16 and 2.17 (blocked on Q-3 and Q-4). |
+| **Current work** | Portfolio, résumé, and App Store refresh live since 2026-12-03 at `4867ca9`: 19 portfolio cards (added FeltPrep `v1.0.0` and FileFerry, promoted Day by Word `v1.0` to Live with its Apple App Store link, added the `vincentsawyer.org` Apple App Store link, updated HollerKey and RiverMind Poker to `v1.0.0`, added Rust across the site and rebuilt `/resume.pdf`, updated hosted site and DDNS counts to 11 public websites, 2 previews, and 26 records across 11 zones). Left in Phase 3: the copy questions in 3.4 (owner). Left in [Phase 2](#phase-2--review-follow-up-opened-november-30-2026): 2.13 and 2.14 (owner gate), 2.15 (owner), 2.16 and 2.17 (blocked on Q-3 and Q-4). |
 | **Next step** | Ask the owner the copy questions in 3.4, and about link-preview metadata (2.13 `article:published_time`, 2.14 a preview image whose design they approve). Otherwise nothing is planned for an agent; the largest visible gap is the first posts (2.15, owner). |
 | **In progress** | Nothing claimed. |
-| **Open items** | Waiting on the owner: the copy questions in 3.4; link-preview metadata (2.13, 2.14); the first posts (2.15); whether anything should expire the pre-migration dumps (2.6, nothing does today; six dumps of 21,568 bytes); Q-3 and Q-4. |
-| **Live site** | https://dunamismax.com. `/srv/www/dunamismax.com/current` → `036b3c1`, `dunamismax` active on `/opt/node-26/bin/node`. Last recorded release: `11ef657` → `036b3c1`, December 3, 2026 at 17:55 UTC (candidate, loopback, and public HTTPS all passed 238/238 HTTP checks; pre-migration dump `/var/backups/dunamismax.com/pre-migrate-036b3c125c6a49e3936da6b16c99177cb6810cf1.dump`). |
-| **`main`** | `036b3c1` (live) plus its release record, pushed to GitHub and Codeberg. |
+| **Open items** | Waiting on the owner: the copy questions in 3.4; link-preview metadata (2.13, 2.14); the first posts (2.15); whether anything should expire the pre-migration dumps (2.6, nothing does today; seven dumps of 21,568 bytes); Q-3 and Q-4. |
+| **Live site** | https://dunamismax.com. `/srv/www/dunamismax.com/current` → `4867ca9`, `dunamismax` active on `/opt/node-26/bin/node`. Last recorded release: `036b3c1` → `4867ca9`, December 3, 2026 at 18:22 UTC (candidate, loopback, and public HTTPS all passed 240/240 HTTP checks; `www` 301 redirect verified; pre-migration dump `/var/backups/dunamismax.com/pre-migrate-4867ca9b45238434d471d22d6cd7a5edba46b623.dump`). |
+| **`main`** | `4867ca9` (live) plus its release record, pushed to GitHub and Codeberg. |
 | **Last updated** | 2026-12-03 |
 
 ## How to use this file
