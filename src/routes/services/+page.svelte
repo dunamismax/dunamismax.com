@@ -58,7 +58,7 @@
         </div>
         <div class="hero-actions">
             <a href={projectMailto} class="button button-primary">Start a website</a>
-            <a href="/projects" class="button button-secondary">See sites I’ve built</a>
+            <a href="/projects" class="button button-secondary">See my work</a>
         </div>
     </div>
 </section>
@@ -78,12 +78,10 @@
             <article class="example-card">
                 <h3>Replacing an old site</h3>
                 <p>Moving a WordPress or aging website to something fast and maintainable, with the same pages and content.</p>
-                <a href="/projects#imaging-services">Imaging Services demo <span aria-hidden="true">→</span></a>
             </article>
             <article class="example-card">
                 <h3>Automation &amp; scripts</h3>
                 <p>Python and TypeScript that take repetitive work off your plate: scheduled jobs, data cleanup, and reports.</p>
-                <a href="/projects#dns-automation">Dynamic DNS automation <span aria-hidden="true">→</span></a>
             </article>
             <article class="example-card">
                 <h3>Bots &amp; integrations</h3>
@@ -98,7 +96,7 @@
             <article class="example-card">
                 <h3>iPhone &amp; iPad apps</h3>
                 <p>Swift and SwiftUI apps that share one backend with a website, shipped on the Apple App Store and TestFlight.</p>
-                <a href="/projects#day-by-word">Day by Word &amp; iOS apps <span aria-hidden="true">→</span></a>
+                <a href="/projects#day-by-word">Day by Word <span aria-hidden="true">→</span></a>
             </article>
         </div>
     </div>
@@ -117,13 +115,11 @@
             </article>
             <article class="example-card">
                 <h3>Backups &amp; recovery</h3>
-                <p>Scheduled, encrypted backups kept off the server, with restores that are actually tested.</p>
-                <a href="/projects#backups">Server backup &amp; recovery <span aria-hidden="true">→</span></a>
+                <p>Scheduled, encrypted backups kept off the server, with restores that are tested.</p>
             </article>
             <article class="example-card">
                 <h3>Remote support</h3>
                 <p>Self-hosted RustDesk, with a download page your customers can use without entering any settings.</p>
-                <a href="/projects#rustdesk">RustDesk remote support <span aria-hidden="true">→</span></a>
             </article>
         </div>
     </div>
@@ -132,7 +128,7 @@
     <div class="section-inner">
         <div class="section-heading">
             <p class="eyebrow">Questions</p>
-            <h2 id="questions">The short answers.</h2>
+            <h2 id="questions">Common questions.</h2>
         </div>
         <div class="faq">
             <details>
@@ -153,7 +149,7 @@
             </details>
             <details>
                 <summary>Do you do work that isn’t a website?</summary>
-                <p>Yes. Applications, automation, bots, servers, and IT work are all fair game. Those are priced by estimate instead of a flat rate.</p>
+                <p>Yes. I also take on applications, automation, bots, servers, and IT work. Those are priced by estimate instead of a flat rate.</p>
             </details>
             <details>
                 <summary>How do I get started?</summary>

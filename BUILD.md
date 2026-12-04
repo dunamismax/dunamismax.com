@@ -8,13 +8,13 @@ this file records what is done.
 
 | | |
 | --- | --- |
-| **Current work** | Portfolio, résumé, and App Store refresh live since 2026-12-03 at `4867ca9`: 19 portfolio cards (added FeltPrep `v1.0.0` and FileFerry, promoted Day by Word `v1.0` to Live with its Apple App Store link, added the `vincentsawyer.org` Apple App Store link, updated HollerKey and RiverMind Poker to `v1.0.0`, added Rust across the site and rebuilt `/resume.pdf`, updated hosted site and DDNS counts to 11 public websites, 2 previews, and 26 records across 11 zones). Left in Phase 3: the copy questions in 3.4 (owner). Left in [Phase 2](#phase-2--review-follow-up-opened-november-30-2026): 2.13 and 2.14 (owner gate), 2.15 (owner), 2.16 and 2.17 (blocked on Q-3 and Q-4). |
-| **Next step** | Ask the owner the copy questions in 3.4, and about link-preview metadata (2.13 `article:published_time`, 2.14 a preview image whose design they approve). Otherwise nothing is planned for an agent; the largest visible gap is the first posts (2.15, owner). |
+| **Current work** | **Built locally on 2026-12-04, not committed or released:** the portfolio now lists only the ten projects whose source is public (three groups; eight private-source cards and their cross-links removed), and the résumé's Selected Projects no longer names the three private sites, with `/resume.pdf` rebuilt (see the handoff log and [docs/portfolio.md](docs/portfolio.md)). The live site is unchanged. Before that: portfolio, résumé, and App Store refresh live since 2026-12-03 at `4867ca9`: 19 portfolio cards (added FeltPrep `v1.0.0` and FileFerry, promoted Day by Word `v1.0` to Live with its Apple App Store link, added the `vincentsawyer.org` Apple App Store link, updated HollerKey and RiverMind Poker to `v1.0.0`, added Rust across the site and rebuilt `/resume.pdf`, updated hosted site and DDNS counts to 11 public websites, 2 previews, and 26 records across 11 zones). Left in Phase 3: the copy questions in 3.4 (owner). Left in [Phase 2](#phase-2--review-follow-up-opened-november-30-2026): 2.13 and 2.14 (owner gate), 2.15 (owner), 2.16 and 2.17 (blocked on Q-3 and Q-4). |
+| **Next step** | With the owner's approval, commit, push and release the public-source-only portfolio and résumé. Then ask the owner the copy questions in 3.4, and about link-preview metadata (2.13 `article:published_time`, 2.14 a preview image whose design they approve). Otherwise nothing is planned for an agent; the largest visible gap is the first posts (2.15, owner). |
 | **In progress** | Nothing claimed. |
 | **Open items** | Waiting on the owner: the copy questions in 3.4; link-preview metadata (2.13, 2.14); the first posts (2.15); whether anything should expire the pre-migration dumps (2.6, nothing does today; seven dumps of 21,568 bytes); Q-3 and Q-4. |
 | **Live site** | https://dunamismax.com. `/srv/www/dunamismax.com/current` → `4867ca9`, `dunamismax` active on `/opt/node-26/bin/node`. Last recorded release: `036b3c1` → `4867ca9`, December 3, 2026 at 18:22 UTC (candidate, loopback, and public HTTPS all passed 240/240 HTTP checks; `www` 301 redirect verified; pre-migration dump `/var/backups/dunamismax.com/pre-migrate-4867ca9b45238434d471d22d6cd7a5edba46b623.dump`). |
 | **`main`** | `4867ca9` (live) plus its release record, pushed to GitHub and Codeberg. |
-| **Last updated** | 2026-12-03 |
+| **Last updated** | 2026-12-04 |
 
 ## How to use this file
 
@@ -736,6 +736,26 @@ release record below.
 Newest first; keep eight. Date, step IDs, what changed, checks actually run,
 next action.
 
+**2026-12-04 · Portfolio cut to public-source projects; built, not committed.**
+The owner asked that the site list only his public repositories and that
+immature wording go. Removed the eight private-source cards (vincentsawyer.org,
+Grace & Footnotes, Redemption Paid in Full, Imaging Services website, RustDesk
+remote support, office automation, backups, DNS automation) from
+`src/lib/projects.ts`, leaving ten cards in three groups; removed or repointed
+every cross-link to them on About and Services; chose six new featured cards for
+Home; made a few phrases plainer on Services, Contact and the empty Blog page.
+`tests/http.ts` now pins ten cards and refuses the removed names. With the
+owner's approval the résumé's Selected Projects dropped vincentsawyer.org,
+redemptionpaidinfull.org and graceandfootnotes.com, and `static/resume.pdf` was
+rebuilt (`bash resume/build.sh`: two pages, tagged). The work history, the
+résumé's experience section and the prose about what the owner operates are
+unchanged.
+Checks run: `make verify` (check, db:check, 13 unit tests, production build,
+rehearsal 247 / 239 / 247 HTTP, shell checks, `git diff --check`) and a browser
+review at 320, 768 and 1440 px in both color schemes with no overflow. Not
+committed, pushed or deployed. Next action: the owner's approval to commit and
+release.
+
 **2026-11-30 · Phase 3 released: `1a35f90` → `11ef657`.** Owner-authorized.
 `deploy/build.sh` on the VM passed (rehearsal 245 / 237 / 245 HTTP).
 `bin/backup --push` uploaded a fresh off-site snapshot (`10e885dc`) but
@@ -839,19 +859,6 @@ The Ground Up are featured instead; Go game-server claims are gone. Checks run:
 checks, `git diff --check`), then `deploy/build.sh` with the rehearsal and
 `deploy/deploy.sh` on the VM after a verified host backup. Not done: browser
 review at the four widths (the card grid markup is unchanged). Next: none
-planned.
-
-**2026-11-21 · M.6 built and released: `f2cb23c` → `1e324bc`.** Owner asked
-for the projects page to be checked against the repositories and the live
-server after every site moved to the host contract, and fixed. Five cards
-changed (RiverMind Poker, Grace & Footnotes, Field Cadence, Day by Word, C
-From The Ground Up); evidence is the November 21 section of
-`docs/portfolio.md`. Checks run: check, db:check, 10 unit tests, production
-build, `git diff --check`, then `deploy/build.sh` with the rehearsal and
-`deploy/deploy.sh` (candidate, switch, live and public HTTP checks). Not
-done: Home and About sentences that are also out of date (see **Now**, open
-items), because that copy is an owner gate; no browser review at the four
-widths, since only text inside existing cards changed. Next action: none
 planned.
 
 ## Release history

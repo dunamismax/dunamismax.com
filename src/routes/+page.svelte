@@ -52,7 +52,7 @@
     <div class="section-inner">
         <dl class="signal-grid">
             <div class="signal-card"><dt>Online now</dt><dd>Eleven public websites</dd></div>
-            <div class="signal-card"><dt>Portfolio</dt><dd>{allProjects.length} projects &amp; services</dd></div>
+            <div class="signal-card"><dt>Portfolio</dt><dd>{allProjects.length} public projects</dd></div>
             <div class="signal-card"><dt>Experience</dt><dd>Eleven years in IT</dd></div>
             <div class="signal-card"><dt>Hosting</dt><dd>A server I run myself</dd></div>
         </dl>
@@ -111,7 +111,7 @@
                 <p class="eyebrow">Selected work</p>
                 <h2 id="featured-title">Live work you can click through.</h2>
             </div>
-            <p>Everything here is work I built, and most of it runs on my own server. Open the sites, use them, and judge the work for yourself.</p>
+            <p>Everything here is work I built, and the source for all of it is public. Most of it runs on my own server, so you can open it, use it, and judge the work for yourself.</p>
         </div>
         <ul class="card-list card-list--projects">
             {#each featuredProjects as project (project.id)}<ProjectCard {project} />{/each}

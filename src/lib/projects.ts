@@ -1,6 +1,8 @@
-// Portfolio inventory. Every claim here is grounded in the dated evidence in
-// docs/portfolio.md; recheck the project's runtime and documentation before
-// changing a status, stack or description. Anchor ids are public URLs: keep them.
+// Portfolio inventory. Only projects whose source is public are listed (owner,
+// 2026-12-04): a project in a private repository does not get a card. Every claim
+// here is grounded in the dated evidence in docs/portfolio.md; recheck the
+// project's runtime and documentation before changing a status, stack or
+// description. Anchor ids are public URLs: keep them.
 
 export type StatusTone = 'active' | 'shipped' | 'phase-0';
 
@@ -63,33 +65,6 @@ const rivermind: Project = {
   ],
 };
 
-const vincentsawyer: Project = {
-  id: 'vincent-sawyer',
-  name: 'vincentsawyer.org',
-  status: 'Live',
-  tone: 'active',
-  role: 'Ministry archive · Web, iOS & hosting',
-  tagline: 'The website, iPhone and iPad app, and permanent archive of my father’s ministry: sermons, Bible studies, and pastoral training from decades of preaching and teaching.',
-  detail: 'More than 1,980 published sermon recordings, about 1,370 sermon notes, 42 courses with syllabi and teaching notes, podcast feeds, and Scripture-indexed resources, served by SvelteKit and PostgreSQL with Drizzle. Original files are preserved byte-for-byte behind a validated, checksummed catalog, with a shared mobile API backing a free native SwiftUI iPhone and iPad app live on the Apple App Store (zero third-party dependencies, offline audio, PDF reader, and book reader) and a finished Android app awaiting Google Play registration.',
-  stack: ['SvelteKit', 'TypeScript', 'Tailwind CSS', 'PostgreSQL', 'Drizzle', 'SwiftUI'],
-  links: [
-    { label: 'Visit website', href: 'https://vincentsawyer.org' },
-    { label: 'App Store', href: 'https://apps.apple.com/us/app/vincent-sawyer/id6842443242' },
-  ],
-};
-
-const grace: Project = {
-  id: 'grace-and-footnotes',
-  name: 'Grace & Footnotes',
-  status: 'Live',
-  tone: 'active',
-  role: 'Publishing · Development & hosting',
-  tagline: 'My Christian writing website, built around a readable, accessible publishing experience and content I host myself.',
-  detail: 'SvelteKit and PostgreSQL with Drizzle serve essays, scheduled publication, RSS, study dates, and downloadable resources. Every page reads fully without JavaScript; the only browser script is a small theme switch. A shell-based publishing workflow uses its own database identity, kept apart from the public website.',
-  stack: ['SvelteKit', 'TypeScript', 'Tailwind CSS', 'PostgreSQL', 'Drizzle'],
-  links: [{ label: 'Visit website', href: 'https://graceandfootnotes.com' }],
-};
-
 const site: Project = {
   id: 'personal-website',
   name: 'dunamismax.com',
@@ -100,31 +75,6 @@ const site: Project = {
   detail: 'Prerendered pages, server-rendered posts and RSS, a read-only public database account, and immutable, versioned releases behind Caddy keep the application small and inspectable.',
   stack: ['SvelteKit', 'TypeScript', 'Tailwind CSS', 'PostgreSQL', 'Node.js', 'Caddy'],
   links: [{ label: 'Source', href: gh('dunamismax.com') }],
-};
-
-const imaging: Project = {
-  id: 'imaging-services',
-  name: 'Imaging Services website',
-  status: 'Hosted demo',
-  tone: 'phase-0',
-  role: 'Business website · Development & deployment',
-  tagline: 'A bespoke replacement for an existing WordPress website, covering company services, equipment, practice specialties, and contact information.',
-  detail: 'Thirteen approved pages run as a review demo on SvelteKit, strict TypeScript, and PostgreSQL with a typed Drizzle data layer. The company’s main website has not been cut over.',
-  stack: ['SvelteKit', 'TypeScript', 'Tailwind CSS', 'PostgreSQL', 'Drizzle'],
-  links: [],
-  note: 'Demo under review · Private source',
-};
-
-const redemption: Project = {
-  id: 'redemption-paid-in-full',
-  name: 'Redemption Paid in Full',
-  status: 'Live',
-  tone: 'active',
-  role: 'Outreach website · Design & development',
-  tagline: 'The outreach website for a Christian biker group in Southwest Florida. Its address is printed on the card members hand to other riders; the site shares the Gospel in plain words, invites them to the monthly ride, and gives them a phone number and an email address.',
-  detail: 'A home page, a gallery of 33 photos, and a friendly “wrong turn” page, live since October 13, 2026. It is deliberately plain HTML, one stylesheet, and one small script, so the group’s leader changes the wording and adds photos himself in his hosting account’s editor. Nothing loads from anyone else: no third-party scripts, fonts, or trackers, and photos are published with their location data removed. It runs on the group’s own shared hosting.',
-  stack: ['HTML', 'CSS', 'JavaScript', 'Python', 'Apache'],
-  links: [{ label: 'Visit website', href: 'https://redemptionpaidinfull.org' }],
 };
 
 const daybyword: Project = {
@@ -173,32 +123,6 @@ const fileferry: Project = {
   ],
 };
 
-const rustdesk: Project = {
-  id: 'rustdesk',
-  name: 'RustDesk remote support',
-  status: 'In service',
-  tone: 'active',
-  role: 'Company IT · Deployment & operations',
-  tagline: 'I self-host RustDesk for my entire company, with the server and relay running on Ubuntu in Docker. The customer-facing support site at xrayservice.net provides a preconfigured Windows client.',
-  detail: 'I maintain the download flow, weekly installer builds with checksum, Authenticode, and certificate verification, monitoring, and daily service backups. Customers get connected without entering any server settings.',
-  stack: ['RustDesk', 'Docker', 'Ubuntu', 'Caddy', 'SvelteKit', 'Windows'],
-  links: [{ label: 'Support website', href: 'https://xrayservice.net' }],
-  highlight: true,
-};
-
-const office: Project = {
-  id: 'office-automation',
-  name: 'Imaging Services office automation',
-  status: 'In service',
-  tone: 'active',
-  role: 'Company operations · AI agents & automation',
-  tagline: 'The back office of the imaging company I work for, run by AI agents under my approval. They answer customer email, send quotes and estimates, prepare renewal invoices, follow up on unpaid support invoices, and keep the support-contract tracker current.',
-  detail: 'A Python tool joins QuickBooks Online with the contract and calibration trackers into one record per customer, gives each a coverage status, and turns the differences into guarded, cell-by-cell updates. It has 30 commands and 360 tests, and has been in daily use since November 11, 2026. Anything that changes what a customer pays waits for my approval.',
-  stack: ['Python', 'uv', 'QuickBooks Online', 'Microsoft 365', 'MCP'],
-  links: [],
-  note: 'Private company tooling',
-};
-
 const status: Project = {
   id: 'status',
   name: 'Dunamis Status',
@@ -212,32 +136,6 @@ const status: Project = {
     { label: 'View status', href: 'https://status.dunamismax.com' },
     { label: 'Source', href: gh('status.dunamismax') },
   ],
-};
-
-const backups: Project = {
-  id: 'backups',
-  name: 'Server backup & recovery',
-  status: 'Scheduled',
-  tone: 'active',
-  role: 'Infrastructure · Recovery planning',
-  tagline: 'Daily backup automation for the Ubuntu server, its PostgreSQL databases, application releases, large media, and the RustDesk service.',
-  detail: 'Nightly PostgreSQL dumps, exact serving releases, configuration, and service inventory are encrypted with age and uploaded off-site via restic, while large sermon media and poker models run on a separate encrypted restic schedule. Every nightly run downloads the off-site snapshot, restores every database into an isolated cluster, and boots recovered services against them before publishing.',
-  stack: ['Ubuntu', 'PostgreSQL', 'age', 'restic', 'Python', 'Bash'],
-  links: [],
-  note: 'Private operational tooling',
-};
-
-const ddns: Project = {
-  id: 'dns-automation',
-  name: 'Dynamic DNS automation',
-  status: 'Scheduled',
-  tone: 'active',
-  role: 'Network operations · Automation',
-  tagline: 'A TypeScript command-line updater keeps selected Cloudflare DNS records aligned with the server’s public address.',
-  detail: 'A systemd timer runs every five minutes. It manages an explicit list of records by exact ID, checks for drift even when the address has not changed, and has a dry-run mode so changes can be inspected before they are applied.',
-  stack: ['TypeScript', 'Cloudflare API', 'Node.js', 'systemd'],
-  links: [],
-  note: 'Part of the support infrastructure',
 };
 
 const mtg: Project = {
@@ -289,26 +187,14 @@ export const projectGroups: readonly ProjectGroup[] = [
   },
   {
     id: 'group-apps',
-    title: 'Websites & apps',
-    summary: 'Live websites, web apps, and native iOS releases I have designed, built, and shipped: encrypted voice, Bible reading, family and personal publishing, a business site replacement demo, and a hand-edited outreach site.',
-    projects: [daybyword, hollerkey, vincentsawyer, grace, redemption, site, imaging],
-  },
-  {
-    id: 'group-in-development',
-    title: 'Apps in development',
-    summary: 'Products under active construction, built in the open where the source is public and described only as far as they actually go.',
-    projects: [fileferry],
-  },
-  {
-    id: 'group-infrastructure',
-    title: 'Infrastructure & support',
-    summary: 'Services I operate: remote access and office automation for the company, visibility into system health, DNS, and recovery workflows.',
-    projects: [rustdesk, office, status, backups, ddns],
+    title: 'Apps & websites',
+    summary: 'Web apps, native iOS releases, and websites I have designed, built, and shipped: Bible reading, encrypted voice, encrypted file transfer, this site, and the status page for the server behind them.',
+    projects: [daybyword, hollerkey, fileferry, site, status],
   },
   {
     id: 'group-developer-tools',
     title: 'Bots, tools & teaching',
-    summary: 'Small, focused programs and open-source teaching material that other people actually use.',
+    summary: 'Focused programs and open-source teaching material that other people use.',
     projects: [mtg, cbook, gowebserver],
   },
 ];
@@ -316,4 +202,4 @@ export const projectGroups: readonly ProjectGroup[] = [
 export const allProjects: readonly Project[] = projectGroups.flatMap((group) => group.projects);
 
 /** Shown on the home page, in this order. */
-export const featuredProjects: readonly Project[] = [rustdesk, feltprep, hollerkey, rivermind, redemption, vincentsawyer];
+export const featuredProjects: readonly Project[] = [feltprep, hollerkey, rivermind, daybyword, fileferry, cbook];

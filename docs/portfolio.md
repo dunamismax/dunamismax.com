@@ -6,6 +6,46 @@ HTTPS response before changing a status, stack or description, and record the
 evidence here. Sections below are dated; older ones are history, not the
 current state.
 
+## December 4, 2026 change: public repositories only
+
+The owner asked that the site list only the projects whose repositories are
+public, and gave the list of his eleven public GitHub repositories:
+`daybyword`, `rivermind-poker`, `dunamismax.com`, `dunamismax`,
+`status.dunamismax`, `fileferry`, `feltprep`, `hollerkey`,
+`c-from-the-ground-up`, `mtg-card-bot` and `go-web-server`. Visibility was
+confirmed the same day with `gh repo list dunamismax`.
+
+- **Removed (private source):** the cards for vincentsawyer.org, Grace &
+  Footnotes, Redemption Paid in Full, the Imaging Services website, RustDesk
+  remote support, Imaging Services office automation, Server backup & recovery
+  and Dynamic DNS automation, with their anchors and every cross-link to them
+  from About and Services.
+- **Kept (public source), ten cards:** FeltPrep, RiverMind Poker, Day by Word,
+  HollerKey, FileFerry, dunamismax.com, Dunamis Status, MTG Card Bot, C From The
+  Ground Up and go-web-server. Their statuses, stacks and descriptions are
+  unchanged. The profile repository `dunamismax` has no card.
+- **Groups:** three instead of five. `group-games` and `group-developer-tools`
+  are unchanged; `group-apps` ("Apps & websites") now holds Day by Word,
+  HollerKey, FileFerry, dunamismax.com and Dunamis Status. `group-in-development`
+  and `group-infrastructure` are gone; About links to `#fileferry` and `#status`
+  instead.
+- **Home:** the six featured cards are FeltPrep, HollerKey, RiverMind Poker, Day
+  by Word, FileFerry and C From The Ground Up. No card carries the accent
+  border.
+- **Résumé** (owner's approval, same day): Selected Projects no longer names
+  vincentsawyer.org, redemptionpaidinfull.org or graceandfootnotes.com. The
+  App Store entry now describes Day by Word alone, and "Open source & client
+  sites" became "Open source". `static/resume.pdf` was rebuilt with
+  `bash resume/build.sh` (two pages, tagged). Nothing else in the résumé
+  changed; its summary still counts two native iOS apps on the App Store.
+- **Not changed:** the work history on About (`src/lib/resume.ts`), the
+  résumé's experience section and the prose statements about what the owner
+  operates (site counts, the company's remote support).
+- **Copy:** a few phrases were made plainer on Services, Contact and the empty
+  Blog page at the owner's request for more professional wording.
+
+The sections below are history and still describe the removed cards.
+
 ## December 3, 2026 App Store launches: Day by Word and vincentsawyer.org
 
 Both native iPhone & iPad apps went live on the Apple App Store on December 3,

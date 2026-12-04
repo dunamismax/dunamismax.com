@@ -70,7 +70,7 @@ test('portfolio inventory is structurally sound', () => {
  assert.equal(allProjects.length,projectGroups.reduce((sum,group) => sum+group.projects.length,0));
  assert.equal(new Set(allProjects).size,allProjects.length,'no project is listed in two groups');
  for(const group of projectGroups) {assert.ok(group.projects.length>0&&group.title.trim()&&group.summary.trim(),group.id);}
- assert.deepEqual(allProjects.filter(project => project.highlight).map(project => project.id),['rustdesk'],'the accent border is a look decision; change it with the owner');
+ assert.deepEqual(allProjects.filter(project => project.highlight).map(project => project.id),[],'the accent border is a look decision; change it with the owner');
  assert.equal(new Set(featuredProjects).size,featuredProjects.length);for(const project of featuredProjects) assert.ok(allProjects.includes(project),project.id+' is featured but not in a group');
  for(const project of allProjects) {
   for(const field of ['name','status','role','tagline','detail'] as const) assert.ok(project[field].trim()===project[field]&&project[field].length>0,project.id+' '+field);

@@ -50,7 +50,7 @@
             <article class="contact-card">
                 <h3 class="contact-card__title">Signal</h3>
                 <a class="contact-card__value" href="https://signal.me/#eu/ohSycFRzUEPZzCEifM1UVelp9pdBfmOPoSHItfUsK1PqosRCQSBBEIsqRq2krmph" rel="noopener noreferrer me" target="_blank">Message me on Signal</a>
-                <p class="contact-card__detail">For direct, end-to-end-encrypted outreach when email is not the right shape.</p>
+                <p class="contact-card__detail">For direct, end-to-end encrypted messages when email is not the right fit.</p>
             </article>
             <article class="contact-card">
                 <h3 class="contact-card__title">GitHub</h3>
@@ -60,17 +60,17 @@
             <article class="contact-card">
                 <h3 class="contact-card__title">Codeberg</h3>
                 <a class="contact-card__value" href="https://codeberg.org/dunamismax" rel="noopener noreferrer me" target="_blank">codeberg.org/dunamismax</a>
-                <p class="contact-card__detail">Mirrored public source and a better home for open, inspectable code.</p>
+                <p class="contact-card__detail">A mirror of my public source.</p>
             </article>
             <article class="contact-card">
                 <h3 class="contact-card__title">Reddit</h3>
                 <a class="contact-card__value" href="https://www.reddit.com/user/DunamisMax/" rel="noopener noreferrer me" target="_blank">u/DunamisMax</a>
-                <p class="contact-card__detail">Where I talk about MTG and self-hosting more than anything else.</p>
+                <p class="contact-card__detail">Where I discuss self-hosting and Magic: The Gathering.</p>
             </article>
             <article class="contact-card">
                 <h3 class="contact-card__title">Site source</h3>
                 <a class="contact-card__value" href="https://github.com/dunamismax/dunamismax.com" rel="noopener noreferrer me" target="_blank">dunamismax/dunamismax.com</a>
-                <p class="contact-card__detail">Source for this site is open. Issues and PRs welcome.</p>
+                <p class="contact-card__detail">The source for this site is public. Issues and pull requests are welcome.</p>
             </article>
         </div>
     </div>

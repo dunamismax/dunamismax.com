@@ -41,6 +41,9 @@ keys, server addresses and backup locations still never are.
 Every portfolio card comes from the
 typed inventory in `src/lib/projects.ts` (groups, order, anchors and the home
 page's featured subset), rendered by `src/lib/components/ProjectCard.svelte`.
+Only projects whose source is public are listed (owner, December 4, 2026): do
+not add a card, a cross-link or a project-list mention for work kept in a
+private repository.
 Do not change other project claims without checking their evidence in
 [docs/portfolio.md](portfolio.md), and keep `tests/http.ts` in step with it.
 

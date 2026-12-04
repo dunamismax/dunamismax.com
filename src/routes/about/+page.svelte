@@ -54,12 +54,11 @@
             <article class="experience-item">
                 <h3>Company remote support</h3>
                 <p>I self-host RustDesk for my entire company. I operate its server and relay, maintain the customer support website and preconfigured Windows download, and automate verified installer builds and service backups.</p>
-                <a href="/projects#rustdesk">RustDesk &amp; xrayservice.net <span aria-hidden="true">→</span></a>
             </article>
             <article class="experience-item">
-                <h3>Web applications, iOS &amp; publishing</h3>
-                <p>I build bespoke SvelteKit applications with strict TypeScript, PostgreSQL, and Drizzle, plus native SwiftUI apps on the Apple App Store. Live work includes Day by Word (iPhone, iPad, and web), HollerKey (end-to-end encrypted voice on web and iOS), my father’s ministry archive and App Store app at vincentsawyer.org, Grace &amp; Footnotes, this portfolio, and an Imaging Services website replacement currently hosted as a demo.</p>
-                <a href="/projects#group-apps">Websites &amp; apps <span aria-hidden="true">→</span></a>
+                <h3>Web applications &amp; iOS</h3>
+                <p>I build bespoke SvelteKit applications with strict TypeScript, PostgreSQL, and Drizzle, plus native SwiftUI apps on the Apple App Store. Live work includes Day by Word (iPhone, iPad, and web), HollerKey (end-to-end encrypted voice on web and iOS), and this site.</p>
+                <a href="/projects#group-apps">Apps &amp; websites <span aria-hidden="true">→</span></a>
             </article>
             <article class="experience-item">
                 <h3>Games, solvers &amp; realtime systems</h3>
@@ -69,12 +68,12 @@
             <article class="experience-item">
                 <h3>Product development</h3>
                 <p>I plan and build products end to end, from decision records and build plans to tested code. Currently in active development: FileFerry, a zero-knowledge encrypted file transfer web app.</p>
-                <a href="/projects#group-in-development">Apps in development <span aria-hidden="true">→</span></a>
+                <a href="/projects#fileferry">FileFerry <span aria-hidden="true">→</span></a>
             </article>
             <article class="experience-item">
                 <h3>Ubuntu systems administration</h3>
                 <p>I administer the shared server: Caddy for HTTPS, dedicated Node, Rust, and Python services under systemd, PostgreSQL 18 with separate least-privilege roles, Docker, and scheduled jobs. Operations include Tailscale access, fail2ban, Lynis audits, monitoring, and age-encrypted backups with off-site restic copies and isolated restore drills.</p>
-                <a href="/projects#group-infrastructure">Infrastructure &amp; recovery <span aria-hidden="true">→</span></a>
+                <a href="/projects#status">Dunamis Status <span aria-hidden="true">→</span></a>
             </article>
             <article class="experience-item">
                 <h3>Automation, bots &amp; teaching</h3>
