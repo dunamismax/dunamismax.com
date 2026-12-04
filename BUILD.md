@@ -8,12 +8,12 @@ this file records what is done.
 
 | | |
 | --- | --- |
-| **Current work** | **Built locally on 2026-12-04, not committed or released:** the portfolio now lists only the ten projects whose source is public (three groups; eight private-source cards and their cross-links removed), and the résumé's Selected Projects no longer names the three private sites, with `/resume.pdf` rebuilt (see the handoff log and [docs/portfolio.md](docs/portfolio.md)). The live site is unchanged. Before that: portfolio, résumé, and App Store refresh live since 2026-12-03 at `4867ca9`: 19 portfolio cards (added FeltPrep `v1.0.0` and FileFerry, promoted Day by Word `v1.0` to Live with its Apple App Store link, added the `vincentsawyer.org` Apple App Store link, updated HollerKey and RiverMind Poker to `v1.0.0`, added Rust across the site and rebuilt `/resume.pdf`, updated hosted site and DDNS counts to 11 public websites, 2 previews, and 26 records across 11 zones). Left in Phase 3: the copy questions in 3.4 (owner). Left in [Phase 2](#phase-2--review-follow-up-opened-november-30-2026): 2.13 and 2.14 (owner gate), 2.15 (owner), 2.16 and 2.17 (blocked on Q-3 and Q-4). |
-| **Next step** | With the owner's approval, commit, push and release the public-source-only portfolio and résumé. Then ask the owner the copy questions in 3.4, and about link-preview metadata (2.13 `article:published_time`, 2.14 a preview image whose design they approve). Otherwise nothing is planned for an agent; the largest visible gap is the first posts (2.15, owner). |
+| **Current work** | Public-source-only portfolio and résumé live since 2026-12-04 at `6a5806b`: ten portfolio cards in three groups (the eight private-source cards and their cross-links removed), six new featured cards on Home, the résumé's Selected Projects without the three private sites and `/resume.pdf` rebuilt, and plainer wording on Services, Contact and the empty Blog page ([record](#public-source-only-portfolio-release-december-4-2026)). Left in Phase 3: the copy questions in 3.4 (owner). Left in [Phase 2](#phase-2--review-follow-up-opened-november-30-2026): 2.13 and 2.14 (owner gate), 2.15 (owner), 2.16 and 2.17 (blocked on Q-3 and Q-4). |
+| **Next step** | Ask the owner the copy questions in 3.4, and about link-preview metadata (2.13 `article:published_time`, 2.14 a preview image whose design they approve). Otherwise nothing is planned for an agent; the largest visible gap is the first posts (2.15, owner). |
 | **In progress** | Nothing claimed. |
-| **Open items** | Waiting on the owner: the copy questions in 3.4; link-preview metadata (2.13, 2.14); the first posts (2.15); whether anything should expire the pre-migration dumps (2.6, nothing does today; seven dumps of 21,568 bytes); Q-3 and Q-4. |
-| **Live site** | https://dunamismax.com. `/srv/www/dunamismax.com/current` → `4867ca9`, `dunamismax` active on `/opt/node-26/bin/node`. Last recorded release: `036b3c1` → `4867ca9`, December 3, 2026 at 18:22 UTC (candidate, loopback, and public HTTPS all passed 240/240 HTTP checks; `www` 301 redirect verified; pre-migration dump `/var/backups/dunamismax.com/pre-migrate-4867ca9b45238434d471d22d6cd7a5edba46b623.dump`). |
-| **`main`** | `4867ca9` (live) plus its release record, pushed to GitHub and Codeberg. |
+| **Open items** | Waiting on the owner: the copy questions in 3.4; link-preview metadata (2.13, 2.14); the first posts (2.15); whether anything should expire the pre-migration dumps (2.6, nothing does today; nine dumps of 21,568 bytes); whether the résumé summary should still count two App Store apps now that only Day by Word is named; Q-3 and Q-4. The `8bc02b2` release of December 4 (about 14:34 UTC, made in another session) has no record here. |
+| **Live site** | https://dunamismax.com. `/srv/www/dunamismax.com/current` → `6a5806b`, `dunamismax` active on `/opt/node-26/bin/node`. Last recorded release: `8bc02b2` → `6a5806b`, December 4, 2026 at 14:49 UTC (candidate, loopback and public HTTPS each passed 238 HTTP checks; `www` 301 redirect verified; pre-migration dump `/var/backups/dunamismax.com/pre-migrate-6a5806b3ef39fe559bd3e68c770e45f746571905.dump`). |
+| **`main`** | `6a5806b` (live) plus its release record, pushed to GitHub and Codeberg. |
 | **Last updated** | 2026-12-04 |
 
 ## How to use this file
@@ -736,7 +736,7 @@ release record below.
 Newest first; keep eight. Date, step IDs, what changed, checks actually run,
 next action.
 
-**2026-12-04 · Portfolio cut to public-source projects; built, not committed.**
+**2026-12-04 · Portfolio cut to public-source projects; released `8bc02b2` → `6a5806b`.**
 The owner asked that the site list only his public repositories and that
 immature wording go. Removed the eight private-source cards (vincentsawyer.org,
 Grace & Footnotes, Redemption Paid in Full, Imaging Services website, RustDesk
@@ -753,8 +753,10 @@ unchanged.
 Checks run: `make verify` (check, db:check, 13 unit tests, production build,
 rehearsal 247 / 239 / 247 HTTP, shell checks, `git diff --check`) and a browser
 review at 320, 768 and 1440 px in both color schemes with no overflow. Not
-committed, pushed or deployed. Next action: the owner's approval to commit and
-release.
+committed, pushed or deployed at that point. The owner then said to commit, push
+and deploy: committed as `6a5806b`, pushed to both remotes, and released
+`8bc02b2` → `6a5806b` at 14:49 UTC (record below). Next action: the owner's
+answers to 3.4.
 
 **2026-11-30 · Phase 3 released: `1a35f90` → `11ef657`.** Owner-authorized.
 `deploy/build.sh` on the VM passed (rehearsal 245 / 237 / 245 HTTP).
@@ -865,6 +867,55 @@ planned.
 
 Dated records, newest first. They are evidence as written at the time and are
 not rewritten; later sections supersede earlier directions where they say so.
+
+## Public-source-only portfolio release (December 4, 2026)
+
+Owner-authorized in the conversation ("commit and push and deploy all now").
+Ten portfolio cards in three groups, the résumé's Selected Projects without the
+three private sites, `/resume.pdf` rebuilt, and plainer wording on Services,
+Contact and the empty Blog page (`6a5806b`).
+
+- **Source:** `6a5806b3ef39fe559bd3e68c770e45f746571905`, pushed with
+  `git push origin main`; GitHub and Codeberg tips both read back as `6a5806b`.
+- **Previous release:** the host was serving `8bc02b2` (`current` and
+  `/healthz`), started about 14:34 UTC the same day by another session. That
+  release has no record in this file; Now had still named `4867ca9`.
+- **Build:** `deploy/build.sh` on the VM as sawyer, exit 0: check, db:check, 13
+  unit tests, production build, rehearsal 247 / 239 / 247 HTTP checks
+  (populated, outage, recovered), shell checks.
+- **Pre-release backup (D-9):** not run by this session. `ubuntu-vm-backup.service`
+  had finished at 14:42:14 UTC, seven minutes before the cutover, with result
+  success: restic snapshot `c8eb57d9` taken 14:38:57 UTC, `applications-verify`
+  PASS for 13 artifacts (dunamismax.com `8bc02b2` recovered and answered 200),
+  `postgres-verify` PASS for 20 databases, "restore verification: passed",
+  snapshot commit `699ed4a` verified on GitHub and Codeberg. Read from the
+  unit's journal and `inventory/offsite.tsv`; the release went ahead on that
+  evidence.
+- **Deploy:** `with-deploy-lock bash .../src/deploy/deploy.sh 6a5806b…` as root,
+  14:49:13 to 14:54:32 UTC, exit 0. Staged the release; pre-migration dump
+  `/var/backups/dunamismax.com/pre-migrate-6a5806b3ef39fe559bd3e68c770e45f746571905.dump`
+  (21,568 bytes); schema step `{"operation":"schema","adopted":false,"migrations":1,"available":1,"rows":0}`;
+  "Production roles verified: public-view-only web; independent bounded
+  publisher; private migration journal."
+- **Candidate, production and public:** 238 HTTP checks (empty) passed three
+  times: on the candidate, on `127.0.0.1:4311` and against
+  https://dunamismax.com. The deploy does not print the candidate port.
+  `web-live`: `dunamismax.service /opt/node-v26.13.1-linux-x64/bin/node
+  /srv/www/dunamismax.com/releases/6a5806b… 6a5806b… current`. Journal:
+  `web-deploy: dunamismax.com 6a5806b… live`.
+- **Independent checks after the deploy:** `dunamismax`, `caddy` and
+  `postgresql@18-main` active; unit started 14:49:24 UTC as `dunamismax-web`;
+  only `127.0.0.1:4311` listening, no listener left in 4400–4499 and no
+  candidate unit file; no failed units; unit journal shows only stop, start and
+  "listening". Public `/healthz` reports `6a5806b…` with `database: ok`.
+  `/projects` serves ten cards and none of the removed names; Home serves the
+  six featured cards; `/resume.pdf` is byte-identical to `static/resume.pdf`
+  (two pages, tagged, none of the three removed names in its text); the CSP and
+  other security headers are present; no `<script>`; `www` answers 301 to the
+  apex; `/`, `/services`, `/about`, `/projects`, `/contact`, `/blog` and
+  `/feed.xml` answer 200. Ten sibling sites answered 200.
+- **Not run:** a post-release host backup. The next daily run picks up the new
+  release.
 
 ## Phase 3 release (November 30, 2026)
 
