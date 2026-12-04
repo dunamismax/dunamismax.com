@@ -127,19 +127,6 @@ const redemption: Project = {
   links: [{ label: 'Visit website', href: 'https://redemptionpaidinfull.org' }],
 };
 
-const fieldcadence: Project = {
-  id: 'field-cadence',
-  name: 'Field Cadence',
-  status: 'In development',
-  tone: 'phase-0',
-  role: 'Field-service platform · Product & engineering',
-  tagline: 'Service-desk software for x-ray and imaging dealers that knows when every machine is due: customers, sites, equipment by serial number, tickets, and recurring requirements.',
-  detail: 'Next due dates are computed, never typed. A nightly run proposes who should do the work and when, the office dispatches from a web board, and technicians close tickets from their phones, even with no signal. SvelteKit, PostgreSQL, Drizzle, and Better Auth, with a SwiftUI iPhone app on the same API. The foundation and the app shells are built and tested, and run at fieldcadence.app as a development preview that is not yet open to other dealers.',
-  stack: ['SvelteKit', 'TypeScript', 'PostgreSQL', 'Better Auth', 'SwiftUI'],
-  links: [],
-  note: 'Private source · In development',
-};
-
 const daybyword: Project = {
   id: 'day-by-word',
   name: 'Day by Word',
@@ -310,7 +297,7 @@ export const projectGroups: readonly ProjectGroup[] = [
     id: 'group-in-development',
     title: 'Apps in development',
     summary: 'Products under active construction, built in the open where the source is public and described only as far as they actually go.',
-    projects: [fileferry, fieldcadence],
+    projects: [fileferry],
   },
   {
     id: 'group-infrastructure',

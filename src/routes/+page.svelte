@@ -125,7 +125,7 @@
             <p class="eyebrow">Who you’ll work with</p>
             <h2 id="profile-title">One person, from the design to the server.</h2>
             <p class="split-grid__text">I’m an IT director and full-stack developer with eleven years in IT support, medical imaging systems, VoIP, and web development. I build with SvelteKit, TypeScript, Rust, and PostgreSQL, and reach for Python and Swift when a project calls for them.</p>
-            <p class="split-grid__text">On Ubuntu infrastructure I operate myself, I run eleven public websites, two development previews, a native Rust poker solver, a live poker table server, encrypted voice relays, company-wide RustDesk support, monitoring, and encrypted backups — alongside two native iPhone and iPad apps live on the Apple App Store.</p>
+            <p class="split-grid__text">On Ubuntu infrastructure I operate myself, I run eleven public websites, one development preview, a native Rust poker solver, a live poker table server, encrypted voice relays, company-wide RustDesk support, monitoring, and encrypted backups — alongside two native iPhone and iPad apps live on the Apple App Store.</p>
             <ul class="stack-row" aria-label="Primary stack">
                 <li class="stack-chip stack-chip--strong">Rust</li>
                 <li class="stack-chip stack-chip--strong">SvelteKit</li>

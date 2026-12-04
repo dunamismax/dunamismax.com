@@ -68,7 +68,7 @@
             </article>
             <article class="experience-item">
                 <h3>Product development</h3>
-                <p>I plan and build products end to end, from decision records and build plans to tested code. Currently in active development: FileFerry, a zero-knowledge encrypted file transfer web app, and Field Cadence, a field-service platform for imaging dealers with a SwiftUI technician app.</p>
+                <p>I plan and build products end to end, from decision records and build plans to tested code. Currently in active development: FileFerry, a zero-knowledge encrypted file transfer web app.</p>
                 <a href="/projects#group-in-development">Apps in development <span aria-hidden="true">→</span></a>
             </article>
             <article class="experience-item">
