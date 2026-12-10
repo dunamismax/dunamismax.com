@@ -93,8 +93,8 @@ updated `ubuntu-vm-backup` and `status.dunamismax.com`).
   no `noindex` include `cfromthegroundup.com`, `dunamismax.com`,
   `graceandfootnotes.com`,
   `rivermindpoker.com`, `status.dunamismax.com`, `vincentsawyer.org`,
-  `xrayservice.net` (plus `daybyword.com` after launch) and previews (`demo.xrayservice.net`), plus two internal/asset
-  subdomains (`data.xrayservice.net`, `qbo.xrayservice.net`). GitHub stars: C From The Ground Up
+  `xrayservice.net` (plus `daybyword.com` after launch) and previews (`demo.xrayservice.net`), plus one internal/asset
+  subdomain (`data.xrayservice.net`). GitHub stars: C From The Ground Up
   178, go-web-server 66.
 - **Stack & résumé**: added Rust (Axum, Tokio, Rayon, SQLx, `mls-rs`, `str0m`)
   across Home, About, Services, and `resume/resume.html` → `static/resume.pdf`.
