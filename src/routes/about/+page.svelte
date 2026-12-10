@@ -67,8 +67,8 @@
             </article>
             <article class="experience-item">
                 <h3>Product development</h3>
-                <p>I plan and build products end to end, from decision records and build plans to tested code. Currently in active development: FileFerry, a zero-knowledge encrypted file transfer web app.</p>
-                <a href="/projects#fileferry">FileFerry <span aria-hidden="true">→</span></a>
+                <p>I plan and build products end to end, from decision records and build plans to tested code, owning each project from the first commit through deployment and operations.</p>
+                <a href="/projects">All projects <span aria-hidden="true">→</span></a>
             </article>
             <article class="experience-item">
                 <h3>Ubuntu systems administration</h3>

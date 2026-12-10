@@ -9,7 +9,7 @@
     <div class="section-inner">
         <p class="eyebrow">Work &amp; live demos</p>
         <h1 id="projects-title">Poker software, apps, websites, and open-source tools.</h1>
-        <p class="lede">A poker solver and a poker site you can play on, encrypted voice and file transfer, a Bible reading app, and open-source tools and teaching material. The source for every project here is public, and most of it is live, so you can open it and see the work for yourself. I own each project from the first commit through deployment, monitoring, and backups.</p>
+        <p class="lede">A poker solver and a poker site you can play on, encrypted voice, a Bible reading app, and open-source tools and teaching material. The source for every project here is public, and most of it is live, so you can open it and see the work for yourself. I own each project from the first commit through deployment, monitoring, and backups.</p>
         <ul class="hero-summary" aria-label="Project summary">
             <li>{allProjects.length} projects</li>
             <li>{projectGroups.length} areas of work</li>

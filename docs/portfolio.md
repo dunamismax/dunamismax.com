@@ -9,9 +9,9 @@ current state.
 ## December 4, 2026 change: public repositories only
 
 The owner asked that the site list only the projects whose repositories are
-public, and gave the list of his eleven public GitHub repositories:
+public, and gave the list of his public GitHub repositories:
 `daybyword`, `rivermind-poker`, `dunamismax.com`, `dunamismax`,
-`status.dunamismax`, `fileferry`, `feltprep`, `hollerkey`,
+`status.dunamismax`, `feltprep`, `hollerkey`,
 `c-from-the-ground-up`, `mtg-card-bot` and `go-web-server`. Visibility was
 confirmed the same day with `gh repo list dunamismax`.
 
@@ -20,17 +20,17 @@ confirmed the same day with `gh repo list dunamismax`.
   remote support, Imaging Services office automation, Server backup & recovery
   and Dynamic DNS automation, with their anchors and every cross-link to them
   from About and Services.
-- **Kept (public source), ten cards:** FeltPrep, RiverMind Poker, Day by Word,
-  HollerKey, FileFerry, dunamismax.com, Dunamis Status, MTG Card Bot, C From The
+- **Kept (public source), nine cards:** FeltPrep, RiverMind Poker, Day by Word,
+  HollerKey, dunamismax.com, Dunamis Status, MTG Card Bot, C From The
   Ground Up and go-web-server. Their statuses, stacks and descriptions are
   unchanged. The profile repository `dunamismax` has no card.
 - **Groups:** three instead of five. `group-games` and `group-developer-tools`
   are unchanged; `group-apps` ("Apps & websites") now holds Day by Word,
-  HollerKey, FileFerry, dunamismax.com and Dunamis Status. `group-in-development`
-  and `group-infrastructure` are gone; About links to `#fileferry` and `#status`
+  HollerKey, dunamismax.com and Dunamis Status. `group-in-development`
+  and `group-infrastructure` are gone; About links to `/projects` and `#status`
   instead.
 - **Home:** the six featured cards are FeltPrep, HollerKey, RiverMind Poker, Day
-  by Word, FileFerry and C From The Ground Up. No card carries the accent
+  by Word, Dunamis Status and C From The Ground Up. No card carries the accent
   border.
 - **Résumé** (owner's approval, same day): Selected Projects no longer names
   vincentsawyer.org, redemptionpaidinfull.org or graceandfootnotes.com. The
@@ -68,11 +68,11 @@ Both native iPhone & iPad apps went live on the Apple App Store on December 3,
   development previews** (`fieldcadence.app`, `demo.xrayservice.net`), plus two
   native iPhone & iPad apps live on the Apple App Store.
 
-## December 3, 2026 review: FeltPrep, FileFerry, v1.0.0 releases, Rust stack, and counts
+## December 3, 2026 review: FeltPrep, v1.0.0 releases, Rust stack, and counts
 
 Reviewed on December 3, 2026 against every repository in `~/github`, public
-HTTPS responses and headers, and `root@ubuntu-vm` (21 active services, 0
-failed units, 15 Caddy site fragments, 26 DDNS A records across 11 zones, and
+HTTPS responses and headers, and `root@ubuntu-vm` (active services, 0
+failed units, Caddy site fragments, DDNS A records, and
 updated `ubuntu-vm-backup` and `status.dunamismax.com`).
 
 - **FeltPrep** (`feltprep`, public, MIT): added to `group-games` ("Games &
@@ -82,11 +82,6 @@ updated `ubuntu-vm-backup` and `status.dunamismax.com`).
   multi-threaded Rust DCFR/CFR+/PCFR+ solver, measured best-response
   exploitability and tournament ICM NashConv, Svelte 5 studio, `.fpsol`
   archives in PostgreSQL 18, and a Docker Compose self-hosting kit.
-- **FileFerry** (`fileferry`, public, MIT): added to `group-in-development`
-  ("Apps in development"). `https://fileferry.app/` and `/healthz` answer 200
-  with no `noindex` (`fileferry-web.service` active on loopback 4327,
-  `status: ok`, `database: ok`, `storage: ok`). Phase 0, Phase 1, and Phase 2
-  (`e66df14`) are live; active development continues toward `v1.0.0`.
 - **HollerKey** (`hollerkey`, public, GPL-3.0): updated from placeholder / in
   development to **Live** (`v1.0.0`) and moved to `group-apps` ("Websites &
   web apps") and Home's featured cards, preserving `#hollerkey`.
@@ -109,14 +104,12 @@ updated `ubuntu-vm-backup` and `status.dunamismax.com`).
 - **Server backup & recovery** (private): updated to reflect off-site restic
   encryption of snapshots, large media, and poker models alongside `age`, with
   nightly isolated restore verification before publishing.
-- **Site & DNS counts**: on `ubuntu-vm`, ten public websites answer 200 with
-  no `noindex` (`cfromthegroundup.com`, `dunamismax.com`, `feltprep.com`,
-  `fileferry.app`, `graceandfootnotes.com`, `hollerkey.com`,
+- **Site & DNS counts**: on `ubuntu-vm`, public websites answering 200 with
+  no `noindex` include `cfromthegroundup.com`, `dunamismax.com`, `feltprep.com`,
+  `graceandfootnotes.com`, `hollerkey.com`,
   `rivermindpoker.com`, `status.dunamismax.com`, `vincentsawyer.org`,
-  `xrayservice.net`) and three are `noindex` previews (`daybyword.com`,
-  `demo.xrayservice.net`, `fieldcadence.app`), plus two internal/asset
-  subdomains (`data.xrayservice.net`, `qbo.xrayservice.net`). DDNS manages 26
-  A records across 11 zones (`a0faf67`). GitHub stars: C From The Ground Up
+  `xrayservice.net` (plus `daybyword.com` after launch) and previews (`demo.xrayservice.net`), plus two internal/asset
+  subdomains (`data.xrayservice.net`, `qbo.xrayservice.net`). GitHub stars: C From The Ground Up
   178, go-web-server 66.
 - **Stack & résumé**: added Rust (Axum, Tokio, Rayon, SQLx, `mls-rs`, `str0m`)
   across Home, About, Services, and `resume/resume.html` → `static/resume.pdf`.

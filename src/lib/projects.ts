@@ -108,21 +108,6 @@ const hollerkey: Project = {
   ],
 };
 
-const fileferry: Project = {
-  id: 'fileferry',
-  name: 'FileFerry',
-  status: 'In development',
-  tone: 'phase-0',
-  role: 'Encrypted file transfer · Web & self-hosting',
-  tagline: 'MIT-licensed, zero-knowledge, end-to-end encrypted ephemeral file transfer. Drop a file, share a #k= link the server never sees, burn after download, with zero sign-up.',
-  detail: 'Encrypts files, filenames, folder trees, and notes client-side with WebCrypto AES-256-GCM in streaming 5 MiB chunks derived via HKDF-SHA-256, paired with atomic burn-after-download leases and zero-access-log hosting on SvelteKit, Node 26, and PostgreSQL 18. The core transfer and crypto engine are live at fileferry.app as active development continues toward v1.0.0.',
-  stack: ['SvelteKit', 'TypeScript', 'WebCrypto', 'PostgreSQL', 'Drizzle'],
-  links: [
-    { label: 'Open preview', href: 'https://fileferry.app' },
-    { label: 'Source', href: gh('fileferry') },
-  ],
-};
-
 const status: Project = {
   id: 'status',
   name: 'Dunamis Status',
@@ -188,8 +173,8 @@ export const projectGroups: readonly ProjectGroup[] = [
   {
     id: 'group-apps',
     title: 'Apps & websites',
-    summary: 'Web apps, native iOS releases, and websites I have designed, built, and shipped: Bible reading, encrypted voice, encrypted file transfer, this site, and the status page for the server behind them.',
-    projects: [daybyword, hollerkey, fileferry, site, status],
+    summary: 'Web apps, native iOS releases, and websites I have designed, built, and shipped: Bible reading, encrypted voice, this site, and the status page for the server behind them.',
+    projects: [daybyword, hollerkey, site, status],
   },
   {
     id: 'group-developer-tools',
@@ -202,4 +187,4 @@ export const projectGroups: readonly ProjectGroup[] = [
 export const allProjects: readonly Project[] = projectGroups.flatMap((group) => group.projects);
 
 /** Shown on the home page, in this order. */
-export const featuredProjects: readonly Project[] = [feltprep, hollerkey, rivermind, daybyword, fileferry, cbook];
+export const featuredProjects: readonly Project[] = [feltprep, hollerkey, rivermind, daybyword, status, cbook];
