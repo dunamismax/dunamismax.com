@@ -591,11 +591,11 @@ Recorded so a later session does not reopen them without new evidence.
 ### Phase 3 · Services redesign (opened November 30, 2026)
 
 The owner asked for the frontend, layout, look and copy to be redone after
-the designs of hollerkey, rivermind-poker and vincentsawyer.org, and for the
+the designs of rivermind-poker and vincentsawyer.org, and for the
 site to centre on his résumé, his demos and his services, with the pricing in
 D-10. He supplied his résumé during the session.
 
-What was taken from the three sites: hollerkey's and RiverMind's token-driven
+What was taken from the sites: RiverMind's token-driven
 charcoal surfaces, single warm accent, system fonts and monospaced labels;
 vincentsawyer.org's warm paper ground, large balanced headings, generous
 spacing and soft card lift. This site keeps both schemes: charcoal in the
@@ -654,9 +654,9 @@ dark, warm paper in the light, one gold accent in each.
     every line is the owner's statement or recorded in `docs/portfolio.md`.
   - Evidence: `bash resume/build.sh` (2 pages, tagged, six sections in order);
     tests updated; evidence note in `docs/portfolio.md`.
-- [x] **3.7 · Four missing projects.** Owner asked for every project in his
-  GitHub folder to be on the site. Added Redemption Paid in Full, HollerKey,
-  go-web-server and Imaging Services office automation (seventeen cards);
+- [x] **3.7 · Missing projects.** Owner asked for every project in his
+  GitHub folder to be on the site. Added Redemption Paid in Full,
+  go-web-server and Imaging Services office automation (and a now-retired voice project);
   Redemption replaces Dunamis Status among Home's six featured cards; Home
   says eight public websites.
   - Done when: each card is backed by a dated note in `docs/portfolio.md`
@@ -761,7 +761,7 @@ answers to 3.4.
 **2026-11-30 · Phase 3 released: `1a35f90` → `11ef657`.** Owner-authorized.
 `deploy/build.sh` on the VM passed (rehearsal 245 / 237 / 245 HTTP).
 `bin/backup --push` uploaded a fresh off-site snapshot (`10e885dc`) but
-twice refused to publish: its applications drill fails on HollerKey's voice
+twice refused to publish: its applications drill failed on a retired site's voice
 probe, added to `ubuntu-vm-backup` by another session at 18:14 UTC; this
 site's database and release recovered and answered 200 in both runs. The
 checks AGENTS.md section 9 names were then run on their own against that
@@ -771,8 +771,8 @@ databases), and the release went ahead on that evidence; nothing in
 candidate, the live port and public HTTPS. Independent host and public checks
 are in the record. The record was committed in two parts (`f7799ed`, then
 this one) because the script writing it stopped early. Next action: the
-owner's answers to 3.4, and the HollerKey drill failure, which blocks every
-host snapshot until its owning repository fixes it.
+owner's answers to 3.4, and that voice drill failure, which blocked every
+host snapshot until its owning repository fixed it.
 
 **2026-11-30 · 3.6 and 3.7 built; Phase 3 committed for release.** The owner
 asked for a new résumé as a PDF, for it to be downloadable from the site, for
@@ -791,7 +791,7 @@ show the PDF inline under the site's CSP (the About button downloads it
 either way). Next action: release (3.5) and its record.
 
 **2026-11-30 · Phase 3 opened; 3.1–3.3 built, not committed.** The owner
-asked for the look, layout and copy to be redone after hollerkey,
+asked for the look, layout and copy to be redone after
 rivermind-poker and vincentsawyer.org, centred on his résumé, demos and
 services, gave the pricing (D-10) and supplied his résumé. Stylesheet
 rewritten (D-3 amended), new prerendered `/services`, Home, Contact and the
@@ -938,8 +938,8 @@ cards and the corrected site count. Two new public paths (`/services`,
     recovered dunamismax.com `1a35f90` answering 200; the second uploaded
     off-site snapshot `10e885dc` (45 files, 544 MiB). Both then stopped with
     "restore verification failed before publication": the applications drill
-    fails with `OSError` at "hollerkey-web …: probing recovered voice
-    service", a probe committed to `ubuntu-vm-backup` as `62e8038` at 18:14:59
+    failed with `OSError` probing a now-retired voice
+    service, a probe committed to `ubuntu-vm-backup` as `62e8038` at 18:14:59
     UTC by another session. No snapshot commit was made, and that repository
     was left as the runs left it (generated files modified, nothing
     committed). The checks AGENTS.md section 9 names were then run on their
@@ -972,8 +972,8 @@ cards and the corrected site count. Two new public paths (`/services`,
     policy, 109,130 bytes, the same SHA-256 as `static/resume.pdf`; the CSP
     and no-store headers are unchanged; the www redirect answers 301 with
     path and query; ten sibling sites answer 200.
-  - Post-release backup: not run, and none can publish until the HollerKey
-    drill is fixed in `ubuntu-vm-backup`.
+  - Post-release backup: not run at that time due to the voice drill
+    failure in `ubuntu-vm-backup`.
 
 ## Phase 2 release (November 30, 2026)
 

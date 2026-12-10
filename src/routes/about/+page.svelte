@@ -57,7 +57,7 @@
             </article>
             <article class="experience-item">
                 <h3>Web applications &amp; iOS</h3>
-                <p>I build bespoke SvelteKit applications with strict TypeScript, PostgreSQL, and Drizzle, plus native SwiftUI apps on the Apple App Store. Live work includes Day by Word (iPhone, iPad, and web), HollerKey (end-to-end encrypted voice on web and iOS), and this site.</p>
+                <p>I build bespoke SvelteKit applications with strict TypeScript, PostgreSQL, and Drizzle, plus native SwiftUI apps on the Apple App Store. Live work includes Day by Word (iPhone, iPad, and web) and this site.</p>
                 <a href="/projects#group-apps">Apps &amp; websites <span aria-hidden="true">→</span></a>
             </article>
             <article class="experience-item">

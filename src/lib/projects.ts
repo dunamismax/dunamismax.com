@@ -93,21 +93,6 @@ const daybyword: Project = {
   ],
 };
 
-const hollerkey: Project = {
-  id: 'hollerkey',
-  name: 'HollerKey',
-  status: 'Live',
-  tone: 'active',
-  role: 'Encrypted voice · Web, iPhone & self-hosting',
-  tagline: 'Free, anonymous, self-hosted, end-to-end encrypted walkie-talkie, voice calls, and moderated group audio meetings. Zero sign-up, zero text chat, and no server that can hear what is said.',
-  detail: 'Released at v1.0.0 on the web, as a 60-second multi-arch Docker self-hosting kit, and on invite-only iOS TestFlight (SwiftUI with a native Rust mls-rs and str0m engine). Every Opus frame is sealed with SFrame (RFC 9605) under MLS (RFC 9420) group keys with optional #k= room secrets and relayed by a standalone mediasoup service that cannot decrypt it. GPL-3.0 licensed.',
-  stack: ['SvelteKit', 'TypeScript', 'Rust', 'SwiftUI', 'WebRTC', 'PostgreSQL'],
-  links: [
-    { label: 'Open channel', href: 'https://hollerkey.com' },
-    { label: 'Source', href: gh('hollerkey') },
-  ],
-};
-
 const status: Project = {
   id: 'status',
   name: 'Dunamis Status',
@@ -173,8 +158,8 @@ export const projectGroups: readonly ProjectGroup[] = [
   {
     id: 'group-apps',
     title: 'Apps & websites',
-    summary: 'Web apps, native iOS releases, and websites I have designed, built, and shipped: Bible reading, encrypted voice, this site, and the status page for the server behind them.',
-    projects: [daybyword, hollerkey, site, status],
+    summary: 'Web apps, native iOS releases, and websites I have designed, built, and shipped: Bible reading, this site, and the status page for the server behind them.',
+    projects: [daybyword, site, status],
   },
   {
     id: 'group-developer-tools',
@@ -187,4 +172,4 @@ export const projectGroups: readonly ProjectGroup[] = [
 export const allProjects: readonly Project[] = projectGroups.flatMap((group) => group.projects);
 
 /** Shown on the home page, in this order. */
-export const featuredProjects: readonly Project[] = [feltprep, hollerkey, rivermind, daybyword, status, cbook];
+export const featuredProjects: readonly Project[] = [feltprep, rivermind, daybyword, status, cbook, gowebserver];

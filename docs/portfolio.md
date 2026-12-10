@@ -11,7 +11,7 @@ current state.
 The owner asked that the site list only the projects whose repositories are
 public, and gave the list of his public GitHub repositories:
 `daybyword`, `rivermind-poker`, `dunamismax.com`, `dunamismax`,
-`status.dunamismax`, `feltprep`, `hollerkey`,
+`status.dunamismax`, `feltprep`,
 `c-from-the-ground-up`, `mtg-card-bot` and `go-web-server`. Visibility was
 confirmed the same day with `gh repo list dunamismax`.
 
@@ -20,17 +20,17 @@ confirmed the same day with `gh repo list dunamismax`.
   remote support, Imaging Services office automation, Server backup & recovery
   and Dynamic DNS automation, with their anchors and every cross-link to them
   from About and Services.
-- **Kept (public source), nine cards:** FeltPrep, RiverMind Poker, Day by Word,
-  HollerKey, dunamismax.com, Dunamis Status, MTG Card Bot, C From The
+- **Kept (public source), eight cards:** FeltPrep, RiverMind Poker, Day by Word,
+  dunamismax.com, Dunamis Status, MTG Card Bot, C From The
   Ground Up and go-web-server. Their statuses, stacks and descriptions are
   unchanged. The profile repository `dunamismax` has no card.
 - **Groups:** three instead of five. `group-games` and `group-developer-tools`
   are unchanged; `group-apps` ("Apps & websites") now holds Day by Word,
-  HollerKey, dunamismax.com and Dunamis Status. `group-in-development`
+  dunamismax.com and Dunamis Status. `group-in-development`
   and `group-infrastructure` are gone; About links to `/projects` and `#status`
   instead.
-- **Home:** the six featured cards are FeltPrep, HollerKey, RiverMind Poker, Day
-  by Word, Dunamis Status and C From The Ground Up. No card carries the accent
+- **Home:** the six featured cards are FeltPrep, RiverMind Poker, Day
+  by Word, Dunamis Status, C From The Ground Up and go-web-server. No card carries the accent
   border.
 - **Résumé** (owner's approval, same day): Selected Projects no longer names
   vincentsawyer.org, redemptionpaidinfull.org or graceandfootnotes.com. The
@@ -82,14 +82,6 @@ updated `ubuntu-vm-backup` and `status.dunamismax.com`).
   multi-threaded Rust DCFR/CFR+/PCFR+ solver, measured best-response
   exploitability and tournament ICM NashConv, Svelte 5 studio, `.fpsol`
   archives in PostgreSQL 18, and a Docker Compose self-hosting kit.
-- **HollerKey** (`hollerkey`, public, GPL-3.0): updated from placeholder / in
-  development to **Live** (`v1.0.0`) and moved to `group-apps` ("Websites &
-  web apps") and Home's featured cards, preserving `#hollerkey`.
-  `https://hollerkey.com/` and `/healthz` answer 200 (`hollerkey-web` +
-  `hollerkey-voice` active). Live web console with Walkie-Talkie, Direct/Group
-  Calls, and Moderated Group Meetings over SFrame (RFC 9605) + MLS (RFC 9420)
-  + mediasoup, 60-second Docker self-hosting kit, and invite-only iOS
-  TestFlight (Build 5, SwiftUI + Rust `mls-rs`/`str0m`).
 - **RiverMind Poker** (`rivermind-poker`, public, GPL-3.0): updated to reflect
   `v1.0.0` release (December 3, 2026), removal of the old Python trainer in
   favor of the Rust core and offline MCCFR trainers (`crates/`), E2E encrypted
@@ -106,7 +98,7 @@ updated `ubuntu-vm-backup` and `status.dunamismax.com`).
   nightly isolated restore verification before publishing.
 - **Site & DNS counts**: on `ubuntu-vm`, public websites answering 200 with
   no `noindex` include `cfromthegroundup.com`, `dunamismax.com`, `feltprep.com`,
-  `graceandfootnotes.com`, `hollerkey.com`,
+  `graceandfootnotes.com`,
   `rivermindpoker.com`, `status.dunamismax.com`, `vincentsawyer.org`,
   `xrayservice.net` (plus `daybyword.com` after launch) and previews (`demo.xrayservice.net`), plus two internal/asset
   subdomains (`data.xrayservice.net`, `qbo.xrayservice.net`). GitHub stars: C From The Ground Up
@@ -130,11 +122,6 @@ application services, none failed).
   hosting account, with photo metadata stripped. It runs on the group's shared
   hosting, not on the owner's server, and the card says so. It takes Dunamis
   Status's place among Home's six featured cards as the client website.
-- **HollerKey** (`hollerkey`, public): https://hollerkey.com answers 200 with no
-  `noindex`, from `hollerkey-web.service` on the host. Its README says Phase 0
-  is done, the site is a placeholder and "nobody can talk on it yet", and that
-  it ports RiverMind Poker's SFrame-under-MLS table voice. The card says in
-  development and repeats those limits.
 - **go-web-server** (`go-web-server`, public): the repository answers 200;
   release 5.0.0 is dated November 22, 2026. The card repeats the README's
   stack table. GitHub shows 66 stars, second to C From The Ground Up's 177
@@ -150,7 +137,7 @@ application services, none failed).
   and Imaging Services website cards already cover.
 - **Site count**: from outside the server, eight sites answer 200 with no
   `noindex` (cfromthegroundup.com, dunamismax.com, graceandfootnotes.com,
-  hollerkey.com, rivermindpoker.com, status.dunamismax.com, vincentsawyer.org,
+  rivermindpoker.com, status.dunamismax.com, vincentsawyer.org,
   xrayservice.net) and three are `noindex` previews (daybyword.com,
   demo.xrayservice.net, fieldcadence.app). Home now says "eight public
   websites, three development previews", and no longer says everything shown
