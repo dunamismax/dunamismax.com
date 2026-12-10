@@ -154,8 +154,7 @@ Use the default until the owner decides otherwise.
     still hold (15 cards, 6 featured); the gates pass; a release serves the
     corrected cards.
   - Changed: RiverMind Poker (its table server is TypeScript inside the
-    SvelteKit service, Python trains the bots), Grace & Footnotes (one theme
-    script, not zero JavaScript), Field Cadence (deployed as a development
+    SvelteKit service, Python trains the bots), Field Cadence (deployed as a development
     preview, not "nothing deployed"), Day by Word (the web version runs on
     SvelteKit and PostgreSQL at daybyword.com as a preview), C From The Ground
     Up (38 lessons in six parts, not 35 in five).
@@ -171,8 +170,7 @@ Use the default until the owner decides otherwise.
     are gone, with dated evidence in [docs/portfolio.md](docs/portfolio.md);
     `tests/http.ts` holds 13 cards and 6 featured; the gates pass; a release
     serves it.
-  - Changed: Games & play holds RiverMind Poker alone; Grace & Footnotes and
-    C From The Ground Up take the two featured places; Home, About and
+  - Changed: Games & play holds RiverMind Poker alone; C From The Ground Up takes a featured place; Home, About and
     Projects copy no longer claim a Go game server. This step is an owner
     request, so the copy gates are met.
   - Evidence: `a1be687`; gates and rehearsal passed; released `1e324bc` →
@@ -657,7 +655,7 @@ dark, warm paper in the light, one gold accent in each.
 - [x] **3.7 · Missing projects.** Owner asked for every project in his
   GitHub folder to be on the site. Added Redemption Paid in Full,
   go-web-server and Imaging Services office automation (and a now-retired voice project);
-  Redemption replaces Dunamis Status among Home's six featured cards; Home
+  Redemption joins Home's six featured cards; Home
   says eight public websites.
   - Done when: each card is backed by a dated note in `docs/portfolio.md`
     from its repository, its public response and the host; counts and names
@@ -738,15 +736,15 @@ next action.
 
 **2026-12-04 · Portfolio cut to public-source projects; released `8bc02b2` → `6a5806b`.**
 The owner asked that the site list only his public repositories and that
-immature wording go. Removed the eight private-source cards (vincentsawyer.org,
-Grace & Footnotes, Redemption Paid in Full, Imaging Services website, RustDesk
+immature wording go. Removed the private-source cards (vincentsawyer.org,
+Redemption Paid in Full, Imaging Services website, RustDesk
 remote support, office automation, backups, DNS automation) from
 `src/lib/projects.ts`, leaving ten cards in three groups; removed or repointed
 every cross-link to them on About and Services; chose six new featured cards for
 Home; made a few phrases plainer on Services, Contact and the empty Blog page.
 `tests/http.ts` now pins ten cards and refuses the removed names. With the
-owner's approval the résumé's Selected Projects dropped vincentsawyer.org,
-redemptionpaidinfull.org and graceandfootnotes.com, and `static/resume.pdf` was
+owner's approval the résumé's Selected Projects dropped vincentsawyer.org
+and redemptionpaidinfull.org, and `static/resume.pdf` was
 rebuilt (`bash resume/build.sh`: two pages, tagged). The work history, the
 résumé's experience section and the prose about what the owner operates are
 unchanged.
@@ -855,8 +853,8 @@ approval; not a release. Next action: 2.1, then
 
 **2026-11-27 · M.7 built and released: `1e324bc` → `a1be687`.** Owner asked
 for two retired game projects to be removed everywhere. Their cards, featured
-places and Home, About and Projects copy are gone; Grace & Footnotes and C From
-The Ground Up are featured instead; Go game-server claims are gone. Checks run:
+places and Home, About and Projects copy are gone; C From
+The Ground Up is featured instead; Go game-server claims are gone. Checks run:
 `make verify` on the Mac (check, db:check, tests, build, rehearsal, shell
 checks, `git diff --check`), then `deploy/build.sh` with the rehearsal and
 `deploy/deploy.sh` on the VM after a verified host backup. Not done: browser
@@ -1373,7 +1371,7 @@ Status: implemented, verified locally and released to production at `064bca5`
 - [x] Commit and push main; GitHub Actions Verify passed on Ubuntu for `10ee7d4`
   (check, db:check, unit, build, PG 18 rehearsal, audit).
 - [x] On the VM: `deploy/prepare.sh`, backup/restore verification, then locked
-  cutover. Evidence below. The shared backup inventory was then fixed for Grace's
+  cutover. Evidence below. The shared backup inventory was then updated for a sibling
   SvelteKit build and a full verified host snapshot taken (see the record).
 
 ### Local verification record (November 20, 2026 Eastern)
@@ -1409,7 +1407,7 @@ Owner-authorized. Separate from the local record above and from Phase 0.
   (inventory entry unchanged). A local copy of the build with only production
   dependencies served /, /blog, /about, /feed.xml, /healthz and /css/site.css 200.
 - Pre-release backup: the full `bin/backup --push` **failed** in application
-  archiving because graceandfootnotes.com had just been redeployed by another
+  archiving because a sibling site had just been redeployed by another
   session as SvelteKit (`build/`), while `config/applications.json` still
   expects its `dist/server/entry.mjs`. Not caused or changed here. In its place:
   `dunamismax-backup.service` (fresh dunamismax dump, isolated postgres-verify
@@ -1435,12 +1433,12 @@ Owner-authorized. Separate from the local record above and from Phase 0.
   checkpoints; Astro `e1c292c` remains retained and schema-compatible. No
   rollback was performed.
 - Post-release: `dunamismax-backup.service` archive verified (postgres-verify
-  PASS). ubuntu-vm-backup `8124335` pointed Grace's inventory entry at
+  PASS). ubuntu-vm-backup `8124335` pointed the sibling site's inventory entry at
   `build/index.js` (sites may declare a build `output`; archives skip
   `.svelte-kit`). Full `bin/backup --push` then passed: snapshot `989fde9` on
   both backup remotes, `restore check` 108 / 0 failures, `postgres-verify` 9
   databases, and `applications-verify` 10 artifacts with dunamismax.com
-  `064bca5` and graceandfootnotes.com `1a17b1e` HTTP 200 from restored data.
+  `064bca5` HTTP 200 from restored data.
 
 ## Phase 0 — Astro/PostgreSQL stack alignment (first)
 

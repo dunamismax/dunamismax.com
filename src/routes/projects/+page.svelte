@@ -33,7 +33,7 @@
                 </ul>
             </section>
         {/each}
-        <p class="fine-print">This is a portfolio, not a live availability feed. For current service checks, visit <a href="https://status.dunamismax.com" rel="noopener noreferrer" target="_blank">Dunamis Status</a>. Apps marked in development have not been released.</p>
+        <p class="fine-print">This is a portfolio, not a live availability feed. Apps marked in development have not been released.</p>
     </div>
 </section>
 <CallToAction heading="Want something like this?" text="A website at a flat price, or a custom project by estimate. Email me what you need and I’ll reply with a number." />

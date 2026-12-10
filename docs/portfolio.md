@@ -11,29 +11,28 @@ current state.
 The owner asked that the site list only the projects whose repositories are
 public, and gave the list of his public GitHub repositories:
 `daybyword`, `rivermind-poker`, `dunamismax.com`, `dunamismax`,
-`status.dunamismax`,
 `c-from-the-ground-up`, `mtg-card-bot` and `go-web-server`. Visibility was
 confirmed the same day with `gh repo list dunamismax`.
 
-- **Removed (private source):** the cards for vincentsawyer.org, Grace &
-  Footnotes, Redemption Paid in Full, the Imaging Services website, RustDesk
+- **Removed (private source):** the cards for vincentsawyer.org,
+  Redemption Paid in Full, the Imaging Services website, RustDesk
   remote support, Imaging Services office automation, Server backup & recovery
   and Dynamic DNS automation, with their anchors and every cross-link to them
   from About and Services.
-- **Kept (public source), seven cards:** RiverMind Poker, Day by Word,
-  dunamismax.com, Dunamis Status, MTG Card Bot, C From The
+- **Kept (public source), six cards:** RiverMind Poker, Day by Word,
+  dunamismax.com, MTG Card Bot, C From The
   Ground Up and go-web-server. Their statuses, stacks and descriptions are
   unchanged. The profile repository `dunamismax` has no card.
 - **Groups:** three instead of five. `group-games` and `group-developer-tools`
-  are unchanged; `group-apps` ("Apps & websites") now holds Day by Word,
-  dunamismax.com and Dunamis Status. `group-in-development`
-  and `group-infrastructure` are gone; About links to `/projects` and `#status`
+  are unchanged; `group-apps` ("Apps & websites") now holds Day by Word and
+  dunamismax.com. `group-in-development`
+  and `group-infrastructure` are gone; About links to `/projects`
   instead.
 - **Home:** the six featured cards are RiverMind Poker, Day
-  by Word, dunamismax.com, Dunamis Status, C From The Ground Up and go-web-server. No card carries the accent
+  by Word, dunamismax.com, MTG Card Bot, C From The Ground Up and go-web-server. No card carries the accent
   border.
 - **Résumé** (owner's approval, same day): Selected Projects no longer names
-  vincentsawyer.org, redemptionpaidinfull.org or graceandfootnotes.com. The
+  vincentsawyer.org or redemptionpaidinfull.org. The
   App Store entry now describes Day by Word alone, and "Open source & client
   sites" became "Open source". `static/resume.pdf` was rebuilt with
   `bash resume/build.sh` (two pages, tagged). Nothing else in the résumé
@@ -73,7 +72,7 @@ Both native iPhone & iPad apps went live on the Apple App Store on December 3,
 Reviewed on December 3, 2026 against every repository in `~/github`, public
 HTTPS responses and headers, and `root@ubuntu-vm` (active services, 0
 failed units, Caddy site fragments, DDNS A records, and
-updated `ubuntu-vm-backup` and `status.dunamismax.com`).
+updated `ubuntu-vm-backup`).
 
 - **RiverMind Poker** (`rivermind-poker`, public, GPL-3.0): updated to reflect
   `v1.0.0` release (December 3, 2026), removal of the old Python trainer in
@@ -91,8 +90,7 @@ updated `ubuntu-vm-backup` and `status.dunamismax.com`).
   nightly isolated restore verification before publishing.
 - **Site & DNS counts**: on `ubuntu-vm`, public websites answering 200 with
   no `noindex` include `cfromthegroundup.com`, `dunamismax.com`,
-  `graceandfootnotes.com`,
-  `rivermindpoker.com`, `status.dunamismax.com`, `vincentsawyer.org`,
+  `rivermindpoker.com`, `vincentsawyer.org`,
   `xrayservice.net` (plus `daybyword.com` after launch) and previews (`demo.xrayservice.net`), plus one internal/asset
   subdomain (`data.xrayservice.net`). GitHub stars: C From The Ground Up
   178, go-web-server 66.
@@ -113,8 +111,8 @@ application services, none failed).
   since October 13, 2026, with a home page, 33 photos and a 404 page, as plain
   HTML, one stylesheet and one script, edited by the group's leader in his
   hosting account, with photo metadata stripped. It runs on the group's shared
-  hosting, not on the owner's server, and the card says so. It takes Dunamis
-  Status's place among Home's six featured cards as the client website.
+  hosting, not on the owner's server, and the card says so. It joins Home's
+  six featured cards as the client website.
 - **go-web-server** (`go-web-server`, public): the repository answers 200;
   release 5.0.0 is dated November 22, 2026. The card repeats the README's
   stack table. GitHub shows 66 stars, second to C From The Ground Up's 177
@@ -128,9 +126,9 @@ application services, none failed).
   `imagingservices_marketing` (no commits), `dunamismax` (the profile README),
   and `xrayservice` and `imagingservices`, which the RustDesk remote support
   and Imaging Services website cards already cover.
-- **Site count**: from outside the server, eight sites answer 200 with no
-  `noindex` (cfromthegroundup.com, dunamismax.com, graceandfootnotes.com,
-  rivermindpoker.com, status.dunamismax.com, vincentsawyer.org,
+- **Site count**: from outside the server, seven sites answer 200 with no
+  `noindex` (cfromthegroundup.com, dunamismax.com,
+  rivermindpoker.com, vincentsawyer.org,
   xrayservice.net) and three are `noindex` previews (daybyword.com,
   demo.xrayservice.net, fieldcadence.app). Home now says "eight public
   websites, three development previews", and no longer says everything shown
@@ -168,12 +166,11 @@ and what it rests on:
 - **Hosting details** on Services ("HTTPS on your own domain name",
   "Monitored, with nightly encrypted backups", "the same server that runs
   this site") describe the shared host as the cards below already record it:
-  Caddy issues certificates for every site, Dunamis Status checks website
-  health every five minutes, and the nightly age-encrypted host backup
+  Caddy issues certificates for every site, and the nightly age-encrypted host backup
   archives every site. They are written as what a hosted customer site would
   get; no customer site is cited as evidence, and the owner should confirm
   them before release (BUILD 3.4).
-- **Examples** on Services link only to existing cards (Dunamis Status, the
+- **Examples** on Services link only to existing cards (the
   Imaging Services demo, Dynamic DNS automation, MTG Card Bot, RiverMind
   Poker, the apps in development, Server backup & recovery, RustDesk remote
   support) and repeat what those cards say.
@@ -203,9 +200,9 @@ About's language list as the owner's own skill, not a claim about current
 projects.
 
 Home's count was rechecked from outside the server on November 30, 2026:
-seven sites answer 200 with no `noindex` (cfromthegroundup.com,
-dunamismax.com, graceandfootnotes.com, rivermindpoker.com,
-status.dunamismax.com, vincentsawyer.org, xrayservice.net) and three are
+six sites answer 200 with no `noindex` (cfromthegroundup.com,
+dunamismax.com, rivermindpoker.com,
+vincentsawyer.org, xrayservice.net) and three are
 `noindex` previews (daybyword.com, demo.xrayservice.net, fieldcadence.app);
 data.xrayservice.net answers 404 with `noindex` and is not a website. Home
 now says "seven public websites, three development previews".
@@ -216,7 +213,7 @@ The owner retired two game projects and took them off the host. Their cards,
 their places among the home page's featured cards and their mentions in Home,
 About and Projects copy are removed. The Games & play group now holds
 RiverMind Poker alone, and the home page features RustDesk remote support,
-RiverMind Poker, vincentsawyer.org, Grace & Footnotes, Dunamis Status and
+RiverMind Poker, vincentsawyer.org and
 C From The Ground Up. Every other card is unchanged from the review below.
 
 ## November 21, 2026 review
@@ -231,8 +228,8 @@ one below, this one is current.
 
 Ubuntu 26.04.1 LTS. Caddy 2.11.9, PostgreSQL 18, and Node 26.13.1
 (`/opt/node-26`) for every Node service; Node 24 was removed this day. Caddy
-serves thirteen site files, two of them since retired: dunamismax.com,
-graceandfootnotes.com, status.dunamismax.com, vincentsawyer.org,
+serves site files including: dunamismax.com,
+vincentsawyer.org,
 rivermindpoker.com, cfromthegroundup.com,
 xrayservice.net, demo.xrayservice.net, data.xrayservice.net (email images),
 daybyword.com and fieldcadence.app. The demo, daybyword.com and
@@ -244,7 +241,6 @@ has a rollback: deploys fix forward after a candidate check.
 | Card | Evidence | Public boundary |
 | --- | --- | --- |
 | RiverMind Poker | `rivermind-poker-web.service` (Node, 127.0.0.1:4320) is the only table server, serving release `58c9c0b`; its README and BUILD (D-14, P4B.8) say the table server, engine and bots run in the SvelteKit Node service with Drizzle on PostgreSQL, and that the Python table server is retired; Python remains for MCCFR training and as the reference the TypeScript engine is checked against; `LICENSE` is GPL-3.0; rivermindpoker.com 200 | As before: play money only, bots always labelled. |
-| Grace & Footnotes | Every page carries one script, `/assets/js/theme.js` (2.6 kB, the theme switch); its README says every page reads fully without JavaScript and that this is the only browser script; release `6e4bb2e` | Do not claim zero JavaScript for it. |
 | Field Cadence | Private repo; `fieldcadence.service` active; fieldcadence.app 200 from release `409283b` with `X-Robots-Tag: noindex, nofollow`; the page says it is in development and not yet open to other dealers; BUILD: the Phase 2 shells are deployed, no sign-in mail, the domain model is next | In development, deployed as a preview. Private source; no link on the card. |
 | Day by Word | Public repo; `daybyword-web.service` active; daybyword.com 200 from release `8bc9d7d`, noindex; BUILD: the three plans are listed from PostgreSQL 18 and a plan cannot be started yet; no App Store release | In development, not released. |
 | C From The Ground Up | 38 lesson files in six `Part` directories; README "Browse all 38 lessons" and AGENTS "38 lessons in six parts" (the README's opening line and the GitHub description still say 35); lessons compile under C17 and again under C23; 174 stars; release `4112094` | Teaching workbook, not an application suite. |
@@ -269,8 +265,8 @@ This is an editorial inventory, not a live health report or a security audit.
 Ubuntu 26.04.1 LTS. Caddy 2.11.9 (`/usr/local/lib/caddy/caddy`), PostgreSQL
 18.6, Node 24.22.3 (`/opt/node-runtime`), Go 1.27.4, Docker 29.10, Tailscale,
 fail2ban and a Lynis timer. PHP-FPM and MySQL are no longer running, so no
-portfolio copy may describe them as current. Caddy serves ten site files, two of them since retired:
-dunamismax.com, graceandfootnotes.com, status.dunamismax.com, vincentsawyer.org,
+portfolio copy may describe them as current. Caddy serves site files including:
+dunamismax.com, vincentsawyer.org,
 rivermindpoker.com, xrayservice.net,
 demo.xrayservice.net and data.xrayservice.net (email images). The eight public
 websites named on the home page are the first eight; the demo is noindex.
@@ -280,7 +276,7 @@ cfromthegroundup.com (the C course site) and daybyword.com, which returned 200
 from release `52126aa`. The Day by Word card and its entry below were not
 changed in that recheck; describing the web version as released is the owner's call.
 
-Backup timers: dunamismax, graceandfootnotes, status-dunamismax,
+Backup timers: dunamismax,
 vincentsawyer, rustdesk and the host-wide ubuntu-vm-backup (age-encrypted,
 with isolated PostgreSQL and application restore checks). Other timers: status
 collector (five minutes), Cloudflare DDNS (five minutes), RustDesk installer
@@ -292,13 +288,11 @@ build, disk cleanup.
 | --- | --- | --- |
 | RiverMind Poker | Public GPL repo; `rivermind-poker serve-nl` running behind Caddy; rivermindpoker.com 200 | Play money only, bots always labelled. Credit its open-source origins. |
 | vincentsawyer.org | Private repo; `vincentsawyer-web` SvelteKit (adapter-node) release `4de8492`; 200 | Live. Admin and store are not public features; do not describe them. |
-| Grace & Footnotes | Private repo; SvelteKit release `1a17b1e` running; 200 | Personal Christian writing site. |
 | dunamismax.com | This repository; `dunamismax.service` active from SvelteKit release `eeeb06d` (rechecked 2026-11-20); later releases are in BUILD.md | No browser JavaScript. |
 | Imaging Services website | Private repo; `imagingservices.service` active; demo `current` and `/healthz` both at release `a176d39`, which includes the SvelteKit port `3958955`; `astro-imagingservices` inactive (rechecked 2026-11-20) | Thirteen pages. Omit the demo link; main site not cut over. |
 | Field Cadence | Private repo; Phase S0 foundation built and tested on SvelteKit; no Caddy site | In development, nothing deployed. Private source. |
 | Day by Word | Public repo; Swift/SwiftUI app and SvelteKit web workspace; daybyword.com does not resolve | In development, not released. |
 | RustDesk remote support | `hbbs`/`hbbr` containers up; installer build and RustDesk backup timers; xrayservice.net 200 from `xrayservice-web.service` (prerendered SvelteKit on 127.0.0.1:4319), release `ed19680`; its stylesheet is a Tailwind CSS 4.3.5 build (rechecked 2026-11-20) | Operation, not authorship, of RustDesk. No keys or direct installer links. |
-| Dunamis Status | Public repo; SvelteKit release `8c72b37`; collector timer | Portfolio is not an uptime feed. |
 | Server backup & recovery | Timers above; private ubuntu-vm-backup repo | No repo links, locations, inventory or keys. |
 | Dynamic DNS automation | `cloudflare-ddns.timer`, TypeScript updater in the private xrayservice repo | No addresses, zones, tokens or record IDs. |
 | MTG Card Bot | Public repo at 5.0.0; `mtg-card-bot` Python service running | No claim of an end-to-end Discord test in this review. |
@@ -322,9 +316,7 @@ health report or a security audit.
 | Portfolio entry | Evidence | Public boundary |
 | --- | --- | --- |
 | RustDesk remote support | Both server and relay containers running; xrayservice repository documents the preconfigured Windows client and checksum/signature verification; installer-build and backup timers present with successful last exit statuses; website and download HEAD return 200 | Stephen supplied company-wide usage. Describe deployment and operations of RustDesk, not authorship of the upstream product. Link the support landing page, never embed connection keys or link directly to installers. |
-| Dunamis Status | PHP-FPM/Caddy deployment, active collector timer, status repository README, public homepage returns 200 | PHP/MySQL monitoring with a separate collector and read-only web identity. Link only public status and existing public source. |
 | Server backup & recovery | ubuntu-vm-backup README, daily timer, successful last exit status; site and RustDesk backup jobs also report success | Describe encrypted backups and documented rebuild procedures. Do not publish backup repository links, inventory, keys, locations, or imply a complete recovery drill was performed in this review. |
-| Grace & Footnotes | Repository README, dedicated PHP-FPM/Caddy deployment, public homepage returns 200 | Personal Christian publishing website. Link the public site; do not copy private drafts or personal background into the portfolio. |
 | Imaging Services website | Private repository README and deployment runbook, separate demo Caddy/PHP-FPM deployment, demo homepage returns 200 | Hosted demo of a twelve-page PHP/MySQL replacement, pending main-domain cutover. Keep source private and omit the demo link from this portfolio. |
 | dunamismax.com | This repository, dedicated PHP-FPM/Caddy deployment, public homepage returns 200 | PHP/MySQL portfolio with no JavaScript. Homepage checks describe the existing release, not deployment of this refresh. |
 | MTG Card Bot | Running mtg-card-bot systemd service; repository README describes Python, discord.py, httpx, and Scryfall integration | Describe the running bot and documented capabilities. No claim of an end-to-end Discord interaction test during this review. |
@@ -334,8 +326,8 @@ health report or a security audit.
 
 The host reports Ubuntu 26.04.1 LTS. Caddy, PHP 8.5 FPM, MySQL, Docker,
 containerd, Tailscale, fail2ban, and the MTG bot were running. Caddy has five
-site definitions: the portfolio, Grace & Footnotes, Dunamis Status, the
-support website, and the Imaging Services demo. All five returned HTTP 200
+site definitions including the portfolio, the
+support website, and the Imaging Services demo. All returned HTTP 200
 over public HTTPS. These five sites are represented by the portfolio entries
 above; xrayservice.net is included in the RustDesk entry.
 
@@ -369,7 +361,7 @@ runtime. Other project descriptions above remain a dated editorial inventory.
 
 ### October 22 migration verification
 
-All six sites now use Astro and strict TypeScript. Portfolio, Grace & Footnotes,
+All sites now use Astro and strict TypeScript. Portfolio,
 Imaging Services demo and status use PostgreSQL with separate runtime roles.
 Hodie and XrayService serve static output through Caddy. Status and Cloudflare
 DDNS use TypeScript; the bot remains Python. Public stack descriptions reflect

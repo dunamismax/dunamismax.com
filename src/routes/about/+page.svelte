@@ -72,12 +72,11 @@
             </article>
             <article class="experience-item">
                 <h3>Ubuntu systems administration</h3>
-                <p>I administer the shared server: Caddy for HTTPS, dedicated Node, Rust, and Python services under systemd, PostgreSQL 18 with separate least-privilege roles, Docker, and scheduled jobs. Operations include Tailscale access, fail2ban, Lynis audits, monitoring, and age-encrypted backups with off-site restic copies and isolated restore drills.</p>
-                <a href="/projects#status">Dunamis Status <span aria-hidden="true">→</span></a>
+                <p>I administer the shared server: Caddy for HTTPS, dedicated Node, Rust, and Python services under systemd, PostgreSQL 18 with separate least-privilege roles, Docker, and scheduled jobs. Operations include Tailscale access, fail2ban, Lynis audits, and age-encrypted backups with off-site restic copies and isolated restore drills.</p>
             </article>
             <article class="experience-item">
                 <h3>Automation, bots &amp; teaching</h3>
-                <p>I use Python for bots and business automation, TypeScript for monitoring and scheduled DNS updates, and Bash for deployment glue. The MTG Card Bot connects Discord to Scryfall, and C From The Ground Up teaches C from first principles to systems programming.</p>
+                <p>I use Python for bots and business automation, TypeScript for scheduled DNS updates, and Bash for deployment glue. The MTG Card Bot connects Discord to Scryfall, and C From The Ground Up teaches C from first principles to systems programming.</p>
                 <a href="/projects#group-developer-tools">Bots, tools &amp; teaching <span aria-hidden="true">→</span></a>
             </article>
         </div>

@@ -78,21 +78,6 @@ const daybyword: Project = {
   ],
 };
 
-const status: Project = {
-  id: 'status',
-  name: 'Dunamis Status',
-  status: 'Live',
-  tone: 'active',
-  role: 'Monitoring · Development & operations',
-  tagline: 'A self-hosted operations dashboard for website health, services, backups, incidents, deployments, and repository status.',
-  detail: 'A five-minute TypeScript collector records bounded checks in PostgreSQL. The SvelteKit site reads those snapshots through a separate, read-only account and marks stale data instead of presenting it as current.',
-  stack: ['SvelteKit', 'TypeScript', 'PostgreSQL', 'Drizzle', 'systemd'],
-  links: [
-    { label: 'View status', href: 'https://status.dunamismax.com' },
-    { label: 'Source', href: gh('status.dunamismax') },
-  ],
-};
-
 const mtg: Project = {
   id: 'mtg-card-bot',
   name: 'MTG Card Bot',
@@ -143,8 +128,8 @@ export const projectGroups: readonly ProjectGroup[] = [
   {
     id: 'group-apps',
     title: 'Apps & websites',
-    summary: 'Web apps, native iOS releases, and websites I have designed, built, and shipped: Bible reading, this site, and the status page for the server behind them.',
-    projects: [daybyword, site, status],
+    summary: 'Web apps, native iOS releases, and websites I have designed, built, and shipped: Bible reading and this site.',
+    projects: [daybyword, site],
   },
   {
     id: 'group-developer-tools',
@@ -157,4 +142,4 @@ export const projectGroups: readonly ProjectGroup[] = [
 export const allProjects: readonly Project[] = projectGroups.flatMap((group) => group.projects);
 
 /** Shown on the home page, in this order. */
-export const featuredProjects: readonly Project[] = [rivermind, daybyword, site, status, cbook, gowebserver];
+export const featuredProjects: readonly Project[] = [rivermind, daybyword, site, mtg, cbook, gowebserver];

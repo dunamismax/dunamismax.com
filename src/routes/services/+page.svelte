@@ -73,7 +73,6 @@
             <article class="example-card">
                 <h3>Web applications</h3>
                 <p>Sign-in, databases, dashboards, and admin tools, built on SvelteKit, TypeScript, and PostgreSQL.</p>
-                <a href="/projects#status">Dunamis Status <span aria-hidden="true">→</span></a>
             </article>
             <article class="example-card">
                 <h3>Replacing an old site</h3>
