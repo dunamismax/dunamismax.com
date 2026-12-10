@@ -35,21 +35,6 @@ export interface ProjectGroup {
 
 const gh = (repo: string) => `https://github.com/dunamismax/${repo}`;
 
-const feltprep: Project = {
-  id: 'feltprep',
-  name: 'FeltPrep',
-  status: 'Live',
-  tone: 'active',
-  role: 'Poker solver · Rust & SvelteKit',
-  tagline: 'MIT-licensed, self-hostable no-limit Texas hold’em postflop GTO solver and study workbench with a native multi-threaded Rust engine on the server and a Svelte 5 studio in the browser.',
-  detail: 'Multi-threaded Discounted CFR, CFR+, and PCFR+ with suit isomorphism run in a dedicated Rust Axum service (feltprep-api), streaming live measured best-response exploitability and tournament ICM NashConv. Includes interactive node locking, synchronized side-by-side comparisons, range/equity/blocker analytics, aggregate flop reports, and zstd-compressed .fpsol archives indexed in PostgreSQL 18. Released at v1.0.0 with a Docker self-hosting kit.',
-  stack: ['Rust', 'Axum', 'SvelteKit', 'TypeScript', 'PostgreSQL'],
-  links: [
-    { label: 'Open studio', href: 'https://feltprep.com' },
-    { label: 'Source', href: gh('feltprep') },
-  ],
-};
-
 const rivermind: Project = {
   id: 'rivermind-poker',
   name: 'RiverMind Poker',
@@ -152,8 +137,8 @@ export const projectGroups: readonly ProjectGroup[] = [
   {
     id: 'group-games',
     title: 'Games & poker',
-    summary: 'A native Rust postflop GTO solver and a live no-limit poker site with evaluated bots and encrypted table voice.',
-    projects: [feltprep, rivermind],
+    summary: 'A live no-limit poker site and iPhone app with evaluated Rust-trained bots and encrypted table voice.',
+    projects: [rivermind],
   },
   {
     id: 'group-apps',
@@ -172,4 +157,4 @@ export const projectGroups: readonly ProjectGroup[] = [
 export const allProjects: readonly Project[] = projectGroups.flatMap((group) => group.projects);
 
 /** Shown on the home page, in this order. */
-export const featuredProjects: readonly Project[] = [feltprep, rivermind, daybyword, status, cbook, gowebserver];
+export const featuredProjects: readonly Project[] = [rivermind, daybyword, site, status, cbook, gowebserver];

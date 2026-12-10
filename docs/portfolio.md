@@ -11,7 +11,7 @@ current state.
 The owner asked that the site list only the projects whose repositories are
 public, and gave the list of his public GitHub repositories:
 `daybyword`, `rivermind-poker`, `dunamismax.com`, `dunamismax`,
-`status.dunamismax`, `feltprep`,
+`status.dunamismax`,
 `c-from-the-ground-up`, `mtg-card-bot` and `go-web-server`. Visibility was
 confirmed the same day with `gh repo list dunamismax`.
 
@@ -20,7 +20,7 @@ confirmed the same day with `gh repo list dunamismax`.
   remote support, Imaging Services office automation, Server backup & recovery
   and Dynamic DNS automation, with their anchors and every cross-link to them
   from About and Services.
-- **Kept (public source), eight cards:** FeltPrep, RiverMind Poker, Day by Word,
+- **Kept (public source), seven cards:** RiverMind Poker, Day by Word,
   dunamismax.com, Dunamis Status, MTG Card Bot, C From The
   Ground Up and go-web-server. Their statuses, stacks and descriptions are
   unchanged. The profile repository `dunamismax` has no card.
@@ -29,8 +29,8 @@ confirmed the same day with `gh repo list dunamismax`.
   dunamismax.com and Dunamis Status. `group-in-development`
   and `group-infrastructure` are gone; About links to `/projects` and `#status`
   instead.
-- **Home:** the six featured cards are FeltPrep, RiverMind Poker, Day
-  by Word, Dunamis Status, C From The Ground Up and go-web-server. No card carries the accent
+- **Home:** the six featured cards are RiverMind Poker, Day
+  by Word, dunamismax.com, Dunamis Status, C From The Ground Up and go-web-server. No card carries the accent
   border.
 - **Résumé** (owner's approval, same day): Selected Projects no longer names
   vincentsawyer.org, redemptionpaidinfull.org or graceandfootnotes.com. The
@@ -68,20 +68,13 @@ Both native iPhone & iPad apps went live on the Apple App Store on December 3,
   development previews** (`fieldcadence.app`, `demo.xrayservice.net`), plus two
   native iPhone & iPad apps live on the Apple App Store.
 
-## December 3, 2026 review: FeltPrep, v1.0.0 releases, Rust stack, and counts
+## December 3, 2026 review: v1.0.0 releases, Rust stack, and counts
 
 Reviewed on December 3, 2026 against every repository in `~/github`, public
 HTTPS responses and headers, and `root@ubuntu-vm` (active services, 0
 failed units, Caddy site fragments, DDNS A records, and
 updated `ubuntu-vm-backup` and `status.dunamismax.com`).
 
-- **FeltPrep** (`feltprep`, public, MIT): added to `group-games` ("Games &
-  poker") and Home's six featured cards. `https://feltprep.com/` and `/healthz`
-  answer 200 with no `noindex` (`feltprep-api.service` active on loopback
-  4326). `v1.0.0` released on December 3, 2026 (`b4e73a9`) with native
-  multi-threaded Rust DCFR/CFR+/PCFR+ solver, measured best-response
-  exploitability and tournament ICM NashConv, Svelte 5 studio, `.fpsol`
-  archives in PostgreSQL 18, and a Docker Compose self-hosting kit.
 - **RiverMind Poker** (`rivermind-poker`, public, GPL-3.0): updated to reflect
   `v1.0.0` release (December 3, 2026), removal of the old Python trainer in
   favor of the Rust core and offline MCCFR trainers (`crates/`), E2E encrypted
@@ -97,7 +90,7 @@ updated `ubuntu-vm-backup` and `status.dunamismax.com`).
   encryption of snapshots, large media, and poker models alongside `age`, with
   nightly isolated restore verification before publishing.
 - **Site & DNS counts**: on `ubuntu-vm`, public websites answering 200 with
-  no `noindex` include `cfromthegroundup.com`, `dunamismax.com`, `feltprep.com`,
+  no `noindex` include `cfromthegroundup.com`, `dunamismax.com`,
   `graceandfootnotes.com`,
   `rivermindpoker.com`, `status.dunamismax.com`, `vincentsawyer.org`,
   `xrayservice.net` (plus `daybyword.com` after launch) and previews (`demo.xrayservice.net`), plus two internal/asset

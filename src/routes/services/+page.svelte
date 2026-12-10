@@ -91,7 +91,7 @@
             <article class="example-card">
                 <h3>Realtime &amp; compute</h3>
                 <p>Native Rust engines, WebSocket servers, and end-to-end encrypted voice relays built for low latency and reliability.</p>
-                <a href="/projects#feltprep">FeltPrep &amp; RiverMind <span aria-hidden="true">→</span></a>
+                <a href="/projects#rivermind-poker">RiverMind Poker <span aria-hidden="true">→</span></a>
             </article>
             <article class="example-card">
                 <h3>iPhone &amp; iPad apps</h3>

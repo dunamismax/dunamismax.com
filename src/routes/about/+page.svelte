@@ -61,8 +61,8 @@
                 <a href="/projects#group-apps">Apps &amp; websites <span aria-hidden="true">→</span></a>
             </article>
             <article class="experience-item">
-                <h3>Games, solvers &amp; realtime systems</h3>
-                <p>FeltPrep runs a native multi-threaded Rust postflop GTO poker solver behind a Svelte 5 studio, and RiverMind Poker runs no-limit hold’em tables over WebSockets with Rust-trained MCCFR bots and end-to-end encrypted table voice.</p>
+                <h3>Games &amp; realtime systems</h3>
+                <p>RiverMind Poker runs no-limit hold’em tables over WebSockets with Rust-trained MCCFR bots, an embedded Rust postflop coaching solver, and end-to-end encrypted table voice.</p>
                 <a href="/projects#group-games">Games &amp; poker <span aria-hidden="true">→</span></a>
             </article>
             <article class="experience-item">
