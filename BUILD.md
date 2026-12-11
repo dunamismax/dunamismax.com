@@ -8,13 +8,13 @@ this file records what is done.
 
 | | |
 | --- | --- |
-| **Current work** | Public-source-only portfolio and résumé live since 2026-12-04 at `6a5806b`: ten portfolio cards in three groups (the eight private-source cards and their cross-links removed), six new featured cards on Home, the résumé's Selected Projects without the three private sites and `/resume.pdf` rebuilt, and plainer wording on Services, Contact and the empty Blog page ([record](#public-source-only-portfolio-release-december-4-2026)). Left in Phase 3: the copy questions in 3.4 (owner). Left in [Phase 2](#phase-2--review-follow-up-opened-november-30-2026): 2.13 and 2.14 (owner gate), 2.15 (owner), 2.16 and 2.17 (blocked on Q-3 and Q-4). |
+| **Current work** | OwnRMM highlight, Rust From The Ground Up, public-repos-only portfolio, and $250 website pricing live since 2026-12-11 at `132021d` (M.8): eight public GitHub projects in four groups (OwnRMM first with `highlight: true` in `group-systems`, Rust From The Ground Up added, zero private or retired projects), six featured cards on Home, custom websites raised from $100 to $250 with $10/month for hosting and domain name (D-10), refreshed RiverMind Poker copy and eight-site host count, and rebuilt `/resume.pdf` ([record](#ownrmm-highlight-rust-from-the-ground-up-and-250-pricing-release-december-11-2026)). Left in Phase 3: the copy questions in 3.4 (owner). Left in [Phase 2](#phase-2--review-follow-up-opened-november-30-2026): 2.13 and 2.14 (owner gate), 2.15 (owner), 2.16 and 2.17 (blocked on Q-3 and Q-4). |
 | **Next step** | Ask the owner the copy questions in 3.4, and about link-preview metadata (2.13 `article:published_time`, 2.14 a preview image whose design they approve). Otherwise nothing is planned for an agent; the largest visible gap is the first posts (2.15, owner). |
 | **In progress** | Nothing claimed. |
-| **Open items** | Waiting on the owner: the copy questions in 3.4; link-preview metadata (2.13, 2.14); the first posts (2.15); whether anything should expire the pre-migration dumps (2.6, nothing does today; nine dumps of 21,568 bytes); whether the résumé summary should still count two App Store apps now that only Day by Word is named; Q-3 and Q-4. The `8bc02b2` release of December 4 (about 14:34 UTC, made in another session) has no record here. |
-| **Live site** | https://dunamismax.com. `/srv/www/dunamismax.com/current` → `6a5806b`, `dunamismax` active on `/opt/node-26/bin/node`. Last recorded release: `8bc02b2` → `6a5806b`, December 4, 2026 at 14:49 UTC (candidate, loopback and public HTTPS each passed 238 HTTP checks; `www` 301 redirect verified; pre-migration dump `/var/backups/dunamismax.com/pre-migrate-6a5806b3ef39fe559bd3e68c770e45f746571905.dump`). |
-| **`main`** | `6a5806b` (live) plus its release record, pushed to GitHub and Codeberg. |
-| **Last updated** | 2026-12-04 |
+| **Open items** | Waiting on the owner: the copy questions in 3.4; link-preview metadata (2.13, 2.14); the first posts (2.15); whether anything should expire the pre-migration dumps (2.6, nothing does today); Q-3 and Q-4. Unrelated host note: `ubuntu-vm-backup.service` currently exits 1 on coverage gaps for two sibling sites (`0xvane.dev` and `rustfromthegroundup.com`) after committing and verifying its snapshot (`82de3f0`). |
+| **Live site** | https://dunamismax.com. `/srv/www/dunamismax.com/current` → `132021d`, `dunamismax` active on `/opt/node-26/bin/node`. Last recorded release: `9cfa005` → `132021d`, December 11, 2026 at 20:32 UTC (candidate, loopback and public HTTPS each passed 245 HTTP checks; `www` 301 redirect verified; pre-migration dump `/var/backups/dunamismax.com/pre-migrate-132021d88cd899335a1f4356ef323f0c033ad254.dump`). |
+| **`main`** | `132021d` (live) plus its release record, pushed to GitHub and Codeberg. |
+| **Last updated** | 2026-12-11 |
 
 ## How to use this file
 
@@ -177,9 +177,9 @@ Use the default until the owner decides otherwise.
     `a1be687` on November 27, 2026 at 00:35 UTC,
     [record](#retired-projects-removed-november-27-2026).
 
-- [ ] **M.8 · Highlight OwnRMM, add Rust From The Ground Up, audit public-only portfolio, and raise website pricing to $250.** Owner request, 2026-12-11.
+- [x] **M.8 · Highlight OwnRMM, add Rust From The Ground Up, audit public-only portfolio, and raise website pricing to $250.** Owner request, 2026-12-11.
   - Done when: `src/lib/projects.ts` lists all eight showcaseable public GitHub repos (and zero private or retired repos), with OwnRMM first and highlighted (`highlight: true`), Rust From The Ground Up added, and single-project flagship groups spanning full width cleanly; `src/lib/services.ts` sets `build: 250`, `hosting: 10`, `domainLimit: 15` (D-10 updated); Home, Services, Work, About, Blog, Contact and `resume/resume.html` → `static/resume.pdf` reflect the verified counts, public repos and pricing with no stale solver wording; `docs/portfolio.md`, `docs/content.md`, `README.md`, `tests/unit.test.ts` and `tests/http.ts` are updated; `make verify` and the 4-width × 2-scheme browser review pass; deployed to `ubuntu-vm` with a release record below.
-  - Remaining: commit, push to GitHub and Codeberg, deploy to `ubuntu-vm`, verify live site, and record the release below.
+  - Evidence: `132021d`; `make verify` (check 0/0, db:check, 13 unit tests, production build, rehearsal 254 / 246 / 254 HTTP, shell checks, `git diff --check`) and headless Chrome review across 48 views (6 pages × 4 widths × 2 schemes, 0 overflow, 0 `<script>`, 1 `<h1>` each); released `9cfa005` → `132021d` on December 11, 2026 at 20:32 UTC ([record](#ownrmm-highlight-rust-from-the-ground-up-and-250-pricing-release-december-11-2026)).
 
 ### Phase 2 · Review follow-up (opened November 30, 2026)
 
@@ -738,6 +738,30 @@ release record below.
 Newest first; keep eight. Date, step IDs, what changed, checks actually run,
 next action.
 
+**2026-12-11 · M.8 built and released: `9cfa005` → `132021d`.** Owner asked for
+a full review of the site and live projects, to showcase only public GitHub
+repositories, to highlight OwnRMM as a primary project alongside his other newer
+public project (Rust From The Ground Up), and to raise custom website pricing
+from $100 to $250 with $10/month for hosting and a domain name. Audited all nine
+public GitHub repos (`gh repo list dunamismax --visibility public`), local
+checkouts, public HTTPS responses and `ubuntu-vm` services. Updated
+`src/lib/services.ts` (`build: 250`, `hosting: 10`, `domainLimit: 15`; D-10
+amended), `src/lib/projects.ts` (eight public projects in four groups, OwnRMM
+first with `highlight: true` in `group-systems`, Rust From The Ground Up added,
+RiverMind Poker refreshed, zero private/retired projects), `src/styles/site.css`
+(single-project flagship groups span full width cleanly on desktop), Home/Services/Work/About/Blog
+copy and metadata (removing stale standalone-solver leftovers and updating the
+host count to eight public websites and one preview), `resume/resume.html` →
+`static/resume.pdf` (2 pages, tagged, SHA-256 `ffd96536…`), `docs/portfolio.md`,
+`docs/content.md`, `README.md`, `tests/unit.test.ts` and `tests/http.ts`. Checks
+run: `make verify` (check 0/0, db:check, 13 unit tests, build, rehearsal 254 /
+246 / 254 HTTP, shell checks, `git diff --check`) and headless Chrome review of
+48 views (6 pages × 320/375/768/1440 px × light/dark, 0 failures) with visual
+screenshot inspection. Committed as `132021d`, pushed to GitHub and Codeberg,
+built on `ubuntu-vm`, verified pre-release backups/restores, and deployed
+`9cfa005` → `132021d` at 20:32 UTC (record below). Next action: owner answers
+to 3.4 or first blog posts (2.15).
+
 **2026-12-04 · Portfolio cut to public-source projects; released `8bc02b2` → `6a5806b`.**
 The owner asked that the site list only his public repositories and that
 immature wording go. Removed the private-source cards (vincentsawyer.org,
@@ -855,20 +879,75 @@ code changed). BUILD.md only, committed and pushed with the owner's
 approval; not a release. Next action: 2.1, then
 2.4–2.12; ask the owner for the 2.2 wording.
 
-**2026-11-27 · M.7 built and released: `1e324bc` → `a1be687`.** Owner asked
-for two retired game projects to be removed everywhere. Their cards, featured
-places and Home, About and Projects copy are gone; C From
-The Ground Up is featured instead; Go game-server claims are gone. Checks run:
-`make verify` on the Mac (check, db:check, tests, build, rehearsal, shell
-checks, `git diff --check`), then `deploy/build.sh` with the rehearsal and
-`deploy/deploy.sh` on the VM after a verified host backup. Not done: browser
-review at the four widths (the card grid markup is unchanged). Next: none
-planned.
-
 ## Release history
 
 Dated records, newest first. They are evidence as written at the time and are
 not rewritten; later sections supersede earlier directions where they say so.
+
+## OwnRMM highlight, Rust From The Ground Up, and $250 pricing release (December 11, 2026)
+
+Owner-authorized in the conversation ("commit and push and redeploy (ssh
+root@ubuntu-vm)"). Step M.8 (`132021d`): all eight showcaseable public GitHub
+projects in four groups (OwnRMM first with `highlight: true`, Rust From The
+Ground Up added, RiverMind Poker refreshed, zero private or retired projects),
+single-project flagship groups spanning cleanly on desktop, custom website build
+price raised from $100 to $250 with $10/month for hosting and domain name
+(D-10), refreshed Home/Services/Work/About/Blog copy and metadata, and rebuilt
+`/resume.pdf`.
+
+- **Source:** `132021d88cd899335a1f4356ef323f0c033ad254`, pushed with
+  `git push origin main`; GitHub and Codeberg tips both verified via
+  `git ls-remote` at `132021d88cd899335a1f4356ef323f0c033ad254`.
+- **Previous release:** the host was serving `9cfa005` (`current` and
+  `web-live`), from the December 10 retirements (`dba3621`..`9cfa005`).
+- **Build:** `deploy/build.sh` on `ubuntu-vm` as `sawyer`, exit 0: check
+  (0 errors, 0 warnings), `db:check`, 13 unit tests, production build,
+  PostgreSQL 18 rehearsal 254 / 246 / 254 HTTP checks (populated, outage,
+  recovered), shell checks.
+- **Pre-release backup and restore verification (D-9):** ran
+  `dunamismax-backup.service` fresh at 20:30:39 UTC (exit 0, verified archive
+  `/var/backups/dunamismax/pg-dunamismax-20261211T203039Z.tar.gz`, isolated
+  `postgres-verify` PASS for `dunamismax`), plus `ubuntu-vm-backup/bin/restore check`
+  (62 secret files decrypted, 0 failures; off-site snapshot `82d6171e` from
+  committed backup `82de3f0`, 32 files matched manifest) and
+  `ubuntu-vm-backup/bin/restore postgres-verify` (PASS: 10 databases including
+  `dunamismax`, isolated Unix socket, owner/digest/constraints/ACL/table reads
+  passed). Note: the full `ubuntu-vm-backup.service` run earlier today (15:28
+  UTC) committed and mirrored `82de3f0` to GitHub and Codeberg, then exited 1
+  solely on uncovered sibling sites (`0xvane.dev` and `rustfromthegroundup.com`);
+  sibling inventories were not modified here.
+- **Deploy:** `with-deploy-lock bash .../src/deploy/deploy.sh 132021d…` as
+  `root`, completed exit 0 (5m19s). Staged
+  `/srv/www/dunamismax.com/releases/132021d88cd899335a1f4356ef323f0c033ad254`;
+  pre-migration dump
+  `/var/backups/dunamismax.com/pre-migrate-132021d88cd899335a1f4356ef323f0c033ad254.dump`
+  (21,568 bytes, mode 0600, no `.tmp`); schema step
+  `{"operation":"schema","adopted":false,"migrations":1,"available":1,"rows":0,"sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}`;
+  "Production roles verified: public-view-only web; independent bounded
+  publisher; private migration journal."
+- **Candidate, production and public:** 245 HTTP checks (empty) passed three
+  times: on the candidate, on `127.0.0.1:4311` and against
+  https://dunamismax.com; `www` 301 redirect check passed. `web-live`:
+  `dunamismax.service /opt/node-v26.13.1-linux-x64/bin/node /srv/www/dunamismax.com/releases/132021d88cd899335a1f4356ef323f0c033ad254 132021d88cd899335a1f4356ef323f0c033ad254 current`.
+  Journal: `web-deploy: dunamismax.com 132021d88cd899335a1f4356ef323f0c033ad254 live`
+  at 20:32:14 UTC.
+- **Independent checks after the deploy:** `current` → `132021d…`; `dunamismax`,
+  `caddy` and `postgresql@18-main` all active; unit restarted cleanly at
+  20:32:06 UTC and listening on `127.0.0.1:4311` only (no listener left in
+  4400–4499); `dunamismax-posts list` returned `[]`. From outside the server:
+  `/healthz` reports `132021d88cd899335a1f4356ef323f0c033ad254` with
+  `database: ok`; `/`, `/services`, `/projects`, `/about`, `/contact`, `/blog`,
+  `/feed.xml`, `/robots.txt`, `/manifest.webmanifest` and `/resume.pdf` all
+  answer 200; `www.dunamismax.com/projects?ref=check` answers 301 to
+  `https://dunamismax.com/projects?ref=check`; `/resume.pdf` SHA-256
+  (`ffd965368fe530e6a522bb6994434505544cf32cbbc0063ea8c3c87d859a0f06`) matches
+  `static/resume.pdf` byte for byte; CSP, `Cache-Control: no-store`,
+  `Referrer-Policy` and `X-Content-Type-Options` verified; `$250`, `$10 a month`,
+  `Eight public websites`, `OwnRMM` (`project-card--featured`), `ownrmm.com`,
+  `Rust From The Ground Up` and `rustfromthegroundup.com` verified live.
+- **Post-release site backup:** `dunamismax-backup.service` succeeded at
+  20:37:33 UTC (`/var/backups/dunamismax/pg-dunamismax-20261211T203733Z.tar.gz`,
+  isolated `postgres-verify` PASS for `dunamismax`).
 
 ## Public-source-only portfolio release (December 4, 2026)
 
