@@ -12,15 +12,16 @@ reads published posts from PostgreSQL, and is self-hosted behind Caddy.
 
 ## What's on the site
 
-- **Home**: the offer (a website for $100 to build and $10 a month to host,
-  with a domain name of $15 or less included), the three kinds of work, how a
-  website job goes, six featured projects and the latest post.
+- **Home**: the offer (a website for $250 to build and $10 a month for hosting
+  and a domain name of $15 or less), the three kinds of work, how a
+  website job goes, six featured projects (highlighting OwnRMM) and the latest post.
 - **Services**: the website package, custom projects and self-hosting or IT
   work by estimate, and short answers to common questions. The figures have
   one definition, `src/lib/services.ts` (BUILD.md D-10).
-- **Work** (`/projects`): ten projects in three groups (games and poker, apps
-  and websites, and bots, tools and teaching), each with a stable anchor. Only
-  projects whose source is public are listed. Every claim is checked against
+- **Work** (`/projects`): eight projects in four groups (systems and
+  infrastructure, games and poker, apps and websites, and courses, bots and
+  templates), each with a stable anchor. Only
+  projects whose source is public on GitHub are listed. Every claim is checked against
   the project's running service and repository; the evidence is in
   [docs/portfolio.md](docs/portfolio.md).
 - **About**, a résumé: work history (`src/lib/resume.ts`), what Stephen builds

@@ -35,14 +35,30 @@ export interface ProjectGroup {
 
 const gh = (repo: string) => `https://github.com/dunamismax/${repo}`;
 
+const ownrmm: Project = {
+  id: 'ownrmm',
+  name: 'OwnRMM',
+  status: 'In development',
+  tone: 'phase-0',
+  highlight: true,
+  role: 'Self-hosted RMM · Rust, PostgreSQL & SvelteKit',
+  tagline: 'Remote monitoring and management written from scratch in Rust: one server, one small agent, one PostgreSQL database, and a static SvelteKit console. MIT licensed, one edition, no paid tier, and no telemetry.',
+  detail: 'In active development (Phase 1) with the project site live at ownrmm.com. The wire protocol, offline release-manifest checks, tenant-isolated PostgreSQL 18 schema, hash-chained audit log, and operator sign-in with password, TOTP, sessions, roles, and step-up are built; passkeys, agent enrollment, and the Windows agent come next. Version 1.0 targets Windows 10, 11, and Server with Defender policy enforcement, Windows Update rings, scripts, RustDesk integration, and backup monitoring, with macOS and Linux after.',
+  stack: ['Rust', 'Axum', 'PostgreSQL', 'SvelteKit', 'TypeScript', 'Caddy'],
+  links: [
+    { label: 'Project site', href: 'https://ownrmm.com' },
+    { label: 'Source', href: gh('ownrmm') },
+  ],
+};
+
 const rivermind: Project = {
   id: 'rivermind-poker',
   name: 'RiverMind Poker',
   status: 'Live',
   tone: 'active',
   role: 'Poker AI · Web, iPhone & hosting',
-  tagline: 'Free no-limit Texas hold’em at two to nine seats on the web and iPhone, against honest poker bots and anonymous people. Play money only.',
-  detail: 'Released at v1.0.0 with a native SwiftUI iPhone app on TestFlight. A fuzz-tested TypeScript engine and table server run inside SvelteKit over WebSockets with PostgreSQL persistence, kept byte-identical to its Rust reference core. Offline Rust MCCFR trainers produce the evaluated champion bots, and table voice is end-to-end encrypted (SFrame under MLS group keys) through a mediasoup relay that cannot decrypt it. GPL-3.0 licensed.',
+  tagline: 'Free no-limit Texas hold’em at two to nine seats on the web and iPhone: cash tables, tournaments, private home games, and a built-in Strategy Trainer against honest poker bots and other people. Play money only.',
+  detail: 'Live at rivermindpoker.com with a native SwiftUI iPhone app on TestFlight. A fuzz-tested TypeScript engine and table server run inside SvelteKit over WebSockets with PostgreSQL persistence, kept byte-identical to its Rust reference core. Evaluated bots are trained offline in Rust (MCCFR) and served from the Rust core with real-time search and an embedded postflop coaching solver, while table voice is end-to-end encrypted (SFrame under MLS group keys) through a mediasoup relay that cannot hear it. GPL-3.0 licensed.',
   stack: ['SvelteKit', 'Rust', 'TypeScript', 'SwiftUI', 'PostgreSQL', 'WebSockets'],
   links: [
     { label: 'Play', href: 'https://rivermindpoker.com' },
@@ -75,6 +91,21 @@ const daybyword: Project = {
     { label: 'App Store', href: 'https://apps.apple.com/us/app/day-by-word/id6829425132' },
     { label: 'Visit website', href: 'https://daybyword.com' },
     { label: 'Source', href: gh('daybyword') },
+  ],
+};
+
+const rustbook: Project = {
+  id: 'rust-from-the-ground-up',
+  name: 'Rust From The Ground Up',
+  status: 'Live',
+  tone: 'active',
+  role: 'Open-source course · Rust & SvelteKit',
+  tagline: 'A free, progressive Rust course of 64 runnable Cargo lessons in eight parts, from Hello World to ownership, traits, async networking, unsafe Rust, C interop, and a persistent key-value store capstone.',
+  detail: 'Sister course to C From The Ground Up, built natively for Linux, macOS, and Windows. Includes 30 compiler-verified error lessons, 256 compiler-verified quiz questions, 192 self-checking Cargo exercises with worked solutions, and Rust Playground links. The SvelteKit 3 course website at rustfromthegroundup.com is built directly from the repository’s lessons. MIT licensed.',
+  stack: ['Rust', 'Cargo', 'Tokio', 'SvelteKit', 'TypeScript', 'Tailwind CSS'],
+  links: [
+    { label: 'Course website', href: 'https://rustfromthegroundup.com' },
+    { label: 'Source', href: gh('rustfromthegroundup') },
   ],
 };
 
@@ -120,9 +151,15 @@ const cbook: Project = {
 
 export const projectGroups: readonly ProjectGroup[] = [
   {
+    id: 'group-systems',
+    title: 'Systems & infrastructure',
+    summary: 'Flagship self-hosted systems software written in Rust for real IT operations.',
+    projects: [ownrmm],
+  },
+  {
     id: 'group-games',
     title: 'Games & poker',
-    summary: 'A live no-limit poker site and iPhone app with evaluated Rust-trained bots and encrypted table voice.',
+    summary: 'A live no-limit poker site and iPhone app with evaluated Rust-trained bots, a Strategy Trainer, and encrypted table voice.',
     projects: [rivermind],
   },
   {
@@ -133,13 +170,13 @@ export const projectGroups: readonly ProjectGroup[] = [
   },
   {
     id: 'group-developer-tools',
-    title: 'Bots, tools & teaching',
-    summary: 'Focused programs and open-source teaching material that other people use.',
-    projects: [mtg, cbook, gowebserver],
+    title: 'Courses, bots & templates',
+    summary: 'Open-source programming courses, focused programs, and starter templates.',
+    projects: [rustbook, cbook, mtg, gowebserver],
   },
 ];
 
 export const allProjects: readonly Project[] = projectGroups.flatMap((group) => group.projects);
 
 /** Shown on the home page, in this order. */
-export const featuredProjects: readonly Project[] = [rivermind, daybyword, site, mtg, cbook, gowebserver];
+export const featuredProjects: readonly Project[] = [ownrmm, rivermind, rustbook, daybyword, cbook, site];

@@ -8,8 +8,8 @@
     <div class="hero-background" aria-hidden="true"></div>
     <div class="section-inner">
         <p class="eyebrow">Work &amp; live demos</p>
-        <h1 id="projects-title">Poker software, apps, websites, and open-source tools.</h1>
-        <p class="lede">A poker solver and a poker site you can play on, a Bible reading app, and open-source tools and teaching material. The source for every project here is public, and most of it is live, so you can open it and see the work for yourself. I own each project from the first commit through deployment, monitoring, and backups.</p>
+        <h1 id="projects-title">Self-hosted software, apps, websites, and open-source courses.</h1>
+        <p class="lede">A self-hosted RMM written from scratch in Rust, a live poker site and iPhone app, a Bible reading app, and free Rust and C courses alongside open-source tools. Every project here has public source on GitHub, and most of it is live so you can open it and see the work for yourself. I own each project from the first commit through deployment and backups.</p>
         <ul class="hero-summary" aria-label="Project summary">
             <li>{allProjects.length} projects</li>
             <li>{projectGroups.length} areas of work</li>
@@ -33,7 +33,7 @@
                 </ul>
             </section>
         {/each}
-        <p class="fine-print">This is a portfolio, not a live availability feed. Apps marked in development have not been released.</p>
+        <p class="fine-print">This is a portfolio, not a live availability feed. Projects marked in development are actively built in public and not yet released for general use.</p>
     </div>
 </section>
 <CallToAction heading="Want something like this?" text="A website at a flat price, or a custom project by estimate. Email me what you need and I’ll reply with a number." />

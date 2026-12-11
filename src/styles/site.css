@@ -807,6 +807,9 @@ h2.post-card__title { overflow-wrap: inherit; text-wrap: inherit; }
   .mobile-nav { display: none; }
   .contact-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .card-list--projects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .card-list--projects > li:only-child { grid-column: 1 / -1; }
+  .card-list--projects > li:only-child .project-card__tagline,
+  .card-list--projects > li:only-child .project-card__detail { max-width: 58rem; }
   .section-heading--split { grid-template-columns: minmax(0, 1fr) minmax(18rem, 0.8fr); gap: 3rem; }
   .footer-inner { grid-template-columns: 1.3fr 1.7fr; gap: 4rem; }
   .footer-columns { grid-template-columns: repeat(3, minmax(0, 1fr)); }

@@ -69,7 +69,7 @@
                 <span class="brand-mark brand-mark--footer" aria-hidden="true">DM</span>
                 <span>dunamismax</span>
             </a>
-            <p class="footer-copy">Stephen Sawyer · Web design, development, and hosting. Websites for {usd(pricing.build)} to build and {usd(pricing.hosting)} a month to host, custom software and IT work by estimate, all on Ubuntu infrastructure I operate myself.</p>
+            <p class="footer-copy">Stephen Sawyer · Web design, development, and hosting. Websites for {usd(pricing.build)} to build and {usd(pricing.hosting)} a month for hosting and a domain, custom software and IT work by estimate, all on Ubuntu infrastructure I operate myself.</p>
         </div>
         <nav class="footer-columns" aria-label="Footer">
             <div class="footer-column">

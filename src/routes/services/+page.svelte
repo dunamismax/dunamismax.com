@@ -7,8 +7,8 @@
     <div class="hero-background" aria-hidden="true"></div>
     <div class="section-inner">
         <p class="eyebrow">Services &amp; pricing</p>
-        <h1 id="services-title">A finished website for {usd(pricing.build)}. Hosting for {usd(pricing.hosting)} a month.</h1>
-        <p class="lede">One flat price to design and build your site, and a small monthly fee to keep it online on my server. For anything bigger or different, I’ll write you an estimate.</p>
+        <h1 id="services-title">A finished website for {usd(pricing.build)}. Hosting and domain for {usd(pricing.hosting)} a month.</h1>
+        <p class="lede">One flat price to design and build your site, and a small monthly fee to keep it online on my server with your domain name. For anything bigger or different, I’ll write you an estimate.</p>
         <nav class="section-nav" aria-label="On this page">
             <a href="#website">Website package</a>
             <a href="#custom">Custom projects</a>
@@ -22,7 +22,7 @@
         <div class="section-heading">
             <p class="eyebrow">Website package</p>
             <h2 id="website">Two prices, nothing hidden.</h2>
-            <p>You pay once for the site and monthly for the hosting. The domain name comes with the build.</p>
+            <p>You pay once for the site and monthly for hosting and your domain name.</p>
         </div>
         <div class="price-grid">
             <article class="price-card price-card--lead">
@@ -37,9 +37,9 @@
                 </ul>
             </article>
             <article class="price-card">
-                <h3 class="price-card__label">Hosting</h3>
+                <h3 class="price-card__label">Hosting &amp; domain</h3>
                 <p class="price-card__figure"><span class="price">{usd(pricing.hosting)}</span> <span class="price-unit">a month</span></p>
-                <p>Once the site is built, I host it for you on my own server, the same one that runs my own websites.</p>
+                <p>Once the site is built, I host it for you on my own server — the same one that runs my own websites — with your domain name included.</p>
                 <ul class="check-list">
                     <li>Hosted on a server I own and operate</li>
                     <li>HTTPS on your own domain name</li>
@@ -49,9 +49,9 @@
             <article class="price-card">
                 <h3 class="price-card__label">Domain name</h3>
                 <p class="price-card__figure"><span class="price price--word">Included</span></p>
-                <p>Your web address is part of the {usd(pricing.build)} build. The name has to be available, and it has to cost {usd(pricing.domainLimit)} or less.</p>
+                <p>Your web address is included with the package. The name has to be available, and it has to cost {usd(pricing.domainLimit)} or less.</p>
                 <ul class="check-list">
-                    <li>Part of the build price, not an extra</li>
+                    <li>Included in the package, not a surprise extra</li>
                     <li>Pick the name you want and I’ll check it</li>
                 </ul>
             </article>
@@ -117,8 +117,9 @@
                 <p>Scheduled, encrypted backups kept off the server, with restores that are tested.</p>
             </article>
             <article class="example-card">
-                <h3>Remote support</h3>
-                <p>Self-hosted RustDesk, with a download page your customers can use without entering any settings.</p>
+                <h3>Remote support &amp; RMM</h3>
+                <p>Self-hosted RustDesk with a custom customer download page, plus OwnRMM, the open-source Rust RMM I’m building for self-hosted fleet management.</p>
+                <a href="/projects#ownrmm">OwnRMM <span aria-hidden="true">→</span></a>
             </article>
         </div>
     </div>
@@ -136,11 +137,11 @@
             </details>
             <details>
                 <summary>What does the {usd(pricing.hosting)} a month cover?</summary>
-                <p>Hosting. After the site is built, I keep it online on my own server, with HTTPS on your domain name.</p>
+                <p>Hosting and your domain name. After the site is built, I keep it online on my own server with HTTPS on your domain name (for names available at {usd(pricing.domainLimit)} or less).</p>
             </details>
             <details>
                 <summary>Is the domain name really included?</summary>
-                <p>Yes, in the {usd(pricing.build)} build, as long as the name is available and costs {usd(pricing.domainLimit)} or less. If the name you want costs more than that, tell me and we’ll talk it through first.</p>
+                <p>Yes, as long as the name is available and costs {usd(pricing.domainLimit)} or less. If the name you want costs more than that, tell me and we’ll talk it through first.</p>
             </details>
             <details>
                 <summary>Where is my site hosted?</summary>

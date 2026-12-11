@@ -16,7 +16,7 @@
         <div class="hero-copy">
             <p class="eyebrow">Websites · Software · Hosting</p>
             <h1 id="home-title">Your website, designed, built, and hosted <span class="accent-text">by one person.</span></h1>
-            <p class="lede lede--strong">I’m Stephen Sawyer. I design and build websites by hand, then host them on my own server. A new site is {usd(pricing.build)} to build and {usd(pricing.hosting)} a month to host, with a domain name included.</p>
+            <p class="lede lede--strong">I’m Stephen Sawyer. I design and build websites by hand, then host them on my own server. A new site is {usd(pricing.build)} to build and {usd(pricing.hosting)} a month for hosting and a domain name.</p>
             <p class="lede">I also take on custom work of any kind: web applications, automation, bots, apps, servers, and IT. Tell me what you need and I’ll send you an estimate.</p>
             <div class="hero-actions">
                 <a href="/services" class="button button-primary">See pricing</a>
@@ -32,7 +32,7 @@
                 </div>
                 <dl class="offer-card__prices">
                     <div><dt>Design &amp; build</dt><dd><span class="price">{usd(pricing.build)}</span> <span class="price-unit">one time</span></dd></div>
-                    <div><dt>Hosting</dt><dd><span class="price">{usd(pricing.hosting)}</span> <span class="price-unit">a month</span></dd></div>
+                    <div><dt>Hosting &amp; domain</dt><dd><span class="price">{usd(pricing.hosting)}</span> <span class="price-unit">a month</span></dd></div>
                     <div><dt>Domain name</dt><dd><span class="price price--word">Included</span><span class="price-unit">*</span></dd></div>
                 </dl>
                 <div class="offer-card__body">
@@ -51,7 +51,7 @@
 <section class="signal-bar" aria-label="At a glance">
     <div class="section-inner">
         <dl class="signal-grid">
-            <div class="signal-card"><dt>Online now</dt><dd>Seven public websites</dd></div>
+            <div class="signal-card"><dt>Online now</dt><dd>Eight public websites</dd></div>
             <div class="signal-card"><dt>Portfolio</dt><dd>{allProjects.length} public projects</dd></div>
             <div class="signal-card"><dt>Experience</dt><dd>Eleven years in IT</dd></div>
             <div class="signal-card"><dt>Hosting</dt><dd>A server I run myself</dd></div>
@@ -70,7 +70,7 @@
                 <span class="icon-badge"><Icon name="window" /></span>
                 <h3>Websites</h3>
                 <p>A clean, fast website for your business, church, or project, built around what you need it to say and tweaked until you’re happy with it.</p>
-                <p class="service-card__price">{usd(pricing.build)} to build · {usd(pricing.hosting)} a month to host</p>
+                <p class="service-card__price">{usd(pricing.build)} to build · {usd(pricing.hosting)} a month for hosting &amp; domain</p>
                 <a href="/services#website" class="section-link">Website pricing</a>
             </article>
             <article class="service-card">
@@ -100,7 +100,7 @@
             <li><h3>Tell me what you need</h3><p>Email me what the site is for, the pages you have in mind, and the domain name you’d like.</p></li>
             <li><h3>I build it</h3><p>I design and build the site, then show it to you so you can look it over.</p></li>
             <li><h3>You give feedback</h3><p>Tell me what to change. I keep making tweaks until it’s exactly how you want it.</p></li>
-            <li><h3>It goes live</h3><p>Your site goes live on your domain, and I host it on my server for {usd(pricing.hosting)} a month.</p></li>
+            <li><h3>It goes live</h3><p>Your site goes live on your domain, and I handle hosting and the domain name on my server for {usd(pricing.hosting)} a month.</p></li>
         </ol>
     </div>
 </section>
@@ -111,7 +111,7 @@
                 <p class="eyebrow">Selected work</p>
                 <h2 id="featured-title">Live work you can click through.</h2>
             </div>
-            <p>Everything here is work I built, and the source for all of it is public. Most of it runs on my own server, so you can open it, use it, and judge the work for yourself.</p>
+            <p>Every project here is work I built with public source on GitHub, led by OwnRMM alongside live sites, apps, and open-source courses you can open and judge for yourself.</p>
         </div>
         <ul class="card-list card-list--projects">
             {#each featuredProjects as project (project.id)}<ProjectCard {project} />{/each}
@@ -125,7 +125,7 @@
             <p class="eyebrow">Who you’ll work with</p>
             <h2 id="profile-title">One person, from the design to the server.</h2>
             <p class="split-grid__text">I’m an IT director and full-stack developer with eleven years in IT support, medical imaging systems, VoIP, and web development. I build with SvelteKit, TypeScript, Rust, and PostgreSQL, and reach for Python and Swift when a project calls for them.</p>
-            <p class="split-grid__text">On Ubuntu infrastructure I operate myself, I run seven public websites, one development preview, a live poker table server, an encrypted voice relay, company-wide RustDesk support, monitoring, and encrypted backups — alongside two native iPhone and iPad apps live on the Apple App Store.</p>
+            <p class="split-grid__text">On Ubuntu infrastructure I operate myself, I run eight public websites, one development preview, a live poker table server, an encrypted voice relay, company-wide RustDesk support, and encrypted backups — while building OwnRMM in Rust alongside two native iPhone and iPad apps live on the Apple App Store.</p>
             <ul class="stack-row" aria-label="Primary stack">
                 <li class="stack-chip stack-chip--strong">Rust</li>
                 <li class="stack-chip stack-chip--strong">SvelteKit</li>

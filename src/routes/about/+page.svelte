@@ -52,6 +52,11 @@
         </div>
         <div class="experience-list">
             <article class="experience-item">
+                <h3>Self-hosted systems &amp; RMM</h3>
+                <p>I am building OwnRMM in the open: a self-hosted remote monitoring and management platform written from scratch in Rust with one server, one small agent, a tenant-isolated PostgreSQL 18 database, a hash-chained audit log, and a static SvelteKit console.</p>
+                <a href="/projects#group-systems">Systems &amp; infrastructure <span aria-hidden="true">→</span></a>
+            </article>
+            <article class="experience-item">
                 <h3>Company remote support</h3>
                 <p>I self-host RustDesk for my entire company. I operate its server and relay, maintain the customer support website and preconfigured Windows download, and automate verified installer builds and service backups.</p>
             </article>
@@ -75,9 +80,9 @@
                 <p>I administer the shared server: Caddy for HTTPS, dedicated Node, Rust, and Python services under systemd, PostgreSQL 18 with separate least-privilege roles, Docker, and scheduled jobs. Operations include Tailscale access, fail2ban, Lynis audits, and age-encrypted backups with off-site restic copies and isolated restore drills.</p>
             </article>
             <article class="experience-item">
-                <h3>Automation, bots &amp; teaching</h3>
-                <p>I use Python for bots and business automation, TypeScript for scheduled DNS updates, and Bash for deployment glue. The MTG Card Bot connects Discord to Scryfall, and C From The Ground Up teaches C from first principles to systems programming.</p>
-                <a href="/projects#group-developer-tools">Bots, tools &amp; teaching <span aria-hidden="true">→</span></a>
+                <h3>Courses, bots &amp; automation</h3>
+                <p>I use Python for bots and business automation, TypeScript for scheduled DNS updates, and Bash for deployment glue. The MTG Card Bot connects Discord to Scryfall, while Rust From The Ground Up and C From The Ground Up teach systems programming from first principles through runnable lessons.</p>
+                <a href="/projects#group-developer-tools">Courses, bots &amp; templates <span aria-hidden="true">→</span></a>
             </article>
         </div>
     </div>
@@ -91,7 +96,7 @@
         <dl class="skills-grid">
             <div><dt>Web applications</dt><dd>SvelteKit 3, Svelte 5, strict TypeScript, Tailwind CSS 4, PostgreSQL 18, Drizzle ORM, Better Auth, semantic HTML, and accessible, script-free server rendering.</dd></div>
             <div><dt>Languages</dt><dd>Rust, TypeScript, Go, Python, Swift, SQL, C, and Bash.</dd></div>
-            <div><dt>Solvers &amp; realtime</dt><dd>Native Rust GTO poker solver (Axum, Tokio, Rayon), WebSocket poker table server, Rust MCCFR training, and end-to-end encrypted WebRTC voice (SFrame, MLS, mediasoup).</dd></div>
+            <div><dt>Rust &amp; realtime systems</dt><dd>Self-hosted RMM server and agent (Axum, Tokio, SQLx, rustls), WebSocket poker table server, Rust MCCFR bot training and postflop coaching solver, and end-to-end encrypted WebRTC voice (SFrame, MLS, mediasoup).</dd></div>
             <div><dt>Python &amp; automation</dt><dd>uv, Ruff, pytest, discord.py, httpx, the Scryfall and Cloudflare APIs, and QuickBooks reconciliation tooling.</dd></div>
             <div><dt>Apple platforms</dt><dd>Swift 6, SwiftUI, WidgetKit, and Xcode for native iPhone and iPad apps live on the Apple App Store and TestFlight.</dd></div>
             <div><dt>Hosting &amp; operations</dt><dd>Ubuntu, Caddy, Node.js, systemd services and timers, Docker, Git with GitHub and Codeberg mirrors, GitHub Actions, and immutable, versioned releases.</dd></div>

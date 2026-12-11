@@ -70,7 +70,7 @@ test('portfolio inventory is structurally sound', () => {
  assert.equal(allProjects.length,projectGroups.reduce((sum,group) => sum+group.projects.length,0));
  assert.equal(new Set(allProjects).size,allProjects.length,'no project is listed in two groups');
  for(const group of projectGroups) {assert.ok(group.projects.length>0&&group.title.trim()&&group.summary.trim(),group.id);}
- assert.deepEqual(allProjects.filter(project => project.highlight).map(project => project.id),[],'the accent border is a look decision; change it with the owner');
+ assert.deepEqual(allProjects.filter(project => project.highlight).map(project => project.id),['ownrmm'],'the accent border is a look decision; OwnRMM is highlighted as a primary project (owner, 2026-12-11)');
  assert.equal(new Set(featuredProjects).size,featuredProjects.length);for(const project of featuredProjects) assert.ok(allProjects.includes(project),project.id+' is featured but not in a group');
  for(const project of allProjects) {
   for(const field of ['name','status','role','tagline','detail'] as const) assert.ok(project[field].trim()===project[field]&&project[field].length>0,project.id+' '+field);
@@ -84,9 +84,9 @@ test('portfolio inventory is structurally sound', () => {
  }
 });
 test('the offer has one definition and the site description quotes it', () => {
- assert.deepEqual(pricing,{build:100,hosting:10,domainLimit:15},'the owner settled these figures (BUILD D-10); change them only with the owner');
- assert.equal(usd(pricing.build),'$100');
- assert.ok(configuration({}).description.includes('Websites for $100 to build and $10 a month to host'));
+ assert.deepEqual(pricing,{build:250,hosting:10,domainLimit:15},'the owner settled these figures (BUILD D-10, updated 2026-12-11); change them only with the owner');
+ assert.equal(usd(pricing.build),'$250');
+ assert.ok(configuration({}).description.includes('Websites for $250 to build and $10 a month for hosting and a domain'));
  const link=new URL(projectMailto);assert.equal(link.protocol,'mailto:');assert.equal(link.pathname,email);assert.equal(link.searchParams.get('subject'),'Project inquiry');
 });
 test('work history is complete and well formed', () => {

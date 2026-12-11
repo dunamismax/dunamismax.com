@@ -1,12 +1,12 @@
-// The offer, as the owner settled it on 2026-11-30 (BUILD.md D-10). This is the one
-// definition behind Home, Services, the footer and the site description; change a
-// figure or a term here only with the owner.
+// The offer, as the owner settled it on 2026-11-30 and updated on 2026-12-11
+// (BUILD.md D-10). This is the one definition behind Home, Services, the footer
+// and the site description; change a figure or a term here only with the owner.
 export const pricing = {
   /** One-time price to design and build the initial website, feedback and tweaks included. */
-  build: 100,
-  /** Monthly price to host the finished site on the owner's server. */
+  build: 250,
+  /** Monthly price for hosting on the owner's server and the domain name. */
   hosting: 10,
-  /** The domain name is part of the build price when it is available and costs this much or less. */
+  /** The domain name is included when it is available and costs this much or less. */
   domainLimit: 15,
 } as const;
 

@@ -5,9 +5,9 @@ The commands below describe the current TypeScript/PostgreSQL workflow.
 Approved pages live in `src/routes/` (`+page.svelte`, with metadata in the
 matching `+page.ts` or `+page.server.ts`).
 
-The offer has one definition, `src/lib/services.ts`: $100 to design and build
-a website, $10 a month to host it, and a domain name included when it is
-available for $15 or less (BUILD.md D-10). Home, Services, Contact, the footer
+The offer has one definition, `src/lib/services.ts`: $250 to design and build
+a website, and $10 a month for hosting and a domain name (when available for
+$15 or less, BUILD.md D-10). Home, Services, Contact, the footer
 and the site description read the figures from there, and the tests pin them.
 Describe the offer only in the owner's terms: do not add turnaround times,
 page limits, refund or renewal terms, uptime promises or "free" estimates

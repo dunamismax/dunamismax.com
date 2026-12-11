@@ -44,7 +44,7 @@
 
 <section>
   <h2>Professional Summary</h2>
-  <p>IT director and full-stack software engineer with eleven years across IT operations, medical imaging systems, VoIP, and web and systems development. Directs IT and technical support for a nationwide digital X-ray dealer, and builds, deploys, and operates production software end to end: eight public websites and one preview on a self-administered Linux server, two native iOS apps live on the App Store, an AI-agent back office, Rust-trained poker bots, and E2E encrypted voice. Track record of eliminating manual work, including a deployment tool that cut two-hour installs under 20 minutes (saving 200+ hours/year).</p>
+  <p>IT director and full-stack software engineer with eleven years across IT operations, medical imaging systems, VoIP, and web and systems development. Directs IT and technical support for a nationwide digital X-ray dealer, and builds, deploys, and operates production software end to end: eight public websites and one preview on a self-administered Linux server, a self-hosted Rust RMM in active development, two native iOS apps live on the App Store, an AI-agent back office, Rust-trained poker bots, and E2E encrypted voice. Track record of eliminating manual work, including a deployment tool that cut two-hour installs under 20 minutes (saving 200+ hours/year).</p>
 </section>
 
 <section class="skills">
@@ -70,7 +70,7 @@
       <li>Built an AI-agent back office, in daily use since November 2026, that answers customer email, sends quotes and estimates, prepares renewal invoices, follows up on unpaid invoices, and keeps the support-contract tracker current. Every change to what a customer pays requires human approval.</li>
       <li>Wrote the Python tool behind it (30 commands, 360 automated tests), which reconciles QuickBooks Online against the contract and calibration trackers and applies guarded, verified spreadsheet updates.</li>
       <li>Retired HubSpot by consolidating its customer records, ticket history, and support tasks into QuickBooks Online.</li>
-      <li>Self-host RustDesk remote support for the entire company: the relay server, a customer download site (xrayservice.net) with a preconfigured Windows client, weekly installer builds verified by SHA-256 digest and Authenticode signature, and daily backups.</li>
+      <li>Self-host RustDesk remote support for the entire company: the relay server, a customer download site with a preconfigured Windows client, weekly installer builds verified by SHA-256 digest and Authenticode signature, and daily backups.</li>
       <li>Designed and built the company's replacement website (13 pages, SvelteKit, PostgreSQL), now in team review, with the migration off WordPress built and rehearsed.</li>
       <li>Architect and manage cloud backup and disaster recovery with reliable restore procedures, and serve as the primary escalation point for support calls across hardware, software, networking, and vendor systems.</li>
       <li>Hire, train, and lead the support team and write its process documentation.</li>
@@ -123,10 +123,11 @@
 
 <section>
   <h2>Selected Projects</h2>
-  <p class="project"><strong>Self-hosted production platform.</strong> Operates eight public websites and one preview on one Ubuntu server: Caddy with automatic HTTPS, systemd services (Node 26, Rust, Python), PostgreSQL 18 with least-privilege roles, nightly age/restic off-site encrypted backups with isolated restore drills, and immutable fix-forward releases. A TypeScript updater manages DNS records across zones.</p>
-  <p class="project"><strong>RiverMind Poker (rivermindpoker.com).</strong> Free no-limit hold'em (v1.0.0 web and TestFlight iPhone app) against evaluated bots trained offline in Rust (MCCFR), with a fuzz-tested TypeScript/Rust engine, WebSocket tables in PostgreSQL, and E2E encrypted table voice. GPL-3.0.</p>
+  <p class="project"><strong>OwnRMM (ownrmm.com, MIT).</strong> Self-hosted RMM written from scratch in Rust (Axum, Tokio, SQLx, rustls), PostgreSQL 18, and a static SvelteKit console: tenant-isolated schema, hash-chained audit log, password + TOTP operator auth with step-up, offline-signed agent updates, and policy-driven Windows Defender/Update management. Active development (Phase 1); project site live.</p>
+  <p class="project"><strong>RiverMind Poker (rivermindpoker.com).</strong> Free no-limit hold'em (web and TestFlight iPhone app) against evaluated bots trained offline in Rust (MCCFR) with real-time search and a Strategy Trainer, WebSocket tables in PostgreSQL, and E2E encrypted table voice. GPL-3.0.</p>
   <p class="project"><strong>Day by Word (daybyword.com, Apple App Store).</strong> Free native Swift 6 / SwiftUI iPhone and iPad app (v1.0) live on the App Store alongside its SvelteKit/PostgreSQL web app: 8 original Bible reading plans, widgets, Siri, and an offline PWA.</p>
-  <p class="project"><strong>Open source.</strong> C From The Ground Up (cfromthegroundup.com, 175+ GitHub stars, 38-lesson C course); go-web-server (65+ stars, single-binary Go web template); and dunamismax.com (zero browser JavaScript).</p>
+  <p class="project"><strong>Open source &amp; courses.</strong> Rust From The Ground Up (rustfromthegroundup.com, 64-lesson Rust course with 192 exercises and 256 quizzes); C From The Ground Up (cfromthegroundup.com, 180+ GitHub stars, 38-lesson C course); go-web-server (66 stars, single-binary Go web template); and dunamismax.com (zero browser JavaScript).</p>
+  <p class="project"><strong>Self-hosted production platform.</strong> Operates eight public websites and one preview on one Ubuntu server: Caddy with automatic HTTPS, systemd services (Node 26, Rust, Python), PostgreSQL 18 with least-privilege roles, nightly age/restic off-site encrypted backups with isolated restore drills, and immutable fix-forward releases.</p>
 </section>
 
 <section>

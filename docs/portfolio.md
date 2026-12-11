@@ -6,6 +6,78 @@ HTTPS response before changing a status, stack or description, and record the
 evidence here. Sections below are dated; older ones are history, not the
 current state.
 
+## December 11, 2026 review: OwnRMM, Rust From The Ground Up, public repos only, and updated pricing
+
+Reviewed on December 11, 2026 against `gh repo list dunamismax --visibility public`,
+the local `~/github` checkouts (`README.md` and `BUILD.md`), public HTTPS
+responses and headers from outside the server, and a read-only inspection of
+`root@ubuntu-vm` (Caddy site files, `bin/web-live`, active systemd services and
+timers).
+
+- **Public GitHub repositories verified (`gh repo list dunamismax --visibility public`):**
+  nine total — `ownrmm`, `rustfromthegroundup`, `rivermind-poker`,
+  `dunamismax.com`, `daybyword`, `dunamismax` (GitHub profile README, no card),
+  `c-from-the-ground-up`, `mtg-card-bot` and `go-web-server`. Every private
+  repository (`vincentsawyer.org`, `xrayservice`, `imagingservices`,
+  `imagingservices_work`, `0xvane.dev`, `lucidpacs`, `elchess`, `RJ-Website`,
+  `ubuntu-vm-backup`) remains excluded from the portfolio, with no cards,
+  cross-links or project-list mentions.
+- **OwnRMM (`ownrmm`, public, MIT — added and highlighted as a primary project):**
+  placed first on Home (`featuredProjects`) and first on `/projects` in its own
+  `group-systems` ("Systems & infrastructure") group with `highlight: true`
+  (gold top border). Verified from `ownrmm/README.md` and `ownrmm/BUILD.md`:
+  Phase 0 complete and Phase 1 in progress (wire protocol, release-manifest
+  checks, tenant-isolated PostgreSQL 18 schema, hash-chained audit log, and
+  operator sign-in with password, TOTP, sessions, roles and step-up; passkeys,
+  agent enrollment and Windows agent next); no installable RMM release yet.
+  Project site `https://ownrmm.com` verified HTTP 200 (static files served by
+  Caddy from `/srv/www/ownrmm.com/current/build`, release `bf2e5bc`, zero JS).
+- **Rust From The Ground Up (`rustfromthegroundup`, public, MIT — added):**
+  64 runnable Cargo lessons in eight parts, 30 compiler-verified error cards,
+  256 compiler-verified quiz questions, 192 self-checking Cargo exercises with
+  worked solutions, and Rust Playground links. Course website
+  `https://rustfromthegroundup.com` verified HTTP 200 (`rustfromthegroundup.service`
+  running release `64f0c05` on Node 26.13.1). The GitHub Pages mirror URL
+  (`dunamismax.github.io/rustfromthegroundup/`) returned HTTP 404 (waiting on
+  repo Pages setting) and is intentionally omitted from the card links.
+- **RiverMind Poker (`rivermind-poker`, public, GPL-3.0):**
+  `https://rivermindpoker.com` verified HTTP 200 (`rivermind-poker-web.service`
+  at `682e0cc`, `rivermind-poker-voice.service` at `c331970`). Updated card to
+  reflect cash tables, tournaments, private home games, built-in Strategy
+  Trainer, Rust-trained MCCFR bots with real-time search and embedded postflop
+  coaching solver, and TestFlight iPhone app. Removed stale standalone-solver
+  wording left on `/projects` and `/about` after FeltPrep's December 10
+  retirement.
+- **Day by Word (`daybyword`, public):**
+  `https://daybyword.com` verified HTTP 200 (`daybyword-web.service` at
+  `8530d91`) and Apple App Store `id6829425132` verified HTTP 200.
+- **C From The Ground Up (`c-from-the-ground-up`, public):**
+  `https://cfromthegroundup.com` verified HTTP 200 (`cfromthegroundup.service`
+  at `764f3e9`), GitHub Pages mirror `dunamismax.github.io/c-from-the-ground-up/`
+  verified HTTP 200, 181 GitHub stars (account's most-starred public repo).
+- **MTG Card Bot (`mtg-card-bot`, public):**
+  `mtg-card-bot.service` verified active/running on `ubuntu-vm`.
+- **go-web-server (`go-web-server`, public):**
+  66 GitHub stars (second most-starred public repo).
+- **Host website count:** on `ubuntu-vm`, eight public websites return HTTP 200
+  without `noindex` (`dunamismax.com`, `ownrmm.com`, `rustfromthegroundup.com`,
+  `cfromthegroundup.com`, `rivermindpoker.com`, `daybyword.com`,
+  `vincentsawyer.org`, `xrayservice.net`) and one returns 200 with
+  `X-Robots-Tag: noindex, nofollow` (`demo.xrayservice.net`). Both App Store
+  listings (`id6829425132` and `id6842443242`) verified HTTP 200. Home's signal
+  bar and profile paragraph updated to eight public websites and one
+  development preview.
+- **Pricing (owner, 2026-12-11, BUILD.md D-10):** custom website build raised
+  from $100 to **$250** one time, with **$10 a month** for hosting and a domain
+  name (when available and $15 or less). Updated in `src/lib/services.ts` and
+  reflected across Home, Services, Contact, footer, site description, manifest
+  and RSS feed.
+- **Résumé (`resume/resume.html` → `static/resume.pdf`):** added OwnRMM and
+  Rust From The Ground Up to Selected Projects, updated C From The Ground Up to
+  180+ stars, removed the `(xrayservice.net)` parenthetical from the IT Director
+  bullet to match `src/lib/resume.ts`, and rebuilt `static/resume.pdf` (2 pages,
+  tagged).
+
 ## December 4, 2026 change: public repositories only
 
 The owner asked that the site list only the projects whose repositories are

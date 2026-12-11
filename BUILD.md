@@ -52,7 +52,7 @@ record the change here with the date.
 | D-7 | **Superseded:** the Next.js rewrite and the SQLite plan do not apply. |
 | D-8 | **No public writes:** no admin, forms, accounts, tracking or new public API. |
 | D-9 | **Releases** need the owner's authorization each time, and a fresh verified host backup before cutover. |
-| D-10 | **Services and pricing** (owner, 2026-11-30): the site offers the owner's work. A website is **$100** to design and build, which covers the initial site, the customer's feedback and tweaks until it is how they want it; then **$10 a month** for the owner to host it on his own server; a domain name is included in the $100 when it is available and costs **$15 or less**. Development work of any other kind is offered by estimate. `src/lib/services.ts` is the one definition. The site stays without forms or accounts (D-8): enquiries go to the owner's email. |
+| D-10 | **Services and pricing** (owner, 2026-11-30; updated by the owner, 2026-12-11): the site offers the owner's work. A website is **$250** (raised from $100 on 2026-12-11) to design and build, which covers the initial site, the customer's feedback and tweaks until it is how they want it; then **$10 a month** for hosting on the owner's server and the domain name (when it is available and costs **$15 or less**). Development work of any other kind is offered by estimate. `src/lib/services.ts` is the one definition. The site stays without forms or accounts (D-8): enquiries go to the owner's email. |
 | D-11 | **Résumé and personal details** (owner, 2026-11-30): the owner's résumé is published on the site as a PDF (`/resume.pdf`), and his résumé contact details (city, phone number, email address) and his side business may appear there and on About: "I'm a public person when it comes to things like this". Security practices, credentials, server addresses, backup locations and private communications stay private as before. |
 
 ## Open questions
@@ -176,6 +176,10 @@ Use the default until the owner decides otherwise.
   - Evidence: `a1be687`; gates and rehearsal passed; released `1e324bc` →
     `a1be687` on November 27, 2026 at 00:35 UTC,
     [record](#retired-projects-removed-november-27-2026).
+
+- [ ] **M.8 · Highlight OwnRMM, add Rust From The Ground Up, audit public-only portfolio, and raise website pricing to $250.** Owner request, 2026-12-11.
+  - Done when: `src/lib/projects.ts` lists all eight showcaseable public GitHub repos (and zero private or retired repos), with OwnRMM first and highlighted (`highlight: true`), Rust From The Ground Up added, and single-project flagship groups spanning full width cleanly; `src/lib/services.ts` sets `build: 250`, `hosting: 10`, `domainLimit: 15` (D-10 updated); Home, Services, Work, About, Blog, Contact and `resume/resume.html` → `static/resume.pdf` reflect the verified counts, public repos and pricing with no stale solver wording; `docs/portfolio.md`, `docs/content.md`, `README.md`, `tests/unit.test.ts` and `tests/http.ts` are updated; `make verify` and the 4-width × 2-scheme browser review pass; deployed to `ubuntu-vm` with a release record below.
+  - Remaining: commit, push to GitHub and Codeberg, deploy to `ubuntu-vm`, verify live site, and record the release below.
 
 ### Phase 2 · Review follow-up (opened November 30, 2026)
 

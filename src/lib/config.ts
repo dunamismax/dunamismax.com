@@ -5,6 +5,6 @@ export function configuration(env: NodeJS.ProcessEnv) {
   const origin = env.APP_URL ?? 'https://dunamismax.com';
   const url = new URL(origin);
   if (url.origin !== origin || url.username || url.password || (mode === 'production' && url.protocol !== 'https:') || !['https:', 'http:'].includes(url.protocol)) throw new Error('Invalid canonical origin');
-  return { origin, production: mode === 'production', description: `Stephen Sawyer: web designer, developer, and self-hoster. Websites for ${usd(pricing.build)} to build and ${usd(pricing.hosting)} a month to host, plus custom software, automation, and IT work by estimate, on Ubuntu infrastructure I run myself.` };
+  return { origin, production: mode === 'production', description: `Stephen Sawyer: web designer, developer, and self-hoster. Websites for ${usd(pricing.build)} to build and ${usd(pricing.hosting)} a month for hosting and a domain, plus custom software, automation, and IT work by estimate, on Ubuntu infrastructure I run myself.` };
 }
 export const config = configuration(process.env);
