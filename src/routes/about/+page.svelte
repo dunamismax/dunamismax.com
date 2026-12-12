@@ -1,4 +1,5 @@
 <script lang="ts">
+    import PagePlate from '#lib/components/PagePlate.svelte';
     import CallToAction from '#lib/components/CallToAction.svelte';
     import { roles } from '#lib/resume.ts';
     import { email, mailto } from '#lib/services.ts';
@@ -6,7 +7,8 @@
 
 <section class="page-hero" aria-labelledby="about-title">
     <div class="hero-background" aria-hidden="true"></div>
-    <div class="section-inner">
+    <div class="section-inner page-intro">
+        <PagePlate symbol="briefcase" />
         <p class="eyebrow">Résumé · dunamismax</p>
         <h1 id="about-title">Stephen Sawyer</h1>
         <p class="lede lede--strong">IT director, full-stack developer, and web designer in Port Charlotte, Florida, with eleven years across IT operations, medical imaging systems, VoIP, and web development.</p>

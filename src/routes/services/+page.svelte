@@ -1,11 +1,13 @@
 <script lang="ts">
+    import PagePlate from '#lib/components/PagePlate.svelte';
     import CallToAction from '#lib/components/CallToAction.svelte';
     import { email, mailto, pricing, projectMailto, usd } from '#lib/services.ts';
 </script>
 
 <section class="page-hero" aria-labelledby="services-title">
     <div class="hero-background" aria-hidden="true"></div>
-    <div class="section-inner">
+    <div class="section-inner page-intro">
+        <PagePlate symbol="window" />
         <p class="eyebrow">Services &amp; pricing</p>
         <h1 id="services-title">A finished website for {usd(pricing.build)}. Hosting and domain for {usd(pricing.hosting)} a month.</h1>
         <p class="lede">One flat price to design and build your site, and a small monthly fee to keep it online on my server with your domain name. For anything bigger or different, I’ll write you an estimate.</p>

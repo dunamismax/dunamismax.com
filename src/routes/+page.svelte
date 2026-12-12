@@ -1,4 +1,5 @@
 <script lang="ts">
+    import StackDiagram from '#lib/components/StackDiagram.svelte';
     import ProjectCard from '#lib/components/ProjectCard.svelte';
     import LatestCard from '#lib/components/LatestCard.svelte';
     import Icon from '#lib/components/Icon.svelte';
@@ -15,54 +16,34 @@
     <div class="section-inner hero-grid">
         <div class="hero-copy">
             <p class="eyebrow">Websites · Software · Hosting</p>
-            <h1 id="home-title">Your website, designed, built, and hosted <span class="accent-text">by one person.</span></h1>
-            <p class="lede lede--strong">I’m Stephen Sawyer. I design and build websites by hand, then host them on my own server. A new site is {usd(pricing.build)} to build and {usd(pricing.hosting)} a month for hosting and a domain name.</p>
-            <p class="lede">I also take on custom work of any kind: web applications, automation, bots, apps, servers, and IT. Tell me what you need and I’ll send you an estimate.</p>
+            <h1 id="home-title"><span>Your website,</span> <span>designed, built,</span> <span>and hosted</span> <span class="accent-text">by one person.</span></h1>
+            <p class="lede">I’m Stephen Sawyer. I design and build websites by hand, then host them on my own server. A new site is <strong>{usd(pricing.build)}</strong> to build and <strong>{usd(pricing.hosting)} a month</strong> for hosting and a domain name.</p>
             <div class="hero-actions">
-                <a href="/services" class="button button-primary">See pricing</a>
-                <a href="/projects" class="button button-secondary">View my work</a>
+                <a href="/services" class="button button-primary">See pricing <Icon name="arrow" /></a>
+                <a href="/projects" class="button button-secondary">View my work <Icon name="diagonal" /></a>
             </div>
-            <p class="fine-print">Or email me at <a href={mailto} rel="me">{email}</a>.</p>
+            <p class="fine-print"><Icon name="mail" /> Or email me at <a href={mailto} rel="me">{email}</a>.</p>
         </div>
-        <aside class="hero-aside" aria-labelledby="offer-title">
-            <div class="offer-card">
-                <div class="offer-card__head">
-                    <h2 class="offer-card__title" id="offer-title">The website package</h2>
-                    <span class="tag">Flat price</span>
-                </div>
-                <dl class="offer-card__prices">
-                    <div><dt>Design &amp; build</dt><dd><span class="price">{usd(pricing.build)}</span> <span class="price-unit">one time</span></dd></div>
-                    <div><dt>Hosting &amp; domain</dt><dd><span class="price">{usd(pricing.hosting)}</span> <span class="price-unit">a month</span></dd></div>
-                    <div><dt>Domain name</dt><dd><span class="price price--word">Included</span><span class="price-unit">*</span></dd></div>
-                </dl>
-                <div class="offer-card__body">
-                    <ul class="check-list">
-                        <li>Designed and built for you, start to finish</li>
-                        <li>Your feedback and tweaks until it’s exactly how you want it</li>
-                        <li>Hosted on my own server, with HTTPS</li>
-                    </ul>
-                    <a href="/services#website" class="button button-primary button-block">See what’s included</a>
-                    <p class="offer-card__note">* The domain name must be available and cost {usd(pricing.domainLimit)} or less.</p>
-                </div>
-            </div>
-        </aside>
+        <StackDiagram />
     </div>
 </section>
 <section class="signal-bar" aria-label="At a glance">
     <div class="section-inner">
         <dl class="signal-grid">
-            <div class="signal-card"><dt>Online now</dt><dd>Eight public websites</dd></div>
-            <div class="signal-card"><dt>Portfolio</dt><dd>{allProjects.length} public projects</dd></div>
-            <div class="signal-card"><dt>Experience</dt><dd>Eleven years in IT</dd></div>
-            <div class="signal-card"><dt>Hosting</dt><dd>A server I run myself</dd></div>
+            <div class="signal-card"><dt><Icon name="globe" />Online now</dt><dd>Eight public websites</dd></div>
+            <div class="signal-card"><dt><Icon name="layers" />Portfolio</dt><dd>{allProjects.length} public projects</dd></div>
+            <div class="signal-card"><dt><Icon name="briefcase" />Experience</dt><dd>Eleven years in IT</dd></div>
+            <div class="signal-card"><dt><Icon name="server" />Hosting</dt><dd>A server I run myself</dd></div>
         </dl>
     </div>
 </section>
 <section class="page-section" aria-labelledby="services-title">
     <div class="section-inner">
-        <div class="section-heading">
-            <p class="eyebrow">What I do</p>
-            <h2 id="services-title">Three ways I can help.</h2>
+        <div class="section-heading section-heading--split">
+            <div>
+                <p class="eyebrow">What I do</p>
+                <h2 id="services-title">Three ways I can help.</h2>
+            </div>
             <p>A flat price for a website, and an estimate for everything else. One person does the work, and you talk to that person.</p>
         </div>
         <div class="service-grid">
@@ -88,6 +69,26 @@
                 <a href="/services#hosting" class="section-link">Hosting &amp; IT work</a>
             </article>
         </div>
+        <aside class="package-row" aria-labelledby="offer-title">
+            <div>
+                <p class="eyebrow">Flat price</p>
+                <h2 id="offer-title">The website package</h2>
+                <ul class="check-list">
+                    <li>Designed and built for you, start to finish</li>
+                    <li>Your feedback and tweaks until it’s exactly how you want it</li>
+                    <li>Hosted on my own server, with HTTPS</li>
+                </ul>
+                <a href="/services#website" class="section-link">See what’s included</a>
+            </div>
+            <div>
+                <dl class="offer-card__prices">
+                    <div><dt>Design &amp; build</dt><dd><span class="price">{usd(pricing.build)}</span> <span class="price-unit">one time</span></dd></div>
+                    <div><dt>Hosting &amp; domain</dt><dd><span class="price">{usd(pricing.hosting)}</span> <span class="price-unit">a month</span></dd></div>
+                    <div><dt>Domain name</dt><dd><span class="price price--word">Included</span><span class="price-unit">*</span></dd></div>
+                </dl>
+                <p class="offer-card__note">* The domain name must be available and cost {usd(pricing.domainLimit)} or less.</p>
+            </div>
+        </aside>
     </div>
 </section>
 <section class="page-section page-section--quiet" aria-labelledby="process-title">
@@ -126,6 +127,7 @@
             <h2 id="profile-title">One person, from the design to the server.</h2>
             <p class="split-grid__text">I’m an IT director and full-stack developer with eleven years in IT support, medical imaging systems, VoIP, and web development. I build with SvelteKit, TypeScript, Rust, and PostgreSQL, and reach for Python and Swift when a project calls for them.</p>
             <p class="split-grid__text">On Ubuntu infrastructure I operate myself, I run eight public websites, one development preview, a live poker table server, an encrypted voice relay, company-wide RustDesk support, and encrypted backups — while building OwnRMM in Rust alongside two native iPhone and iPad apps live on the Apple App Store.</p>
+            <p class="split-grid__text">I also take on custom work of any kind: web applications, automation, bots, apps, servers, and IT. Tell me what you need and I’ll send you an estimate.</p>
             <ul class="stack-row" aria-label="Primary stack">
                 <li class="stack-chip stack-chip--strong">Rust</li>
                 <li class="stack-chip stack-chip--strong">SvelteKit</li>
@@ -144,7 +146,7 @@
             </div>
         </div>
         <aside class="hero-aside" aria-label="From the blog">
-<LatestCard {latest} {postCount} />
+            <LatestCard {latest} {postCount} />
             <p class="fine-print">Code lives on <a href="https://github.com/dunamismax" rel="noopener noreferrer me" target="_blank">GitHub</a> and mirrors to <a href="https://codeberg.org/dunamismax" rel="noopener noreferrer me" target="_blank">Codeberg</a>.</p>
         </aside>
     </div>

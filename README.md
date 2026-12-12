@@ -43,7 +43,7 @@ Drizzle ORM · Node (adapter-node) · Caddy**
 | --- | --- |
 | Framework | SvelteKit 3.4.0 and Svelte 5.58.1 on Vite 8.3.8, configured in `vite.config.ts`; `csr = false`, so pages ship no JavaScript |
 | Language | TypeScript 6.0.3, strict, with `noUncheckedIndexedAccess` and `exactOptionalPropertyTypes` |
-| Styling | The hand-written stylesheet (`src/styles/site.css`, redesigned November 30, 2026: system fonts, one gold accent, light and dark), compiled by Tailwind CSS 4.3.5 without preflight and served at `/css/site.css` |
+| Styling | The hand-written stylesheet (`src/styles/site.css`, system fonts, navy and warm paper palettes, gold accents and inline SVG diagrams), compiled by Tailwind CSS 4.3.5 without preflight and served at `/css/site.css` |
 | Data | PostgreSQL 18 through Drizzle ORM 0.45.4 (node-postgres); reviewed SQL migrations in `drizzle/` |
 | Server | `@sveltejs/adapter-node` 6.0.5 behind `bin/server.ts`, which enforces methods, headers and the public path list |
 | Hosting | systemd on the owner's Ubuntu server, loopback port 4311, behind Caddy with automatic HTTPS |
@@ -144,7 +144,7 @@ credentials or post data. See [docs/content.md](docs/content.md),
 | Path | Purpose |
 | --- | --- |
 | `src/routes/` | Pages, loads and endpoints; static pages set `prerender = true` |
-| `src/routes/+layout.svelte`, `src/lib/components/` | Metadata, navigation, footer, the shared project card, call to action and icons (imported as `#lib/*`) |
+| `src/routes/+layout.svelte`, `src/lib/components/` | Metadata, navigation, footer, the shared project card, call to action, stacked mark, diagrams and icons (imported as `#lib/*`) |
 | `src/lib/projects.ts` | Typed portfolio inventory: groups, order, anchors and featured projects |
 | `src/lib/services.ts`, `src/lib/resume.ts` | The offer's prices and contact address; the work history on About |
 | `src/lib/` | Post reads, publishing, validation, safe text, RSS and the shared HTTP boundary constants |

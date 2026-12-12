@@ -1,6 +1,8 @@
 <script lang="ts">
     import type { Snippet } from 'svelte';
     import { page } from '$app/state';
+    import Brand from '#lib/components/Brand.svelte';
+    import Icon from '#lib/components/Icon.svelte';
     import NavLink from '#lib/components/NavLink.svelte';
     import { mailto, pricing, usd } from '#lib/services.ts';
     import type { LayoutProps } from './$types';
@@ -47,13 +49,12 @@
 <header class="site-header">
     <nav class="primary-nav" aria-label="Primary navigation">
         <a href="/" class="brand-link" aria-label="dunamismax home">
-            <span class="brand-mark" aria-hidden="true">DM</span>
-            <span>dunamismax</span>
+            <Brand />
         </a>
         <div class="desktop-nav">
             {#each links as [href, label] (href)}<NavLink {href} {label} {section} />{/each}
         </div>
-        <a href="/contact" class="button button-primary button-small nav-cta">Start a project</a>
+        <a href="/contact" class="button button-primary button-small nav-cta">Start a project <Icon name="diagonal" /></a>
     </nav>
     <nav class="mobile-nav" aria-label="Section navigation">
         {#each links as [href, label] (href)}<NavLink {href} {label} {section} />{/each}
@@ -66,8 +67,7 @@
     <div class="footer-inner">
         <div>
             <a href="/" class="footer-brand-link">
-                <span class="brand-mark brand-mark--footer" aria-hidden="true">DM</span>
-                <span>dunamismax</span>
+                <Brand />
             </a>
             <p class="footer-copy">Stephen Sawyer · Web design, development, and hosting. Websites for {usd(pricing.build)} to build and {usd(pricing.hosting)} a month for hosting and a domain, custom software and IT work by estimate, all on Ubuntu infrastructure I operate myself.</p>
         </div>

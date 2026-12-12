@@ -1,7 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
-  <rect width="512" height="512" rx="96" fill="#f0b254"/>
-  <rect x="16" y="16" width="480" height="480" rx="84" fill="none" stroke="#b5791a" stroke-width="4"/>
-  <text x="50%" y="55%" text-anchor="middle" dominant-baseline="middle"
-        font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
-        font-size="200" font-weight="700" fill="#1a1205">DM</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="512" height="512">
+  <rect width="64" height="64" rx="12" fill="#0b111a"/>
+  <g transform="translate(8 8)">
+    <path fill="#ffca66" d="M24 1 47 13 24 25 1 13Z"/>
+    <path fill="#ffb638" d="M1 18 24 30 47 18V26L24 38 1 26Z"/>
+    <path fill="#e69120" d="M1 31 24 43 47 31V36L24 48 1 36Z"/>
+  </g>
 </svg>

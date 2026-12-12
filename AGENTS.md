@@ -253,11 +253,13 @@ directly; this database-backed blog keeps Node server rendering.
   scripts, inline styles or event handlers; the CSP forbids them.
 - Prerender genuinely static pages (About, Contact, Projects, Services). Home,
   Blog, posts and RSS query PostgreSQL on each request.
-- The stylesheet is `src/styles/site.css` (the owner's November 30, 2026
-  redesign: tokens on `:root`, one gold accent, system fonts), compiled by
+- The stylesheet is `src/styles/site.css` (tokens on `:root`, one gold accent, system fonts), compiled by
   Tailwind CSS 4 through `src/app.css` with no preflight and served at
   `/css/site.css`. Build new presentation from its tokens and classes, or
   Tailwind utilities in `.svelte` markup; no font files, images or scripts.
+  Keep the three paths in `Brand.svelte` and `static/icon.svg` in sync. The
+  decorative SVG diagrams use local fragment IDs. Render each once per page
+  so those IDs stay unique.
 - Theme follows `prefers-color-scheme`. Preserve skip links, `aria-current`
   and the CSP.
 

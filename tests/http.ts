@@ -7,6 +7,13 @@ function check(value: unknown, message: string) {assert.ok(value,message);checks
 const pageText: Record<string,string>={'/':'eight public websites, one development preview','/services':'A finished website for $250. Hosting and domain for $10 a month.','/about':'SvelteKit and TypeScript web development','/projects':'Self-hosted software, apps, websites, and open-source courses.','/contact':'dunamismax@tutamail.com'};
 for(const [path,text] of Object.entries(pageText)) {
  const res=await fetch(base+path);const html=await res.text();check(res.status===200,path+' status');check(html.includes(text),path+' copy');check((html.match(/<h1[ >]/g)??[]).length===1,path+' heading');check(html.includes('id="main-content"')&&html.includes('href="#main-content"'),path+' landmarks');check(!/<script| on[a-z]+=|javascript:|style=/i.test(html),path+' no scripts or inline styles');check(html.includes('rel="canonical" href="https://dunamismax.com'+path+'"'),path+' canonical');check(html.includes('property="og:title"')&&html.includes('name="twitter:card"'),path+' metadata');check(html.includes('/feed.xml')&&html.includes('/manifest.webmanifest'),path+' feed and manifest');check(html.includes('<p>© Stephen Sawyer.</p>'),path+' footer has no year to drift');check(!/game servers|Go and Python|Alembic/.test(html),path+' no stale project claims');
+ // The artwork is decorative, inline and self-contained on each rendered page.
+ check((html.match(/class="brand-mark"/g) ?? []).length === 2, path+' header and footer marks');
+ check(html.includes(path === '/' ? 'class="stack-diagram"' : 'class="page-plate"'), path+' illustration');
+ check(!/<svg\b(?![^>]*aria-hidden="true")|<image\b|<img\b/i.test(html), path+' decorative SVG only');
+ const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map(match => match[1]);
+ check(new Set(ids).size === ids.length, path+' unique element IDs');
+ for (const [,id] of html.matchAll(/(?:href="#|url\(#)([\w-]+)/g)) check(ids.includes(id),path+' fragment '+id);
  // The offer (BUILD D-10) is quoted the same way wherever a price appears.
  if(path==='/'||path==='/services') {check(html.includes('$250')&&html.includes('$10 a month')&&html.includes('$15 or less'),path+' offer');check(!/\$\{|\$undefined|\$NaN/.test(html),path+' prices rendered');}
  if(path==='/about') {check((html.match(/class="timeline-item"/g)??[]).length===5,'work history roles');check(html.includes('href="/resume.pdf"')&&html.includes('download="Stephen_Sawyer_Resume.pdf"'),'résumé download link');}
@@ -25,6 +32,10 @@ for(const path of ['/blog','/feed.xml','/blog/synthetic-public-0']) {const res=a
 const home=await (await fetch(base+'/')).text();if(outage) check(home.includes('Build logs and server notes.')&&!home.includes('No posts yet.'),'honest home outage');
 for(const [path,type] of [['/healthz','application/json'],['/feed.xml','application/xml'],['/robots.txt','text/plain'],['/manifest.webmanifest','application/manifest+json'],['/css/site.css','text/css'],['/icon.svg','image/svg+xml'],['/resume.pdf','application/pdf']]) {
  const res=await fetch(base+path);if(path==='/feed.xml'&&outage)continue;check(res.headers.get('content-type')?.includes(type!),path+' content type');
+}
+{
+ const icon = await (await fetch(base+'/icon.svg')).text();
+ check(icon.includes('<path') && !/<(?:text|script|image)\b|href=| on[a-z]+=/i.test(icon), 'self-contained vector mark');
 }
 // The résumé is a real PDF of a sane size, not an error page saved under its name.
 {const res=await fetch(base+'/resume.pdf');const bytes=Buffer.from(await res.arrayBuffer());check(res.status===200&&bytes.subarray(0,5).toString('latin1')==='%PDF-'&&bytes.length>20000&&bytes.length<1000000,'résumé PDF');}

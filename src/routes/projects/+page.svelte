@@ -1,4 +1,5 @@
 <script lang="ts">
+    import PagePlate from '#lib/components/PagePlate.svelte';
     import ProjectCard from '#lib/components/ProjectCard.svelte';
     import CallToAction from '#lib/components/CallToAction.svelte';
     import { projectGroups, allProjects } from '#lib/projects.js';
@@ -6,7 +7,8 @@
 
 <section class="page-hero" aria-labelledby="projects-title">
     <div class="hero-background" aria-hidden="true"></div>
-    <div class="section-inner">
+    <div class="section-inner page-intro">
+        <PagePlate symbol="layers" />
         <p class="eyebrow">Work &amp; live demos</p>
         <h1 id="projects-title">Self-hosted software, apps, websites, and open-source courses.</h1>
         <p class="lede">A self-hosted RMM written from scratch in Rust, a live poker site and iPhone app, a Bible reading app, and free Rust and C courses alongside open-source tools. Every project here has public source on GitHub, and most of it is live so you can open it and see the work for yourself. I own each project from the first commit through deployment and backups.</p>

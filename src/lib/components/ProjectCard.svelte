@@ -1,11 +1,24 @@
 <script lang="ts">
+    import Icon, { type paths } from './Icon.svelte';
     import type { Project } from '../projects.js';
     let { project }: { project: Project } = $props();
+    const symbols: Record<string, keyof typeof paths> = {
+        ownrmm: 'server',
+        'rivermind-poker': 'cards',
+        'day-by-word': 'book',
+        'personal-website': 'layers',
+        'rust-from-the-ground-up': 'terminal',
+        'c-from-the-ground-up': 'code',
+        'mtg-card-bot': 'cards',
+        'go-web-server': 'window',
+    };
+    const symbol = $derived(symbols[project.id] ?? 'code');
 </script>
 
 <li>
     <article class={project.highlight ? 'project-card project-card--featured' : 'project-card'} id={project.id}>
         <div class="project-card__head">
+            <Icon name={symbol} />
             <h3 class="project-card__name">{project.name}</h3>
             <span class={'project-status project-status--' + project.tone}>{project.status}</span>
         </div>

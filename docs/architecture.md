@@ -18,11 +18,14 @@ Svelte components live in `src/lib/components/` and are imported via the
 
 Styling is the hand-written stylesheet (`src/styles/site.css`)
 compiled by Tailwind CSS 4 (`src/app.css`, `@tailwindcss/vite`) into the
-components layer. The owner had it redesigned on November 30, 2026 (BUILD
-Phase 3): design tokens on `:root` for a charcoal dark scheme and a warm paper
-light scheme that follow `prefers-color-scheme`, one gold accent, system fonts
-only, icons as inline SVG paths, and the Services questions as native
-`<details>`, so the look needs no script, font file or image. Preflight is
+components layer. The navy and warm paper palettes follow
+`prefers-color-scheme`. Both use system fonts and gold accents. The three
+layers of the mark in `Brand.svelte` and `static/icon.svg` correspond to the
+browser, code and server in the Home illustration (`StackDiagram.svelte`).
+Other page introductions use `PagePlate.svelte` with a path from
+`Icon.svelte` on wider screens. All drawings in the page are decorative
+inline SVG, without extra requests. Services uses native `<details>`.
+Preflight is
 omitted, so the sheet sets its own base rules, and
 utilities are generated only from classes used in `.svelte` markup. The
 compiled CSS is a prerendered endpoint at the stable `/css/site.css` URL,

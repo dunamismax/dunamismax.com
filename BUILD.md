@@ -8,12 +8,12 @@ this file records what is done.
 
 | | |
 | --- | --- |
-| **Current work** | OwnRMM highlight, Rust From The Ground Up, public-repos-only portfolio, and $250 website pricing live since 2026-12-11 at `132021d` (M.8): eight public GitHub projects in four groups (OwnRMM first with `highlight: true` in `group-systems`, Rust From The Ground Up added, zero private or retired projects), six featured cards on Home, custom websites raised from $100 to $250 with $10/month for hosting and domain name (D-10), refreshed RiverMind Poker copy and eight-site host count, and rebuilt `/resume.pdf` ([record](#ownrmm-highlight-rust-from-the-ground-up-and-250-pricing-release-december-11-2026)). Left in Phase 3: the copy questions in 3.4 (owner). Left in [Phase 2](#phase-2--review-follow-up-opened-november-30-2026): 2.13 and 2.14 (owner gate), 2.15 (owner), 2.16 and 2.17 (blocked on Q-3 and Q-4). |
-| **Next step** | Ask the owner the copy questions in 3.4, and about link-preview metadata (2.13 `article:published_time`, 2.14 a preview image whose design they approve). Otherwise nothing is planned for an agent; the largest visible gap is the first posts (2.15, owner). |
-| **In progress** | Nothing claimed. |
+| **Current work** | M.9 · Visual redesign of the site (stacked mark, favicon, Home stack diagram, page illustrations, icons, navy and warm paper palettes) and the restyled résumé, committed for release with the owner's authorization on 2026-12-11. Left in Phase 3: the copy questions in 3.4 (owner). Left in [Phase 2](#phase-2--review-follow-up-opened-november-30-2026): 2.13 and 2.14 (owner gate), 2.15 (owner), 2.16 and 2.17 (blocked on Q-3 and Q-4). |
+| **Next step** | Release M.9 to `ubuntu-vm` and write its release record. Then ask the owner the copy questions in 3.4 and about link-preview metadata (2.13, 2.14). |
+| **In progress** | M.9 release (owner-authorized, 2026-12-11). |
 | **Open items** | Waiting on the owner: the copy questions in 3.4; link-preview metadata (2.13, 2.14); the first posts (2.15); whether anything should expire the pre-migration dumps (2.6, nothing does today); Q-3 and Q-4. Unrelated host note: `ubuntu-vm-backup.service` currently exits 1 on coverage gaps for two sibling sites (`0xvane.dev` and `rustfromthegroundup.com`) after committing and verifying its snapshot (`82de3f0`). |
 | **Live site** | https://dunamismax.com. `/srv/www/dunamismax.com/current` → `132021d`, `dunamismax` active on `/opt/node-26/bin/node`. Last recorded release: `9cfa005` → `132021d`, December 11, 2026 at 20:32 UTC (candidate, loopback and public HTTPS each passed 245 HTTP checks; `www` 301 redirect verified; pre-migration dump `/var/backups/dunamismax.com/pre-migrate-132021d88cd899335a1f4356ef323f0c033ad254.dump`). |
-| **`main`** | `132021d` (live) plus its release record, pushed to GitHub and Codeberg. |
+| **`main`** | The M.9 redesign commit on top of `304b29e`, pushed to GitHub and Codeberg. |
 | **Last updated** | 2026-12-11 |
 
 ## How to use this file
@@ -180,6 +180,10 @@ Use the default until the owner decides otherwise.
 - [x] **M.8 · Highlight OwnRMM, add Rust From The Ground Up, audit public-only portfolio, and raise website pricing to $250.** Owner request, 2026-12-11.
   - Done when: `src/lib/projects.ts` lists all eight showcaseable public GitHub repos (and zero private or retired repos), with OwnRMM first and highlighted (`highlight: true`), Rust From The Ground Up added, and single-project flagship groups spanning full width cleanly; `src/lib/services.ts` sets `build: 250`, `hosting: 10`, `domainLimit: 15` (D-10 updated); Home, Services, Work, About, Blog, Contact and `resume/resume.html` → `static/resume.pdf` reflect the verified counts, public repos and pricing with no stale solver wording; `docs/portfolio.md`, `docs/content.md`, `README.md`, `tests/unit.test.ts` and `tests/http.ts` are updated; `make verify` and the 4-width × 2-scheme browser review pass; deployed to `ubuntu-vm` with a release record below.
   - Evidence: `132021d`; `make verify` (check 0/0, db:check, 13 unit tests, production build, rehearsal 254 / 246 / 254 HTTP, shell checks, `git diff --check`) and headless Chrome review across 48 views (6 pages × 4 widths × 2 schemes, 0 overflow, 0 `<script>`, 1 `<h1>` each); released `9cfa005` → `132021d` on December 11, 2026 at 20:32 UTC ([record](#ownrmm-highlight-rust-from-the-ground-up-and-250-pricing-release-december-11-2026)).
+
+- [x] **M.9 · Refresh the visual identity and page layouts.** Owner request, 2026-12-11.
+  - Done when: the shared mark, favicon, Home diagram, inner pages, project cards and two-page résumé share a visual system, with unchanged copy, links, prices and project claims. Pass the presentation and code gates.
+  - Evidence: `make verify` on macOS: check (0 errors, 0 warnings), db:check, 13 unit tests, production build, PostgreSQL 18 rehearsal 341 / 333 / 341 HTTP checks (populated, outage, recovered; the suite now also pins the two marks, the page illustration, decorative-only SVG, unique IDs and resolvable fragments on every page, and the self-contained `/icon.svg`), shell checks, `git diff --check`. Browser review of the built server at 320, 375, 768 and 1440 px in light and dark across Home, Services, Work, About, Blog, Contact and 404: no horizontal overflow, one `<h1>`, no `<script>`. `/resume.pdf` rebuilt with `bash resume/build.sh` (2 pages, tagged, fonts embedded, extracted text identical to `304b29e`). Release record below once deployed.
 
 ### Phase 2 · Review follow-up (opened November 30, 2026)
 
@@ -738,6 +742,14 @@ release record below.
 Newest first; keep eight. Date, step IDs, what changed, checks actually run,
 next action.
 
+**2026-12-11 · M.9 finished and committed.** Owner asked to finish the
+redesign left uncommitted, commit, push and redeploy. Reviewed the diff (stacked
+mark and favicon, Home stack diagram, page plates, single-path icons, restyled
+sheet and résumé, new HTTP pins); nothing was left unfinished. Rebuilt
+`/resume.pdf` through `resume/build.sh`. `make verify` passed (rehearsal
+341 / 333 / 341) and the 4-width × 2-scheme browser review passed. Next action:
+the release and its record.
+
 **2026-12-11 · M.8 built and released: `9cfa005` → `132021d`.** Owner asked for
 a full review of the site and live projects, to showcase only public GitHub
 repositories, to highlight OwnRMM as a primary project alongside his other newer
@@ -863,21 +875,6 @@ comparisons against the baseline build on a populated disposable database,
 plus a look in the browser pane. Committed and pushed with the owner's approval; not released. Not done: 2.2 and
 2.3 wording (proposed to the owner), the release. Next action: apply the
 approved 2.2 and 2.3 wording, then release (2.18).
-
-**2026-11-30 · Phase 2 opened from a code review (plan only).** The owner
-asked for the findings of a review of `97a2f85` to be double-checked and
-written here as steps. Every finding was confirmed against the code; the
-active nav label's 4.2 px offset was measured and the "© 2026" footer read on
-the live site, and a read-only look at the host found three pre-migration dumps
-and nothing visibly expiring them. Two things the review missed are in the
-steps: `brand-word` and `footer-brand-block` also have no rule (2.12), and Go
-is in About's language list (2.2). One finding was not adopted:
-`StateDirectory=` matches the host contract's unit template and stays. Q-3
-and Q-4 are new. Checks run: `pnpm run check`, `pnpm run db:check`, 10 unit
-tests, `git diff --check`. Not run: build, rehearsal, shell checks, audit (no
-code changed). BUILD.md only, committed and pushed with the owner's
-approval; not a release. Next action: 2.1, then
-2.4–2.12; ask the owner for the 2.2 wording.
 
 ## Release history
 

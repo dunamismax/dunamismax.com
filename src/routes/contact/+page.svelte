@@ -1,10 +1,12 @@
 <script lang="ts">
+    import PagePlate from '#lib/components/PagePlate.svelte';
     import { email, mailto, pricing, projectMailto, usd } from '#lib/services.ts';
 </script>
 
 <section class="page-hero" aria-labelledby="contact-title">
     <div class="hero-background" aria-hidden="true"></div>
-    <div class="section-inner">
+    <div class="section-inner page-intro">
+        <PagePlate symbol="mail" />
         <p class="eyebrow">Contact</p>
         <h1 id="contact-title">Tell me what you need.</h1>
         <p class="lede">Email is the best place to start. I’ll reply with the price for a website, or an estimate for anything else.</p>
