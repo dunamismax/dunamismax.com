@@ -191,10 +191,10 @@ Use the default until the owner decides otherwise.
   - Evidence (local): `make verify` on macOS: check, db:check, unit tests, production build, PostgreSQL 18 rehearsal 344 / 336 / 344 HTTP checks (populated, outage, recovered), shell checks, `git diff --check`. Built server reviewed at 320, 375, 768 and 1440 px in light and dark on Home, Work and About: no horizontal overflow, no `<script>`, nine cards. `/resume.pdf` rebuilt with `bash resume/build.sh` (2 pages, tagged).
   - Released `62403dd` → `d2de091` on December 16, 2026 at 00:39 UTC ([record](#apologetics-portfolio-release-december-16-2026-utc)).
 
-- [ ] **M.11 · Highlight vincentsawyer.org in the portfolio.** Owner request, 2026-12-15 (D-12).
+- [x] **M.11 · Highlight vincentsawyer.org in the portfolio.** Owner request, 2026-12-15 (D-12).
   - Done when: `src/lib/projects.ts` lists vincentsawyer.org (anchor `#vincent-sawyer`, website and App Store links, no source link) in `group-apps` and in Home's featured six, with evidence in `docs/portfolio.md`; About, the Work and Home copy and the résumé (PDF rebuilt) mention it, and nothing claims that every project has public source; `tests/http.ts` pins ten cards, the new links, the featured card and the absence of a source link; `make verify` and the browser review pass; deployed with a release record below.
   - Evidence (local): `make verify` on macOS: check, db:check, unit tests, production build, PostgreSQL 18 rehearsal 347 / 339 / 347 HTTP checks (populated, outage, recovered), shell checks, `git diff --check`. Built server reviewed at 320, 375, 768 and 1440 px in light and dark on Home, Work and About: no horizontal overflow, no `<script>`, ten cards, the vincentsawyer.org card linking only to the website and App Store, featured on Home. `/resume.pdf` rebuilt with `bash resume/build.sh` (2 pages, tagged).
-  - Remaining: release and its record.
+  - Evidence (release): released `d2de091` → `85e6046` on December 16, 2026 at 00:50 UTC ([record](#vincentsawyerorg-highlight-release-december-16-2026-utc)).
 
 ### Phase 2 · Review follow-up (opened November 30, 2026)
 
@@ -900,6 +900,52 @@ release waited for it and did not touch it. Next action: ask the owner about
 
 Dated records, newest first. They are evidence as written at the time and are
 not rewritten; later sections supersede earlier directions where they say so.
+
+## vincentsawyer.org highlight release (December 16, 2026 UTC)
+
+Owner-authorized in the conversation ("get this project … added to my profile
+readme and to my dunamismax.com website … and then commit and push and deploy").
+Step M.11 (`85e6046`, D-12): the vincentsawyer.org card in Apps & websites and
+on Home, the About mention, the Work and Home wording, the meta description and
+the résumé line (PDF rebuilt). Prices and other project claims unchanged.
+
+- **Source:** `85e60463fc6664c9e41a0d7468db7e2ec6052f5f`, pushed with `git push origin main`; GitHub and Codeberg
+  tips both verified via `git ls-remote` at `85e60463fc6664c9e41a0d7468db7e2ec6052f5f`.
+- **Previous release:** the host was serving `d2de091` (M.10, released by
+  another session at 00:39 UTC; its record is that session's).
+- **Build:** `deploy/build.sh` on `ubuntu-vm` as `sawyer`, exit 0: check,
+  `db:check`, unit tests, production build, PostgreSQL 18 rehearsal
+  347 / 339 / 347 HTTP checks (populated, outage, recovered), shell checks;
+  printed `Built 85e60463fc6664c9e41a0d7468db7e2ec6052f5f`.
+- **Pre-release backup and restore verification (D-9):** ran
+  `dunamismax-backup.service` fresh at 00:48 UTC (result success, archive
+  `/var/backups/dunamismax/pg-dunamismax-20261216T004834Z.tar.gz`), plus
+  `ubuntu-vm-backup/bin/restore check` (exit 0; off-site snapshot `0304f3ce`,
+  35 files matched the manifest) and `bin/restore postgres-verify` (exit 0;
+  PASS: 11 databases, isolated Unix socket, no TCP listener).
+- **Deploy:** `with-deploy-lock bash .../src/deploy/deploy.sh 85e60463fc6664c9e41a0d7468db7e2ec6052f5f` as `root`,
+  exit 0. Staged `/srv/www/dunamismax.com/releases/85e60463fc6664c9e41a0d7468db7e2ec6052f5f`; pre-migration dump
+  `/var/backups/dunamismax.com/pre-migrate-85e60463fc6664c9e41a0d7468db7e2ec6052f5f.dump` (21,568 bytes); schema
+  step
+  `{"operation":"schema","adopted":false,"migrations":1,"available":1,"rows":0,"sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}`;
+  "Production roles verified: public-view-only web; independent bounded
+  publisher; private migration journal."
+- **Candidate, production and public:** 338 HTTP checks (empty) passed three
+  times: on the candidate, on `127.0.0.1:4311` and against
+  https://dunamismax.com. `web-live`:
+  `dunamismax.service /opt/node-v26.13.1-linux-x64/bin/node /srv/www/dunamismax.com/releases/85e60463fc6664c9e41a0d7468db7e2ec6052f5f 85e60463fc6664c9e41a0d7468db7e2ec6052f5f current`.
+  Journal: `web-deploy: dunamismax.com 85e60463fc6664c9e41a0d7468db7e2ec6052f5f live` at 00:50:20 UTC.
+- **Independent checks after the deploy:** `current` → `85e6046…`;
+  `dunamismax`, `caddy` and `postgresql@18-main` active; nothing left
+  listening in 4400–4499. From outside the server: `/healthz` reports `85e60463fc6664c9e41a0d7468db7e2ec6052f5f`
+  with `database: ok`; `/`, `/projects`, `/about` and `/resume.pdf` answer
+  200; `/projects` and Home serve `id="vincent-sawyer"` with the App Store
+  link and no link to the private source; `/resume.pdf` SHA-256
+  (`721abb5257bcf2cf3fa438031119a32e64614511f78450fbb3db463f85f03d47`) matches
+  the committed file; `www.dunamismax.com/projects` answers 301 to
+  `https://dunamismax.com/projects`.
+- **Post-release site backup:** `dunamismax-backup.service` succeeded at
+  00:55 UTC (`/var/backups/dunamismax/pg-dunamismax-20261216T005528Z.tar.gz`).
 
 ## Apologetics portfolio release (December 16, 2026 UTC)
 
