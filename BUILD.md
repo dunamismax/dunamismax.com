@@ -8,13 +8,13 @@ this file records what is done.
 
 | | |
 | --- | --- |
-| **Current work** | M.9 · Visual redesign of the site (stacked mark, favicon, Home stack diagram, page illustrations, icons, navy and warm paper palettes) and the restyled résumé, live since 2026-12-12 00:35 UTC at `62403dd` ([record](#visual-redesign-release-december-12-2026-utc)). Left in Phase 3: the copy questions in 3.4 (owner). Left in [Phase 2](#phase-2--review-follow-up-opened-november-30-2026): 2.13 and 2.14 (owner gate), 2.15 (owner), 2.16 and 2.17 (blocked on Q-3 and Q-4). |
+| **Current work** | M.10 · Apologetics (apologetics.page) added to the portfolio, live since 2026-12-16 00:39 UTC at `d2de091` ([record](#apologetics-portfolio-release-december-16-2026-utc)). Left in Phase 3: the copy questions in 3.4 (owner). Left in [Phase 2](#phase-2--review-follow-up-opened-november-30-2026): 2.13 and 2.14 (owner gate), 2.15 (owner), 2.16 and 2.17 (blocked on Q-3 and Q-4). |
 | **Next step** | Ask the owner the copy questions in 3.4, and about link-preview metadata (2.13 `article:published_time`, 2.14 a preview image whose design they approve). Otherwise nothing is planned for an agent; the largest visible gap is the first posts (2.15, owner). |
 | **In progress** | Nothing claimed. |
 | **Open items** | Waiting on the owner: the copy questions in 3.4; link-preview metadata (2.13, 2.14); the first posts (2.15); whether anything should expire the pre-migration dumps (2.6, nothing does today); Q-3 and Q-4. Unrelated host note: `ubuntu-vm-backup.service` currently exits 1 on coverage gaps for two sibling sites (`0xvane.dev` and `rustfromthegroundup.com`) after committing and verifying its snapshot (`82de3f0`). |
-| **Live site** | https://dunamismax.com. `/srv/www/dunamismax.com/current` → `62403dd`, `dunamismax` active on `/opt/node-26/bin/node`. Last recorded release: `132021d` → `62403dd`, December 12, 2026 at 00:35 UTC (candidate, loopback and public HTTPS each passed 332 HTTP checks; `www` 301 redirect verified; pre-migration dump `/var/backups/dunamismax.com/pre-migrate-62403dd2af378664cf4c08831800d7bf27af1aa0.dump`). |
-| **`main`** | `62403dd` (live) plus its release record, pushed to GitHub and Codeberg. |
-| **Last updated** | 2026-12-12 |
+| **Live site** | https://dunamismax.com. `/srv/www/dunamismax.com/current` → `d2de091`, `dunamismax` active on `/opt/node-26/bin/node`. Last recorded release: `62403dd` → `d2de091`, December 16, 2026 at 00:39 UTC (candidate, loopback and public HTTPS each passed 335 HTTP checks; `www` 301 redirect verified; pre-migration dump `/var/backups/dunamismax.com/pre-migrate-d2de091451dc14454c543be7a61401422fb3f28c.dump`). |
+| **`main`** | `d2de091` (live) plus its release record, pushed to GitHub and Codeberg. |
+| **Last updated** | 2026-12-16 |
 
 ## How to use this file
 
@@ -185,10 +185,10 @@ Use the default until the owner decides otherwise.
   - Done when: the shared mark, favicon, Home diagram, inner pages, project cards and two-page résumé share a visual system, with unchanged copy, links, prices and project claims. Pass the presentation and code gates.
   - Evidence: `make verify` on macOS: check (0 errors, 0 warnings), db:check, 13 unit tests, production build, PostgreSQL 18 rehearsal 341 / 333 / 341 HTTP checks (populated, outage, recovered; the suite now also pins the two marks, the page illustration, decorative-only SVG, unique IDs and resolvable fragments on every page, and the self-contained `/icon.svg`), shell checks, `git diff --check`. Browser review of the built server at 320, 375, 768 and 1440 px in light and dark across Home, Services, Work, About, Blog, Contact and 404: no horizontal overflow, one `<h1>`, no `<script>`. `/resume.pdf` rebuilt with `bash resume/build.sh` (2 pages, tagged, fonts embedded, extracted text identical to `304b29e`). Released `132021d` → `62403dd` on December 12, 2026 at 00:35 UTC ([record](#visual-redesign-release-december-12-2026-utc)).
 
-- [ ] **M.10 · Add Apologetics (apologetics.page) to the portfolio.** Owner request, 2026-12-15.
+- [x] **M.10 · Add Apologetics (apologetics.page) to the portfolio.** Owner request, 2026-12-15.
   - Done when: `src/lib/projects.ts` lists Apologetics in `group-apps` with evidence in `docs/portfolio.md`; Home, About and `resume/resume.html` → `static/resume.pdf` state the verified host count (nine public websites, one preview); `tests/http.ts` pins nine cards and the new links; `make verify` and the browser review pass; deployed with a release record below.
   - Evidence (local): `make verify` on macOS: check, db:check, unit tests, production build, PostgreSQL 18 rehearsal 344 / 336 / 344 HTTP checks (populated, outage, recovered), shell checks, `git diff --check`. Built server reviewed at 320, 375, 768 and 1440 px in light and dark on Home, Work and About: no horizontal overflow, no `<script>`, nine cards. `/resume.pdf` rebuilt with `bash resume/build.sh` (2 pages, tagged).
-  - Remaining: release and its record.
+  - Released `62403dd` → `d2de091` on December 16, 2026 at 00:39 UTC ([record](#apologetics-portfolio-release-december-16-2026-utc)).
 
 ### Phase 2 · Review follow-up (opened November 30, 2026)
 
@@ -753,7 +753,9 @@ the live site (`/healthz` at `61676ec`), its unit and the host's public site
 count (nine without `noindex`, one preview); recorded in `docs/portfolio.md`.
 Added the card to `group-apps` (not featured on Home), the About mention, the
 nine-site count on Home and in the résumé (PDF rebuilt), and the HTTP pins.
-`make verify` and the browser review passed. Next action: release.
+`make verify` and the browser review passed. Released `62403dd` → `d2de091`
+after a fresh backup and restore verification
+([record](#apologetics-portfolio-release-december-16-2026-utc)).
 
 **2026-12-12 · M.9 finished and released: `132021d` → `62403dd`.** Owner
 asked to finish the redesign left uncommitted, commit, push and redeploy.
@@ -879,6 +881,54 @@ release waited for it and did not touch it. Next action: ask the owner about
 
 Dated records, newest first. They are evidence as written at the time and are
 not rewritten; later sections supersede earlier directions where they say so.
+
+## Apologetics portfolio release (December 16, 2026 UTC)
+
+Owner-authorized in the conversation ("commit and push and deploy whatever
+needs to be deployed on my ubuntu server"). Step M.10 (`d2de091`): the
+Apologetics card in Apps & websites, the About mention, and the host count of
+nine public websites and one preview on Home and in `/resume.pdf`.
+
+- **Source:** `d2de091451dc14454c543be7a61401422fb3f28c`, pushed with `git push origin main`; GitHub and Codeberg
+  tips both verified via `git ls-remote` at `d2de091451dc14454c543be7a61401422fb3f28c`.
+- **Previous release:** the host was serving `62403dd` (`current`).
+- **Build:** `deploy/build.sh` on `ubuntu-vm` as `sawyer`, exit 0: check,
+  `db:check`, unit tests, production build, PostgreSQL 18 rehearsal
+  344 / 336 / 344 HTTP checks (populated, outage, recovered), shell checks;
+  printed `Built d2de091451dc14454c543be7a61401422fb3f28c`.
+- **Pre-release backup and restore verification (D-9):** ran
+  `dunamismax-backup.service` fresh at 00:37 UTC (result success, verified
+  archive `/var/backups/dunamismax/pg-dunamismax-20261216T003750Z.tar.gz`),
+  plus `ubuntu-vm-backup/bin/restore check` (exit 0; 65 secret files
+  decrypted, 0 failures; off-site snapshot `0304f3ce`, 35 files matched the
+  manifest) and `ubuntu-vm-backup/bin/restore postgres-verify` (exit 0; PASS:
+  11 databases, isolated Unix socket, no TCP listener).
+- **Deploy:** `with-deploy-lock bash .../src/deploy/deploy.sh d2de091…` as
+  `root`, exit 0 (00:39:17–00:44:38 UTC). Pre-migration dump
+  `/var/backups/dunamismax.com/pre-migrate-d2de091451dc14454c543be7a61401422fb3f28c.dump` (21,568 bytes, mode
+  0600); schema step
+  `{"operation":"schema","adopted":false,"migrations":1,"available":1,"rows":0,"sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}`;
+  "Production roles verified: public-view-only web; independent bounded
+  publisher; private migration journal."
+- **Candidate, production and public:** 335 HTTP checks (empty) passed three
+  times. `web-live`:
+  `dunamismax.service /opt/node-v26.13.1-linux-x64/bin/node /srv/www/dunamismax.com/releases/d2de091451dc14454c543be7a61401422fb3f28c d2de091451dc14454c543be7a61401422fb3f28c current`.
+  Journal: `web-deploy: dunamismax.com d2de091451dc14454c543be7a61401422fb3f28c live` at 00:39:37 UTC.
+- **Independent checks after the deploy:** `current` → `d2de091…`;
+  `dunamismax`, `caddy` and `postgresql@18-main` active; unit started at
+  00:39:29 UTC, listening on `127.0.0.1:4311` only (nothing left in
+  4400–4499); `dunamismax-posts list` returned `[]`. From outside the server:
+  `/healthz` reports `d2de091451dc14454c543be7a61401422fb3f28c` with `database: ok`; `/`, `/projects`,
+  `/about`, `/services`, `/contact`, `/blog`, `/feed.xml`, `/resume.pdf`,
+  `/icon.svg` and `/css/site.css` answer 200;
+  `www.dunamismax.com/projects?ref=check` answers 301 to
+  `https://dunamismax.com/projects?ref=check`; served `/resume.pdf` SHA-256
+  (`c7410288b42a73d49167655c54dc913419010c997c9e76d819487a395d542ce9`) matches the file at `d2de091`; Home
+  serves `Nine public websites` with no `<script>`; `/projects` serves
+  `id="apologetics"`, `https://apologetics.page` and the source link.
+- **Post-release site backup:** `dunamismax-backup.service` succeeded at
+  00:44:47 UTC (`/var/backups/dunamismax/pg-dunamismax-20261216T004447Z.tar.gz`,
+  isolated `postgres-verify` PASS for `dunamismax`).
 
 ## Visual redesign release (December 12, 2026 UTC)
 
