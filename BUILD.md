@@ -886,18 +886,6 @@ be committed. Nothing committed, pushed or deployed. Next action: owner
 review and the questions in 3.4, then commit and release with approval (3.5).
 (Later the same day the owner authorized all three; see the entry above.)
 
-**2026-11-30 · 2.2 and 2.3 built; Phase 2 released: `a1be687` →
-`1a35f90`.** Owner approved the proposed copy and footer wording as
-suggested and asked for a deploy. Copy applied (Go stays in About's language
-list, which the proposal left unchanged), tests pin it, dated evidence in
-`docs/portfolio.md`. Checks run: `make verify` on the Mac (212 / 204 / 212
-HTTP), headless-Chrome footer and overflow review at the four widths in both
-schemes, `deploy/build.sh` on the VM, a fresh host backup (`5c86320`,
-restore verification passed), `deploy/deploy.sh`, then independent public
-and host checks. Another session's host backup held the lock first; this
-release waited for it and did not touch it. Next action: ask the owner about
-2.13 and 2.14.
-
 ## Release history
 
 Dated records, newest first. They are evidence as written at the time and are
