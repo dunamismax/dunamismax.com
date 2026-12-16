@@ -8,12 +8,12 @@ this file records what is done.
 
 | | |
 | --- | --- |
-| **Current work** | M.10 · Apologetics (apologetics.page) added to the portfolio, live since 2026-12-16 00:39 UTC at `d2de091` ([record](#apologetics-portfolio-release-december-16-2026-utc)). Left in Phase 3: the copy questions in 3.4 (owner). Left in [Phase 2](#phase-2--review-follow-up-opened-november-30-2026): 2.13 and 2.14 (owner gate), 2.15 (owner), 2.16 and 2.17 (blocked on Q-3 and Q-4). |
+| **Current work** | M.11 · vincentsawyer.org highlighted in the portfolio (D-12), live since 2026-12-16 00:50 UTC at `85e6046` ([record](#vincentsawyerorg-highlight-release-december-16-2026-utc)); M.10 · Apologetics, live since 00:39 UTC at `d2de091` ([record](#apologetics-portfolio-release-december-16-2026-utc)). Left in Phase 3: the copy questions in 3.4 (owner). Left in [Phase 2](#phase-2--review-follow-up-opened-november-30-2026): 2.13 and 2.14 (owner gate), 2.15 (owner), 2.16 and 2.17 (blocked on Q-3 and Q-4). |
 | **Next step** | Ask the owner the copy questions in 3.4, and about link-preview metadata (2.13 `article:published_time`, 2.14 a preview image whose design they approve). Otherwise nothing is planned for an agent; the largest visible gap is the first posts (2.15, owner). |
 | **In progress** | Nothing claimed. |
 | **Open items** | Waiting on the owner: the copy questions in 3.4; link-preview metadata (2.13, 2.14); the first posts (2.15); whether anything should expire the pre-migration dumps (2.6, nothing does today); Q-3 and Q-4. Unrelated host note: `ubuntu-vm-backup.service` currently exits 1 on coverage gaps for two sibling sites (`0xvane.dev` and `rustfromthegroundup.com`) after committing and verifying its snapshot (`82de3f0`). |
-| **Live site** | https://dunamismax.com. `/srv/www/dunamismax.com/current` → `d2de091`, `dunamismax` active on `/opt/node-26/bin/node`. Last recorded release: `62403dd` → `d2de091`, December 16, 2026 at 00:39 UTC (candidate, loopback and public HTTPS each passed 335 HTTP checks; `www` 301 redirect verified; pre-migration dump `/var/backups/dunamismax.com/pre-migrate-d2de091451dc14454c543be7a61401422fb3f28c.dump`). |
-| **`main`** | `d2de091` (live) plus its release record, pushed to GitHub and Codeberg. |
+| **Live site** | https://dunamismax.com. `/srv/www/dunamismax.com/current` → `85e6046`, `dunamismax` active on `/opt/node-26/bin/node`. Last recorded release: `d2de091` → `85e6046`, December 16, 2026 at 00:50 UTC (candidate, loopback and public HTTPS each passed 338 HTTP checks; `www` 301 redirect verified; pre-migration dump `/var/backups/dunamismax.com/pre-migrate-85e60463fc6664c9e41a0d7468db7e2ec6052f5f.dump`). |
+| **`main`** | `85e6046` (live) plus its release record, pushed to GitHub and Codeberg. |
 | **Last updated** | 2026-12-16 |
 
 ## How to use this file
@@ -764,7 +764,9 @@ card, the About mention, the Work and Home wording, the meta description and
 the résumé's Selected Projects (PDF rebuilt, two pages); the host count is
 unchanged (vincentsawyer.org was already one of the nine). M.10 was released by
 another session at 00:39 UTC on 2026-12-16 (`web-deploy` journal); its record
-is that session's. Next action: release M.11.
+is that session's. `make verify` and the browser review passed; committed
+`85e6046`, pushed to both remotes and released at 00:50 UTC (record below).
+Next action: none for M.11; the Next step above stands.
 
 **2026-12-15 · M.10: Apologetics added.** Owner asked to add apologetics.page
 to the site and profile, commit, push and deploy. Verified the public repo,
