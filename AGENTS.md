@@ -327,7 +327,9 @@ still applies to everything else. A new public page or file needs its path in
 Every card comes from the typed inventory in `src/lib/projects.ts`, rendered by
 `src/lib/components/ProjectCard.svelte`. Only projects whose source is public
 get a card, a cross-link or a mention in a project list (owner, 2026-12-04);
-work kept in a private repository is not listed. Before changing another project's
+work kept in a private repository is not listed. The one exception is
+vincentsawyer.org (owner, 2026-12-15, BUILD D-12), linked only to its public
+website and App Store listing. Before changing another project's
 status, stack or description, recheck its running service, its repository docs
 and its public HTTPS response, and record the evidence in
 [docs/portfolio.md](docs/portfolio.md). Update the counts and names in

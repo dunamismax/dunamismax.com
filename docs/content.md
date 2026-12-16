@@ -43,7 +43,9 @@ typed inventory in `src/lib/projects.ts` (groups, order, anchors and the home
 page's featured subset), rendered by `src/lib/components/ProjectCard.svelte`.
 Only projects whose source is public are listed (owner, December 4, 2026): do
 not add a card, a cross-link or a project-list mention for work kept in a
-private repository.
+private repository. The one exception is vincentsawyer.org (owner, December 15,
+2026, BUILD D-12): its card links to the public website and App Store, never
+to the private source.
 Do not change other project claims without checking their evidence in
 [docs/portfolio.md](portfolio.md), and keep `tests/http.ts` in step with it.
 

@@ -112,7 +112,7 @@
                 <p class="eyebrow">Selected work</p>
                 <h2 id="featured-title">Live work you can click through.</h2>
             </div>
-            <p>Every project here is work I built with public source on GitHub, led by OwnRMM alongside live sites, apps, and open-source courses you can open and judge for yourself.</p>
+            <p>Work I built, led by OwnRMM alongside live sites, apps, and open-source courses you can open and judge for yourself. All of it has public source on GitHub except vincentsawyer.org, my father’s ministry site.</p>
         </div>
         <ul class="card-list card-list--projects">
             {#each featuredProjects as project (project.id)}<ProjectCard {project} />{/each}

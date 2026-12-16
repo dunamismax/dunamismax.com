@@ -11,7 +11,7 @@
         <PagePlate symbol="layers" />
         <p class="eyebrow">Work &amp; live demos</p>
         <h1 id="projects-title">Self-hosted software, apps, websites, and open-source courses.</h1>
-        <p class="lede">A self-hosted RMM written from scratch in Rust, a live poker site and iPhone app, a Bible reading app, and free Rust and C courses alongside open-source tools. Every project here has public source on GitHub, and most of it is live so you can open it and see the work for yourself. I own each project from the first commit through deployment and backups.</p>
+        <p class="lede">A self-hosted RMM written from scratch in Rust, a live poker site and iPhone app, a Bible reading app, my father’s sermon archive, and free Rust and C courses alongside open-source tools. Every project here has public source on GitHub except vincentsawyer.org, my father’s ministry site, whose source stays private; most of it is live so you can open it and see the work for yourself. I own each project from the first commit through deployment and backups.</p>
         <ul class="hero-summary" aria-label="Project summary">
             <li>{allProjects.length} projects</li>
             <li>{projectGroups.length} areas of work</li>

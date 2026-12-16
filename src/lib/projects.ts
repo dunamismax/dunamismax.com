@@ -1,5 +1,7 @@
 // Portfolio inventory. Only projects whose source is public are listed (owner,
-// 2026-12-04): a project in a private repository does not get a card. Every claim
+// 2026-12-04): a project in a private repository does not get a card. The one
+// exception is vincentsawyer.org (owner, 2026-12-15, BUILD D-12): its card links
+// to the public website and App Store, never to the private source. Every claim
 // here is grounded in the dated evidence in docs/portfolio.md; recheck the
 // project's runtime and documentation before changing a status, stack or
 // description. Anchor ids are public URLs: keep them.
@@ -109,6 +111,21 @@ const rustbook: Project = {
   ],
 };
 
+const vincentsawyer: Project = {
+  id: 'vincent-sawyer',
+  name: 'vincentsawyer.org',
+  status: 'Live',
+  tone: 'active',
+  role: 'Sermon archive & teaching · Web, iOS & hosting',
+  tagline: 'The website and iPhone and iPad app I built for my father, Pastor Vincent Sawyer: his sermons, sermon notes, Bible Institute courses, and pastoral training, kept in one place for anyone who wants to study the Word.',
+  detail: 'More than 1,600 sermon recordings from 1991 to 2026 with podcast feeds, the 340 broadcasts of his radio program “Faithful Word”, about 1,370 sermon notes and 41 courses as free PDFs, pages for every passage of Scripture, and search across his notes, syllabi, and the words spoken in the sermons. An on-device pipeline transcribes each recording and checks the speaker’s voice before it is published. SvelteKit 3 and PostgreSQL 18 through Drizzle serve the site, an online reader for his book, and the JSON API behind a free native SwiftUI app on the App Store with no third-party dependencies, offline audio, and no tracking. The source is private; the site and app are public.',
+  stack: ['SvelteKit', 'TypeScript', 'Tailwind CSS', 'PostgreSQL', 'Drizzle', 'SwiftUI', 'Python'],
+  links: [
+    { label: 'Visit website', href: 'https://vincentsawyer.org' },
+    { label: 'App Store', href: 'https://apps.apple.com/us/app/vincent-sawyer/id6842443242' },
+  ],
+};
+
 const apologetics: Project = {
   id: 'apologetics',
   name: 'Apologetics',
@@ -180,8 +197,8 @@ export const projectGroups: readonly ProjectGroup[] = [
   {
     id: 'group-apps',
     title: 'Apps & websites',
-    summary: 'Web apps, native iOS releases, and websites I have designed, built, and shipped: Bible reading, Christian essays and answers, and this site.',
-    projects: [daybyword, apologetics, site],
+    summary: 'Web apps, native iOS releases, and websites I have designed, built, and shipped: Bible reading, my father’s sermon archive, Christian essays and answers, and this site.',
+    projects: [daybyword, vincentsawyer, apologetics, site],
   },
   {
     id: 'group-developer-tools',
@@ -194,4 +211,4 @@ export const projectGroups: readonly ProjectGroup[] = [
 export const allProjects: readonly Project[] = projectGroups.flatMap((group) => group.projects);
 
 /** Shown on the home page, in this order. */
-export const featuredProjects: readonly Project[] = [ownrmm, rivermind, rustbook, daybyword, cbook, site];
+export const featuredProjects: readonly Project[] = [ownrmm, rivermind, rustbook, daybyword, vincentsawyer, cbook];

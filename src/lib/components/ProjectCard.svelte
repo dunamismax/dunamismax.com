@@ -6,6 +6,7 @@
         ownrmm: 'server',
         'rivermind-poker': 'cards',
         'day-by-word': 'book',
+        'vincent-sawyer': 'book',
         apologetics: 'book',
         'personal-website': 'layers',
         'rust-from-the-ground-up': 'terminal',

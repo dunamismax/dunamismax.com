@@ -6,6 +6,36 @@ HTTPS response before changing a status, stack or description, and record the
 evidence here. Sections below are dated; older ones are history, not the
 current state.
 
+## December 15, 2026 review: vincentsawyer.org highlighted (BUILD D-12)
+
+Owner request, December 15, 2026: highlight vincentsawyer.org, his father's
+ministry site, on this site and on the profile README, linking to the public
+website because its GitHub and Codeberg repositories are private. This is the
+one exception to the December 4 public-source rule.
+
+- **Repository:** `dunamismax/vincentsawyer.org` is private
+  (`gh repo view --json visibility`). The card has no source link, and the HTTP
+  test refuses one.
+- **Live site:** `https://vincentsawyer.org` HTTP 200 without `noindex`;
+  `/healthz` reports revision `abf6f2a` with `database: ok`;
+  `vincentsawyer-web` active on `127.0.0.1:4330`. App Store listing
+  `id6842443242` HTTP 200.
+- **Claims, from the live Home page and the repository's `README.md`, `AGENTS.md`
+  and `pipeline/README.md`:** 1,644 published recordings (1991 to 2026, stated
+  as "more than 1,600"), the 340 "Faithful Word" radio broadcasts, 1,369 sermon
+  notes ("about 1,370"), 41 courses as free PDFs, Browse by Scripture, search
+  across notes, syllabi and sermon transcripts (transcripts are searched, never
+  shown), sermon and radio podcast feeds, the book reader, and the free native
+  SwiftUI iPhone and iPad app (no third-party dependencies, offline audio, no
+  tracking) on its `/api/v1` JSON API. The on-device pipeline is Python
+  (Parakeet transcription, ECAPA voice check). The store and admin are still
+  not described.
+- **Placement:** `group-apps` after Day by Word, anchor `#vincent-sawyer`
+  (the anchor it had before December 4), and in Home's featured six in place of
+  dunamismax.com's own card. The résumé's App Store line names it again.
+- **Host website count:** unchanged; vincentsawyer.org was already one of the
+  nine public websites.
+
 ## December 15, 2026 review: Apologetics added
 
 Owner request, December 15, 2026: add apologetics.page to the portfolio.

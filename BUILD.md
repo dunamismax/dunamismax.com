@@ -54,6 +54,7 @@ record the change here with the date.
 | D-9 | **Releases** need the owner's authorization each time, and a fresh verified host backup before cutover. |
 | D-10 | **Services and pricing** (owner, 2026-11-30; updated by the owner, 2026-12-11): the site offers the owner's work. A website is **$250** (raised from $100 on 2026-12-11) to design and build, which covers the initial site, the customer's feedback and tweaks until it is how they want it; then **$10 a month** for hosting on the owner's server and the domain name (when it is available and costs **$15 or less**). Development work of any other kind is offered by estimate. `src/lib/services.ts` is the one definition. The site stays without forms or accounts (D-8): enquiries go to the owner's email. |
 | D-11 | **Résumé and personal details** (owner, 2026-11-30): the owner's résumé is published on the site as a PDF (`/resume.pdf`), and his résumé contact details (city, phone number, email address) and his side business may appear there and on About: "I'm a public person when it comes to things like this". Security practices, credentials, server addresses, backup locations and private communications stay private as before. |
+| D-12 | **vincentsawyer.org is listed** (owner, 2026-12-15): an exception to the public-source rule of 2026-12-04. His father's ministry site is highlighted in the portfolio, on Home, on About and in the résumé, linked only to `https://vincentsawyer.org` and its App Store listing, because its GitHub and Codeberg repositories are private. Never link to its source. Every other private repository stays unlisted. |
 
 ## Open questions
 
@@ -189,6 +190,11 @@ Use the default until the owner decides otherwise.
   - Done when: `src/lib/projects.ts` lists Apologetics in `group-apps` with evidence in `docs/portfolio.md`; Home, About and `resume/resume.html` → `static/resume.pdf` state the verified host count (nine public websites, one preview); `tests/http.ts` pins nine cards and the new links; `make verify` and the browser review pass; deployed with a release record below.
   - Evidence (local): `make verify` on macOS: check, db:check, unit tests, production build, PostgreSQL 18 rehearsal 344 / 336 / 344 HTTP checks (populated, outage, recovered), shell checks, `git diff --check`. Built server reviewed at 320, 375, 768 and 1440 px in light and dark on Home, Work and About: no horizontal overflow, no `<script>`, nine cards. `/resume.pdf` rebuilt with `bash resume/build.sh` (2 pages, tagged).
   - Released `62403dd` → `d2de091` on December 16, 2026 at 00:39 UTC ([record](#apologetics-portfolio-release-december-16-2026-utc)).
+
+- [ ] **M.11 · Highlight vincentsawyer.org in the portfolio.** Owner request, 2026-12-15 (D-12).
+  - Done when: `src/lib/projects.ts` lists vincentsawyer.org (anchor `#vincent-sawyer`, website and App Store links, no source link) in `group-apps` and in Home's featured six, with evidence in `docs/portfolio.md`; About, the Work and Home copy and the résumé (PDF rebuilt) mention it, and nothing claims that every project has public source; `tests/http.ts` pins ten cards, the new links, the featured card and the absence of a source link; `make verify` and the browser review pass; deployed with a release record below.
+  - Evidence (local): `make verify` on macOS: check, db:check, unit tests, production build, PostgreSQL 18 rehearsal 347 / 339 / 347 HTTP checks (populated, outage, recovered), shell checks, `git diff --check`. Built server reviewed at 320, 375, 768 and 1440 px in light and dark on Home, Work and About: no horizontal overflow, no `<script>`, ten cards, the vincentsawyer.org card linking only to the website and App Store, featured on Home. `/resume.pdf` rebuilt with `bash resume/build.sh` (2 pages, tagged).
+  - Remaining: release and its record.
 
 ### Phase 2 · Review follow-up (opened November 30, 2026)
 
@@ -746,6 +752,19 @@ release record below.
 
 Newest first; keep eight. Date, step IDs, what changed, checks actually run,
 next action.
+
+**2026-12-15 · M.11: vincentsawyer.org highlighted (D-12).** Owner asked to add
+his father's site to the portfolio, the profile README and anywhere else it
+belongs, linking only to the public site because the repository is private.
+Recorded the exception as D-12. Verified the live site (200, `/healthz` at
+`abf6f2a`, `vincentsawyer-web` active on 4330), the App Store listing (200) and
+the repository's visibility (private); evidence in `docs/portfolio.md`. Added
+the card to `group-apps` and to Home's featured six in place of this site's own
+card, the About mention, the Work and Home wording, the meta description and
+the résumé's Selected Projects (PDF rebuilt, two pages); the host count is
+unchanged (vincentsawyer.org was already one of the nine). M.10 was released by
+another session at 00:39 UTC on 2026-12-16 (`web-deploy` journal); its record
+is that session's. Next action: release M.11.
 
 **2026-12-15 · M.10: Apologetics added.** Owner asked to add apologetics.page
 to the site and profile, commit, push and deploy. Verified the public repo,

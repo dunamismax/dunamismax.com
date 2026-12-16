@@ -64,7 +64,7 @@
             </article>
             <article class="experience-item">
                 <h3>Web applications &amp; iOS</h3>
-                <p>I build bespoke SvelteKit applications with strict TypeScript, PostgreSQL, and Drizzle, plus native SwiftUI apps on the Apple App Store. Live work includes Day by Word (iPhone, iPad, and web), Apologetics (apologetics.page), and this site.</p>
+                <p>I build bespoke SvelteKit applications with strict TypeScript, PostgreSQL, and Drizzle, plus native SwiftUI apps on the Apple App Store. Live work includes Day by Word (iPhone, iPad, and web), vincentsawyer.org (my father’s sermon archive, on the web and the App Store), Apologetics (apologetics.page), and this site.</p>
                 <a href="/projects#group-apps">Apps &amp; websites <span aria-hidden="true">→</span></a>
             </article>
             <article class="experience-item">
