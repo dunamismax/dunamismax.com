@@ -6,6 +6,7 @@
         ownrmm: 'server',
         'rivermind-poker': 'cards',
         'day-by-word': 'book',
+        apologetics: 'book',
         'personal-website': 'layers',
         'rust-from-the-ground-up': 'terminal',
         'c-from-the-ground-up': 'code',

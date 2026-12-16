@@ -6,6 +6,36 @@ HTTPS response before changing a status, stack or description, and record the
 evidence here. Sections below are dated; older ones are history, not the
 current state.
 
+## December 15, 2026 review: Apologetics added
+
+Owner request, December 15, 2026: add apologetics.page to the portfolio.
+Reviewed against `gh repo list dunamismax --visibility public`, the local
+`~/github/apologetics` checkout (`README.md`, `AGENTS.md`, `content/`), public
+HTTPS responses from outside the server, and a read-only inspection of
+`root@ubuntu-vm` (Caddy site files, the `apologetics` unit and its release link).
+
+- **Public GitHub repositories:** ten — the nine of December 11 plus
+  `apologetics` (public on GitHub, mirrored to Codeberg, both verified HTTP 200).
+- **Apologetics (`apologetics`, public — added to `group-apps`, not featured on Home):**
+  a Christian study and writing desk with a reading site. Published content
+  verified in the repository: one essay ("If Jesus Is God, Why Does He Have a
+  God?", topic The Trinity) and 13 published short answers; every other piece
+  stays draft. Stack from its README and AGENTS: SvelteKit 3, Svelte 5, strict
+  TypeScript, Tailwind CSS 4, PostgreSQL 18 through Drizzle (one immutable
+  edition per release, read-only web role), Node 26 behind Caddy; no analytics,
+  cookies or third-party assets; Quick Answers search is a GET form that works
+  without JavaScript. `https://apologetics.page` verified HTTP 200 without
+  `noindex`; `/healthz` reports revision `61676ec` with `database: ok`;
+  `apologetics.service` active on `127.0.0.1:4332`, `current` →
+  `61676ecc308f…`.
+- **Host website count:** nine public websites now return HTTP 200 without
+  `noindex` (the eight of December 11 plus `apologetics.page`); one returns 200
+  with `X-Robots-Tag: noindex, nofollow` (`demo.xrayservice.net`).
+  `data.xrayservice.net` answers 404 with `noindex` and `0xvane.dev` failed its
+  TLS handshake from outside, so neither is counted. Home's signal bar and
+  profile paragraph and the résumé updated to nine public websites and one
+  preview; `/resume.pdf` rebuilt with `bash resume/build.sh`.
+
 ## December 11, 2026 review: OwnRMM, Rust From The Ground Up, public repos only, and updated pricing
 
 Reviewed on December 11, 2026 against `gh repo list dunamismax --visibility public`,

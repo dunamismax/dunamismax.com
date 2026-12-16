@@ -109,6 +109,21 @@ const rustbook: Project = {
   ],
 };
 
+const apologetics: Project = {
+  id: 'apologetics',
+  name: 'Apologetics',
+  status: 'Live',
+  tone: 'active',
+  role: 'Christian essays & answers · Writing, development & hosting',
+  tagline: 'A Christian study and writing desk with a reading site at apologetics.page: essays and short answers to questions about Jesus, the Trinity, and the Bible, starting with “If Jesus Is God, Why Does He Have a God?” and 13 linked Quick Answers.',
+  detail: 'Every quotation and historical claim links to a source a reader can check, and opposing readings are stated as their own advocates would put them. The site is SvelteKit 3 and Svelte 5 with strict TypeScript and Tailwind CSS 4; each release publishes an immutable edition of the library to PostgreSQL 18 through Drizzle, read by a read-only role, and the tests require every database-served page to match the same page compiled from source. Answer search works with or without JavaScript, with no analytics, cookies, or third-party assets.',
+  stack: ['SvelteKit', 'TypeScript', 'Tailwind CSS', 'PostgreSQL', 'Drizzle', 'Caddy'],
+  links: [
+    { label: 'Visit website', href: 'https://apologetics.page' },
+    { label: 'Source', href: gh('apologetics') },
+  ],
+};
+
 const mtg: Project = {
   id: 'mtg-card-bot',
   name: 'MTG Card Bot',
@@ -165,8 +180,8 @@ export const projectGroups: readonly ProjectGroup[] = [
   {
     id: 'group-apps',
     title: 'Apps & websites',
-    summary: 'Web apps, native iOS releases, and websites I have designed, built, and shipped: Bible reading and this site.',
-    projects: [daybyword, site],
+    summary: 'Web apps, native iOS releases, and websites I have designed, built, and shipped: Bible reading, Christian essays and answers, and this site.',
+    projects: [daybyword, apologetics, site],
   },
   {
     id: 'group-developer-tools',

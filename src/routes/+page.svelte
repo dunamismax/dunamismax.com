@@ -30,7 +30,7 @@
 <section class="signal-bar" aria-label="At a glance">
     <div class="section-inner">
         <dl class="signal-grid">
-            <div class="signal-card"><dt><Icon name="globe" />Online now</dt><dd>Eight public websites</dd></div>
+            <div class="signal-card"><dt><Icon name="globe" />Online now</dt><dd>Nine public websites</dd></div>
             <div class="signal-card"><dt><Icon name="layers" />Portfolio</dt><dd>{allProjects.length} public projects</dd></div>
             <div class="signal-card"><dt><Icon name="briefcase" />Experience</dt><dd>Eleven years in IT</dd></div>
             <div class="signal-card"><dt><Icon name="server" />Hosting</dt><dd>A server I run myself</dd></div>
@@ -126,7 +126,7 @@
             <p class="eyebrow">Who you’ll work with</p>
             <h2 id="profile-title">One person, from the design to the server.</h2>
             <p class="split-grid__text">I’m an IT director and full-stack developer with eleven years in IT support, medical imaging systems, VoIP, and web development. I build with SvelteKit, TypeScript, Rust, and PostgreSQL, and reach for Python and Swift when a project calls for them.</p>
-            <p class="split-grid__text">On Ubuntu infrastructure I operate myself, I run eight public websites, one development preview, a live poker table server, an encrypted voice relay, company-wide RustDesk support, and encrypted backups — while building OwnRMM in Rust alongside two native iPhone and iPad apps live on the Apple App Store.</p>
+            <p class="split-grid__text">On Ubuntu infrastructure I operate myself, I run nine public websites, one development preview, a live poker table server, an encrypted voice relay, company-wide RustDesk support, and encrypted backups — while building OwnRMM in Rust alongside two native iPhone and iPad apps live on the Apple App Store.</p>
             <p class="split-grid__text">I also take on custom work of any kind: web applications, automation, bots, apps, servers, and IT. Tell me what you need and I’ll send you an estimate.</p>
             <ul class="stack-row" aria-label="Primary stack">
                 <li class="stack-chip stack-chip--strong">Rust</li>

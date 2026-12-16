@@ -185,6 +185,11 @@ Use the default until the owner decides otherwise.
   - Done when: the shared mark, favicon, Home diagram, inner pages, project cards and two-page résumé share a visual system, with unchanged copy, links, prices and project claims. Pass the presentation and code gates.
   - Evidence: `make verify` on macOS: check (0 errors, 0 warnings), db:check, 13 unit tests, production build, PostgreSQL 18 rehearsal 341 / 333 / 341 HTTP checks (populated, outage, recovered; the suite now also pins the two marks, the page illustration, decorative-only SVG, unique IDs and resolvable fragments on every page, and the self-contained `/icon.svg`), shell checks, `git diff --check`. Browser review of the built server at 320, 375, 768 and 1440 px in light and dark across Home, Services, Work, About, Blog, Contact and 404: no horizontal overflow, one `<h1>`, no `<script>`. `/resume.pdf` rebuilt with `bash resume/build.sh` (2 pages, tagged, fonts embedded, extracted text identical to `304b29e`). Released `132021d` → `62403dd` on December 12, 2026 at 00:35 UTC ([record](#visual-redesign-release-december-12-2026-utc)).
 
+- [ ] **M.10 · Add Apologetics (apologetics.page) to the portfolio.** Owner request, 2026-12-15.
+  - Done when: `src/lib/projects.ts` lists Apologetics in `group-apps` with evidence in `docs/portfolio.md`; Home, About and `resume/resume.html` → `static/resume.pdf` state the verified host count (nine public websites, one preview); `tests/http.ts` pins nine cards and the new links; `make verify` and the browser review pass; deployed with a release record below.
+  - Evidence (local): `make verify` on macOS: check, db:check, unit tests, production build, PostgreSQL 18 rehearsal 344 / 336 / 344 HTTP checks (populated, outage, recovered), shell checks, `git diff --check`. Built server reviewed at 320, 375, 768 and 1440 px in light and dark on Home, Work and About: no horizontal overflow, no `<script>`, nine cards. `/resume.pdf` rebuilt with `bash resume/build.sh` (2 pages, tagged).
+  - Remaining: release and its record.
+
 ### Phase 2 · Review follow-up (opened November 30, 2026)
 
 From a code review of `97a2f85`. Every finding below was rechecked on November
@@ -742,6 +747,14 @@ release record below.
 Newest first; keep eight. Date, step IDs, what changed, checks actually run,
 next action.
 
+**2026-12-15 · M.10: Apologetics added.** Owner asked to add apologetics.page
+to the site and profile, commit, push and deploy. Verified the public repo,
+the live site (`/healthz` at `61676ec`), its unit and the host's public site
+count (nine without `noindex`, one preview); recorded in `docs/portfolio.md`.
+Added the card to `group-apps` (not featured on Home), the About mention, the
+nine-site count on Home and in the résumé (PDF rebuilt), and the HTTP pins.
+`make verify` and the browser review passed. Next action: release.
+
 **2026-12-12 · M.9 finished and released: `132021d` → `62403dd`.** Owner
 asked to finish the redesign left uncommitted, commit, push and redeploy.
 Reviewed the diff (stacked mark and favicon, Home stack diagram, page plates,
@@ -861,22 +874,6 @@ restore verification passed), `deploy/deploy.sh`, then independent public
 and host checks. Another session's host backup held the lock first; this
 release waited for it and did not touch it. Next action: ask the owner about
 2.13 and 2.14.
-
-**2026-11-30 · Phase 2 agent steps built: 2.1, 2.4, 2.5, 2.7–2.12, and
-2.6's script.** Owner asked for the next steps and as much as could be done.
-Doc drift fixed; `isValidSlug` at the boundary; `failResponse` cuts off a
-started response; atomic pre-migration dump; dead files removed; `validate`
-on a new slug; `highlight` flag; level nav labels; `<h2>` post titles and a
-`<time>` in the latest card; stylesheet tidied. Read-only host checks: nothing
-expires the pre-migration dumps; nothing expects `storage/`; seven indexed
-public websites and three `noindex` previews. Checks run: `make verify` on the
-Mac (check 0/0, db:check, 11 unit tests, build, rehearsal 202 / 195 / 202
-HTTP, `bash -n`, shellcheck, `git diff --check`) and `pnpm audit` (no known
-vulnerabilities); byte comparison and headless-Chrome computed-style
-comparisons against the baseline build on a populated disposable database,
-plus a look in the browser pane. Committed and pushed with the owner's approval; not released. Not done: 2.2 and
-2.3 wording (proposed to the owner), the release. Next action: apply the
-approved 2.2 and 2.3 wording, then release (2.18).
 
 ## Release history
 
