@@ -8,12 +8,12 @@ this file records what is done.
 
 | | |
 | --- | --- |
-| **Current work** | M.11 · vincentsawyer.org highlighted in the portfolio (D-12), live since 2026-12-16 00:50 UTC at `85e6046` ([record](#vincentsawyerorg-highlight-release-december-16-2026-utc)); M.10 · Apologetics, live since 00:39 UTC at `d2de091` ([record](#apologetics-portfolio-release-december-16-2026-utc)). Left in Phase 3: the copy questions in 3.4 (owner). Left in [Phase 2](#phase-2--review-follow-up-opened-november-30-2026): 2.13 and 2.14 (owner gate), 2.15 (owner), 2.16 and 2.17 (blocked on Q-3 and Q-4). |
+| **Current work** | M.12 · the retired Day by Word removed, live since 2026-12-23 12:53 UTC at `4d72914` ([record](#day-by-word-removed-december-23-2026-utc)); M.11 · vincentsawyer.org highlighted in the portfolio (D-12), live since 2026-12-16 00:50 UTC at `85e6046` ([record](#vincentsawyerorg-highlight-release-december-16-2026-utc)); M.10 · Apologetics, live since 00:39 UTC at `d2de091` ([record](#apologetics-portfolio-release-december-16-2026-utc)). Left in Phase 3: the copy questions in 3.4 (owner). Left in [Phase 2](#phase-2--review-follow-up-opened-november-30-2026): 2.13 and 2.14 (owner gate), 2.15 (owner), 2.16 and 2.17 (blocked on Q-3 and Q-4). |
 | **Next step** | Ask the owner the copy questions in 3.4, and about link-preview metadata (2.13 `article:published_time`, 2.14 a preview image whose design they approve). Otherwise nothing is planned for an agent; the largest visible gap is the first posts (2.15, owner). |
-| **In progress** | M.12 · Remove the retired Day by Word (2026-12-23). |
+| **In progress** | Nothing claimed. |
 | **Open items** | Waiting on the owner: the copy questions in 3.4; link-preview metadata (2.13, 2.14); the first posts (2.15); whether anything should expire the pre-migration dumps (2.6, nothing does today); Q-3 and Q-4. |
-| **Live site** | https://dunamismax.com. `/srv/www/dunamismax.com/current` → `85e6046`, `dunamismax` active on `/opt/node-26/bin/node`. Last recorded release: `d2de091` → `85e6046`, December 16, 2026 at 00:50 UTC (candidate, loopback and public HTTPS each passed 338 HTTP checks; `www` 301 redirect verified; pre-migration dump `/var/backups/dunamismax.com/pre-migrate-85e60463fc6664c9e41a0d7468db7e2ec6052f5f.dump`). |
-| **`main`** | `85e6046` (live) plus its release record, pushed to GitHub and Codeberg. |
+| **Live site** | https://dunamismax.com. `/srv/www/dunamismax.com/current` → `4d72914`, `dunamismax` active on `/opt/node-26/bin/node`. Last recorded release: `85e6046` → `4d72914`, December 23, 2026 at 12:53 UTC (candidate, loopback and public HTTPS each passed 338 HTTP checks; `www` redirect verified; pre-migration dump `/var/backups/dunamismax.com/pre-migrate-4d729147fe1dd555bf2569e82f4d5797f9fe1443.dump`). |
+| **`main`** | `4d72914` (live) plus its release record, pushed to GitHub and Codeberg. |
 | **Last updated** | 2026-12-23 |
 
 ## How to use this file
@@ -195,6 +195,11 @@ Use the default until the owner decides otherwise.
   - Done when: `src/lib/projects.ts` lists vincentsawyer.org (anchor `#vincent-sawyer`, website and App Store links, no source link) in `group-apps` and in Home's featured six, with evidence in `docs/portfolio.md`; About, the Work and Home copy and the résumé (PDF rebuilt) mention it, and nothing claims that every project has public source; `tests/http.ts` pins ten cards, the new links, the featured card and the absence of a source link; `make verify` and the browser review pass; deployed with a release record below.
   - Evidence (local): `make verify` on macOS: check, db:check, unit tests, production build, PostgreSQL 18 rehearsal 347 / 339 / 347 HTTP checks (populated, outage, recovered), shell checks, `git diff --check`. Built server reviewed at 320, 375, 768 and 1440 px in light and dark on Home, Work and About: no horizontal overflow, no `<script>`, ten cards, the vincentsawyer.org card linking only to the website and App Store, featured on Home. `/resume.pdf` rebuilt with `bash resume/build.sh` (2 pages, tagged).
   - Evidence (release): released `d2de091` → `85e6046` on December 16, 2026 at 00:50 UTC ([record](#vincentsawyerorg-highlight-release-december-16-2026-utc)).
+
+- [x] **M.12 · Remove the retired Day by Word.** Owner request, 2026-12-23.
+  - Done when: no page, the résumé or its PDF names the project, the counts are nine cards, eight public websites and one App Store app, `tests/http.ts` refuses the name, and the release is recorded below.
+  - Evidence (local): check, db:check, unit tests, production build, PostgreSQL 18 rehearsal 347 / 339 / 347 HTTP checks, shell checks and `git diff --check`. `/resume.pdf` rebuilt (2 pages, tagged). After the release Home and Work were checked live at 320 px, and Home and Services at 1440 px: no horizontal overflow.
+  - Evidence (release): released `85e6046` → `4d72914` on December 23, 2026 at 12:53 UTC ([record](#day-by-word-removed-december-23-2026-utc)).
 
 ### Phase 2 · Review follow-up (opened November 30, 2026)
 
@@ -753,6 +758,13 @@ release record below.
 Newest first; keep eight. Date, step IDs, what changed, checks actually run,
 next action.
 
+**2026-12-23 · M.12: Day by Word removed.** The owner retired the project and
+asked for it to be removed from the server, the App Store and the portfolio.
+Removed its card, its mentions and its résumé entry; this site's own card is
+back in Home's featured six, and Services now links its iPhone and iPad
+example to vincentsawyer.org. Gates passed; committed `4d72914`, pushed to
+both remotes and released (record below). Next action: none for M.12.
+
 **2026-12-15 · M.11: vincentsawyer.org highlighted (D-12).** Owner asked to add
 his father's site to the portfolio, the profile README and anywhere else it
 belongs, linking only to the public site because the repository is private.
@@ -866,30 +878,33 @@ headless Chromium on the built server (56 views, no overflow, no script, one
 show the PDF inline under the site's CSP (the About button downloads it
 either way). Next action: release (3.5) and its record.
 
-**2026-11-30 · Phase 3 opened; 3.1–3.3 built, not committed.** The owner
-asked for the look, layout and copy to be redone after
-rivermind-poker and vincentsawyer.org, centred on his résumé, demos and
-services, gave the pricing (D-10) and supplied his résumé. Stylesheet
-rewritten (D-3 amended), new prerendered `/services`, Home, Contact and the
-footer rebuilt around the offer, About given a work history
-(`src/lib/resume.ts`), prices in `src/lib/services.ts`, icon and theme
-colors changed, tests and docs brought in step, evidence note in
-`docs/portfolio.md`. Checks run on the Mac: `make verify` (check 0/0,
-db:check, 13 unit tests, build, rehearsal 234 / 226 / 234 HTTP, `bash -n`,
-shellcheck, `git diff --check`); headless Chromium over the built server at
-320, 375, 768 and 1440 px in light and dark, 56 views with no overflow, no
-`<script>` and one `h1` each, and a read of the screenshots. Not run:
-`pnpm audit` (no dependency changed). The résumé was read from the owner's
-local copy; the Drive-synced path timed out. An untracked
-`.claude/launch.json` (local preview config) is in the checkout and must not
-be committed. Nothing committed, pushed or deployed. Next action: owner
-review and the questions in 3.4, then commit and release with approval (3.5).
-(Later the same day the owner authorized all three; see the entry above.)
-
 ## Release history
 
 Dated records, newest first. They are evidence as written at the time and are
 not rewritten; later sections supersede earlier directions where they say so.
+
+## Day by Word removed (December 23, 2026 UTC)
+
+Owner-authorized in the conversation. Step M.12 (`4d72914`): no page or résumé
+line names the retired project. Prices and other project claims unchanged.
+
+- **Source:** `4d729147fe1dd555bf2569e82f4d5797f9fe1443`; GitHub and Codeberg tips both verified via
+  `git ls-remote`.
+- **Build:** `deploy/build.sh` on `ubuntu-vm` as `sawyer`, exit 0; rehearsal
+  347 / 339 / 347 HTTP checks (populated, outage, recovered).
+- **Pre-release backup (D-9):** a full `ubuntu-vm-backup` run, success, with
+  its own restore verification: 13 application archives and 12 databases.
+  Snapshot commit `a9fe73a`.
+- **Deploy:** `deploy.sh` under `with-deploy-lock` staged the release, wrote
+  the pre-migration dump (21,568 bytes), applied no migration, and passed 338
+  HTTP checks on the candidate, on `127.0.0.1:4311` and on
+  https://dunamismax.com. The last test process then never exited (one idle
+  keep-alive connection), so it was stopped after four minutes and
+  `deploy.sh` ended in step "record" without its final `www` check.
+- **Independent checks:** from outside, the same 338 HTTP checks passed and
+  `www.dunamismax.com/path?query=1` redirects with path and query kept.
+  `web-live` reports `4d72914` current, `/healthz` reports the revision with
+  `database: ok`, and the live `/resume.pdf` matches the committed file.
 
 ## vincentsawyer.org highlight release (December 16, 2026 UTC)
 
