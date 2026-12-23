@@ -80,22 +80,6 @@ const site: Project = {
   links: [{ label: 'Source', href: gh('dunamismax.com') }],
 };
 
-const daybyword: Project = {
-  id: 'day-by-word',
-  name: 'Day by Word',
-  status: 'Live',
-  tone: 'active',
-  role: 'Bible reading app · iPhone, iPad & web',
-  tagline: 'A free Bible reading companion for iPhone, iPad, and the web: choose among eight original plans, see today’s reading at a glance, keep an honest record, and get a welcoming way back after missed days.',
-  detail: 'Version 1.0 is live on the US Apple App Store (free, native Swift 6 and SwiftUI with Home Screen and Lock Screen widgets, reminders, Siri and Shortcuts, printable weeks, and calendar export) and as an installable offline web app at daybyword.com on SvelteKit and PostgreSQL 18. One shared reading-rule specification powers both the Swift and TypeScript engines; it never shows Bible text itself and keeps every reader’s record on their own device.',
-  stack: ['Swift', 'SwiftUI', 'SvelteKit', 'TypeScript', 'PostgreSQL'],
-  links: [
-    { label: 'App Store', href: 'https://apps.apple.com/us/app/day-by-word/id6829425132' },
-    { label: 'Visit website', href: 'https://daybyword.com' },
-    { label: 'Source', href: gh('daybyword') },
-  ],
-};
-
 const rustbook: Project = {
   id: 'rust-from-the-ground-up',
   name: 'Rust From The Ground Up',
@@ -197,8 +181,8 @@ export const projectGroups: readonly ProjectGroup[] = [
   {
     id: 'group-apps',
     title: 'Apps & websites',
-    summary: 'Web apps, native iOS releases, and websites I have designed, built, and shipped: Bible reading, my father’s sermon archive, Christian essays and answers, and this site.',
-    projects: [daybyword, vincentsawyer, apologetics, site],
+    summary: 'Web apps, native iOS releases, and websites I have designed, built, and shipped: my father’s sermon archive, Christian essays and answers, and this site.',
+    projects: [vincentsawyer, apologetics, site],
   },
   {
     id: 'group-developer-tools',
@@ -211,4 +195,4 @@ export const projectGroups: readonly ProjectGroup[] = [
 export const allProjects: readonly Project[] = projectGroups.flatMap((group) => group.projects);
 
 /** Shown on the home page, in this order. */
-export const featuredProjects: readonly Project[] = [ownrmm, rivermind, rustbook, daybyword, vincentsawyer, cbook];
+export const featuredProjects: readonly Project[] = [ownrmm, rivermind, rustbook, vincentsawyer, cbook, site];

@@ -5,7 +5,6 @@
     const symbols: Record<string, keyof typeof paths> = {
         ownrmm: 'server',
         'rivermind-poker': 'cards',
-        'day-by-word': 'book',
         'vincent-sawyer': 'book',
         apologetics: 'book',
         'personal-website': 'layers',

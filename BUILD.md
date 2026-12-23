@@ -10,11 +10,11 @@ this file records what is done.
 | --- | --- |
 | **Current work** | M.11 · vincentsawyer.org highlighted in the portfolio (D-12), live since 2026-12-16 00:50 UTC at `85e6046` ([record](#vincentsawyerorg-highlight-release-december-16-2026-utc)); M.10 · Apologetics, live since 00:39 UTC at `d2de091` ([record](#apologetics-portfolio-release-december-16-2026-utc)). Left in Phase 3: the copy questions in 3.4 (owner). Left in [Phase 2](#phase-2--review-follow-up-opened-november-30-2026): 2.13 and 2.14 (owner gate), 2.15 (owner), 2.16 and 2.17 (blocked on Q-3 and Q-4). |
 | **Next step** | Ask the owner the copy questions in 3.4, and about link-preview metadata (2.13 `article:published_time`, 2.14 a preview image whose design they approve). Otherwise nothing is planned for an agent; the largest visible gap is the first posts (2.15, owner). |
-| **In progress** | Nothing claimed. |
+| **In progress** | M.12 · Remove the retired Day by Word (2026-12-23). |
 | **Open items** | Waiting on the owner: the copy questions in 3.4; link-preview metadata (2.13, 2.14); the first posts (2.15); whether anything should expire the pre-migration dumps (2.6, nothing does today); Q-3 and Q-4. |
 | **Live site** | https://dunamismax.com. `/srv/www/dunamismax.com/current` → `85e6046`, `dunamismax` active on `/opt/node-26/bin/node`. Last recorded release: `d2de091` → `85e6046`, December 16, 2026 at 00:50 UTC (candidate, loopback and public HTTPS each passed 338 HTTP checks; `www` 301 redirect verified; pre-migration dump `/var/backups/dunamismax.com/pre-migrate-85e60463fc6664c9e41a0d7468db7e2ec6052f5f.dump`). |
 | **`main`** | `85e6046` (live) plus its release record, pushed to GitHub and Codeberg. |
-| **Last updated** | 2026-12-16 |
+| **Last updated** | 2026-12-23 |
 
 ## How to use this file
 

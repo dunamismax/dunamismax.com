@@ -6,6 +6,20 @@ HTTPS response before changing a status, stack or description, and record the
 evidence here. Sections below are dated; older ones are history, not the
 current state.
 
+## December 23, 2026 review: Day by Word retired
+
+Owner request, December 23, 2026: the project is retired, so its website and
+server footprint, its App Store listing and its place in the portfolio go.
+
+- **Removed:** the card in `group-apps`, its place in Home's featured six (this
+  site's own card returns to it), the About, Work and Services mentions and
+  the résumé entry; `/resume.pdf` rebuilt with `bash resume/build.sh`. The
+  Services example for iPhone and iPad apps now links to vincentsawyer.org.
+- **App count:** one native iPhone and iPad app on the App Store
+  (vincentsawyer.org).
+- **Host website count:** eight public websites (the nine of December 15
+  without `daybyword.com`) and one preview.
+
 ## December 15, 2026 review: vincentsawyer.org highlighted (BUILD D-12)
 
 Owner request, December 15, 2026: highlight vincentsawyer.org, his father's
