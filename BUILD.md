@@ -8,13 +8,13 @@ this file records what is done.
 
 | | |
 | --- | --- |
-| **Current work** | M.12 · the retired Day by Word removed, live since 2026-12-23 12:53 UTC at `4d72914` ([record](#day-by-word-removed-december-23-2026-utc)); M.11 · vincentsawyer.org highlighted in the portfolio (D-12), live since 2026-12-16 00:50 UTC at `85e6046` ([record](#vincentsawyerorg-highlight-release-december-16-2026-utc)); M.10 · Apologetics, live since 00:39 UTC at `d2de091` ([record](#apologetics-portfolio-release-december-16-2026-utc)). Left in Phase 3: the copy questions in 3.4 (owner). Left in [Phase 2](#phase-2--review-follow-up-opened-november-30-2026): 2.13 and 2.14 (owner gate), 2.15 (owner), 2.16 and 2.17 (blocked on Q-3 and Q-4). |
+| **Current work** | M.13 · retired poker site removed from the portfolio on 2026-12-26 at `c8a64d1` ([record](#portfolio-retirement-december-26-2026-utc)). M.12 · the retired Day by Word removed, live since 2026-12-23 12:53 UTC at `4d72914` ([record](#day-by-word-removed-december-23-2026-utc)); M.11 · vincentsawyer.org highlighted in the portfolio (D-12), live since 2026-12-16 00:50 UTC at `85e6046` ([record](#vincentsawyerorg-highlight-release-december-16-2026-utc)); M.10 · Apologetics, live since 00:39 UTC at `d2de091` ([record](#apologetics-portfolio-release-december-16-2026-utc)). Left in Phase 3: the copy questions in 3.4 (owner). Left in [Phase 2](#phase-2--review-follow-up-opened-november-30-2026): 2.13 and 2.14 (owner gate), 2.15 (owner), 2.16 and 2.17 (blocked on Q-3 and Q-4). |
 | **Next step** | Ask the owner the copy questions in 3.4, and about link-preview metadata (2.13 `article:published_time`, 2.14 a preview image whose design they approve). Otherwise nothing is planned for an agent; the largest visible gap is the first posts (2.15, owner). |
 | **In progress** | Nothing claimed. |
 | **Open items** | Waiting on the owner: the copy questions in 3.4; link-preview metadata (2.13, 2.14); the first posts (2.15); whether anything should expire the pre-migration dumps (2.6, nothing does today); Q-3 and Q-4. |
-| **Live site** | https://dunamismax.com. `/srv/www/dunamismax.com/current` → `4d72914`, `dunamismax` active on `/opt/node-26/bin/node`. Last recorded release: `85e6046` → `4d72914`, December 23, 2026 at 12:53 UTC (candidate, loopback and public HTTPS each passed 338 HTTP checks; `www` redirect verified; pre-migration dump `/var/backups/dunamismax.com/pre-migrate-4d729147fe1dd555bf2569e82f4d5797f9fe1443.dump`). |
-| **`main`** | `4d72914` (live) plus its release record, pushed to GitHub and Codeberg. |
-| **Last updated** | 2026-12-23 |
+| **Live site** | https://dunamismax.com. `/srv/www/dunamismax.com/current` → `c8a64d1`, `dunamismax` active on `/opt/node-26/bin/node`. Last recorded release was `4d72914` → `c8a64d1` on December 26, 2026 at 20:52 UTC. |
+| **`main`** | `c8a64d1` (live) plus its release record, pushed to GitHub and Codeberg. |
+| **Last updated** | 2026-12-26 |
 
 ## How to use this file
 
@@ -200,6 +200,10 @@ Use the default until the owner decides otherwise.
   - Done when: no page, the résumé or its PDF names the project, the counts are nine cards, eight public websites and one App Store app, `tests/http.ts` refuses the name, and the release is recorded below.
   - Evidence (local): check, db:check, unit tests, production build, PostgreSQL 18 rehearsal 347 / 339 / 347 HTTP checks, shell checks and `git diff --check`. `/resume.pdf` rebuilt (2 pages, tagged). After the release Home and Work were checked live at 320 px, and Home and Services at 1440 px: no horizontal overflow.
   - Evidence (release): released `85e6046` → `4d72914` on December 23, 2026 at 12:53 UTC ([record](#day-by-word-removed-december-23-2026-utc)).
+
+- [x] **M.13 · Remove the retired poker site.** Owner request, 2026-12-26.
+  - Home, Work, Services, About, Blog, metadata and the résumé no longer promote the site. Work has eight projects and Home features six.
+  - `make verify` passed on macOS. See the [release record](#portfolio-retirement-december-26-2026-utc).
 
 ### Phase 2 · Review follow-up (opened November 30, 2026)
 
@@ -882,6 +886,23 @@ either way). Next action: release (3.5) and its record.
 
 Dated records, newest first. They are evidence as written at the time and are
 not rewritten; later sections supersede earlier directions where they say so.
+
+## Portfolio retirement (December 26, 2026 UTC)
+
+The owner approved the shared cleanup and release. M.13 shipped at
+`c8a64d1c103749a8132d27910eeb0c5db6bbe1ef`. Apologetics fills the open
+featured slot. Both the Mac and Ubuntu passed 345 populated, 337 outage and
+345 recovered HTTP checks. The résumé is a tagged, two-page PDF.
+
+The site backup passed an isolated restore. Host snapshot `a911993` passed
+isolated recovery of ten databases and twelve artifacts, and both mirrors
+verified it. The locked deployment wrote a 21,568-byte pre-migration dump,
+verified the roles and passed 336 HTTP checks each on the candidate,
+loopback and public origins. After the final check printed success, the
+test client kept an idle socket open. Closing only that client socket let
+the script finish the www redirect check and exit successfully. The public
+health response and running process showed the expected release. The live
+PDF matched the committed file byte for byte.
 
 ## Day by Word removed (December 23, 2026 UTC)
 
