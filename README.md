@@ -18,7 +18,7 @@ Use Node 26.13.1 and pnpm 12.18.0. The compiler uses SvelteKit 3.4.0, Svelte
 ```sh
 pnpm install --frozen-lockfile
 make serve     # http://127.0.0.1:8000
-make verify    # requires Caddy 2, curl, ShellCheck and ports 54311 and 54312
+make verify    # tested with Caddy 2.11.9, curl, ShellCheck and ports 54311 and 54312
 pnpm audit --audit-level=moderate
 ```
 

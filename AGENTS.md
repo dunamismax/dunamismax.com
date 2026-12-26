@@ -357,6 +357,7 @@ VM run every build command through `node-26` (for example `node-26 pnpm run chec
 | @sveltejs/adapter-static | 4.0.2 |
 | Tailwind CSS | 4.3.5 (`@tailwindcss/vite`) |
 | TypeScript | 6.0.3, strict with `noUncheckedIndexedAccess` and `exactOptionalPropertyTypes` |
+| Caddy for CI rehearsal | 2.11.9, pinned with the upstream SHA-512 in `.github/workflows/verify.yml` |
 
 
 When a version changes, update `package.json`, the lockfile, this table and

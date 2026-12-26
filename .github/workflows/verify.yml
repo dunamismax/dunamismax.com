@@ -23,9 +23,15 @@ jobs:
           node-version-file: .node-version
           cache: pnpm
       - run: test "$(node --version)" = v26.13.1 && test "$(pnpm --version)" = 12.18.0
-      - name: Install Caddy for loopback verification
+      - name: Install Caddy 2.11.9 for loopback verification
         run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y caddy
+          # Ubuntu 24.04 ships 2.6.2, which rejects the rehearsal's persist_config option.
+          cd "$RUNNER_TEMP"
+          curl --fail --silent --show-error --location --retry 3 -o caddy.tar.gz \
+            https://github.com/caddyserver/caddy/releases/download/v2.11.9/caddy_2.11.9_linux_amd64.tar.gz
+          echo '0e85544340290a16ce4bfb76fe7d65e9de1bf3a6e67f5ccfff30b30d27ea4c73e078077b7bf3e58ae60b6b12e44327705287059c775bca5782e8ee85ea7edd75  caddy.tar.gz' | sha512sum -c -
+          mkdir caddy-bin
+          tar -xzf caddy.tar.gz -C caddy-bin caddy
+          echo "$RUNNER_TEMP/caddy-bin" >> "$GITHUB_PATH"
       - run: make verify
       - run: pnpm audit --audit-level=moderate

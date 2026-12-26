@@ -13,7 +13,7 @@ this file records what is done.
 | **In progress** | Host rollout is tracked separately from local verification. |
 | **Open items** | Owner review of service terms (3.4) and optional link-preview artwork (2.14). |
 | **Live site** | Last recorded release at this handoff was `c8a64d1`. Verify the current link on the host. |
-| **main** | M.14 follows `5155262`. |
+| **main** | M.14 at `1ea9059` plus the M.16 CI fix. |
 | **Last updated** | 2026-12-26 |
 
 ## Settled decisions
@@ -63,8 +63,18 @@ still apply. The full earlier tracker is available at `5155262` in Git.
   and restore, complete candidate and live probes, public HTTP checks, old
   service retirement, monitoring and post-release recovery. Local tests alone
   cannot establish any production result.
+- [x] **M.16 · Pin the CI rehearsal binary.** Ubuntu 24.04 provided Caddy
+  2.6.2 in run `52010337324`. It rejected `persist_config off` before the
+  suite started. Keep that setting and install the same Caddy 2.11.9 release
+  used locally in a runner-only directory.
+  - Evidence on December 26, 2026. Verified the Linux archive SHA-512,
+    extracted the executable with the workflow commands and passed local
+    `make verify` (445 HTTP checks) and `pnpm audit --audit-level=moderate`.
 
 ## Handoff log
+
+December 26, 2026 · M.16 pins Caddy for CI. Check the next Verify run.
+Production files and tests are unchanged.
 
 December 26, 2026 · M.14 replaces the dynamic site with static files served
 by Caddy. The HTTP client now drains response bodies so the rehearsal exits
