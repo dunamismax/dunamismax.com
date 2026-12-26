@@ -23,21 +23,9 @@ jobs:
           node-version-file: .node-version
           cache: pnpm
       - run: test "$(node --version)" = v26.13.1 && test "$(pnpm --version)" = 12.18.0
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm run check
-      - run: pnpm run db:check
-      - run: pnpm run test
-      - run: APP_ENV=production pnpm run build
-      - name: Shell syntax and ShellCheck
+      - name: Install Caddy for loopback verification
         run: |
-          for file in deploy/*.sh; do bash -n "$file"; done
-          shellcheck -x deploy/*.sh
-      - name: Disposable PostgreSQL 18 toolchain
-        run: |
-          sudo install -d /usr/share/postgresql-common/pgdg
-          curl --fail --silent --show-error https://www.postgresql.org/media/keys/ACCC4CF8.asc | sudo tee /usr/share/postgresql-common/pgdg/apt.postgresql.org.asc >/dev/null
-          echo "deb [signed-by=/usr/share/postgresql-common/pgdg/apt.postgresql.org.asc] https://apt.postgresql.org/pub/repos/apt $(. /etc/os-release; echo "$VERSION_CODENAME")-pgdg main" | sudo tee /etc/apt/sources.list.d/pgdg.list
           sudo apt-get update -qq
-          sudo apt-get install -y postgresql-18
-      - run: bash deploy/rehearse.sh
+          sudo apt-get install -y caddy
+      - run: make verify
       - run: pnpm audit --audit-level=moderate

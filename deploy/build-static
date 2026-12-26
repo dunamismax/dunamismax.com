@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# Build from a clean archive. Only reviewed public files leave the source tree.
+set -euo pipefail
+[[ $# == 2 && $1 =~ ^[0-9a-f]{40}$ && $2 == /* && ! -e $2 && ! -L $2 ]] || {
+    echo 'usage: build-static FULL_SHA /absolute/new-release' >&2
+    exit 2
+}
+[[ $(node --version) == v26.13.1 && $(pnpm --version) == 12.18.0 ]]
+pnpm install --frozen-lockfile
+pnpm run check
+pnpm run test
+APP_ENV=production APP_URL=https://dunamismax.com pnpm run build
+mkdir "$2" "$2/build" "$2/build/css"
+for file in index.html about.html services.html projects.html contact.html 404.html \
+            css/site.css icon.svg manifest.webmanifest robots.txt resume.pdf; do
+    [[ -s dist/$file && -f dist/$file && ! -L dist/$file ]]
+    install -m 0644 "dist/$file" "$2/build/$file"
+done
+printf '%s\n' "$1" > "$2/REVISION"
+cp "$2/REVISION" "$2/build/version.txt"

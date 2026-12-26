@@ -216,7 +216,7 @@ p { margin: 0; }
 .lede--strong { color: var(--text); font-size: clamp(1.12rem, 0.6vw + 1rem, 1.3rem); line-height: 1.55; }
 .accent-text { color: var(--accent); }
 .fine-print { margin-top: 1.5rem; color: var(--text-muted); font-size: 0.9rem; line-height: 1.6; }
-.fine-print a, .prose a, .post-body a, .lede a, .faq a, .section-heading a { text-decoration: underline; text-decoration-thickness: 1px; }
+.fine-print a, .prose a, .lede a, .faq a, .section-heading a { text-decoration: underline; text-decoration-thickness: 1px; }
 
 /* ---------- Hero ---------- */
 .hero-section,
@@ -474,9 +474,7 @@ p { margin: 0; }
 .service-card,
 .price-card,
 .project-card,
-.post-card,
-.contact-card,
-.latest-card {
+.contact-card {
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   background: var(--surface);
@@ -583,26 +581,6 @@ p { margin: 0; }
 .project-group__heading { margin-bottom: 1.25rem; }
 .project-group__heading h2 { font-size: clamp(1.65rem, 2.6vw, 2.25rem); font-weight: 700; }
 .project-group__heading p { max-width: var(--measure); margin-top: 0.4rem; color: var(--text-soft); line-height: 1.6; }
-
-/* Posts. */
-.post-card, .latest-card { display: grid; min-width: 0; gap: 0.45rem; text-decoration: none; }
-.post-card:hover, .latest-card:hover { border-color: color-mix(in srgb, var(--accent) 55%, var(--border)); box-shadow: var(--shadow-soft); text-decoration: none; }
-.latest-card__kicker {
-  color: var(--accent);
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-.post-card__meta, .latest-card__meta, .post-detail__meta { color: var(--text-muted); font-family: var(--font-mono); font-size: 0.78rem; }
-.post-card__title, .latest-card__title { color: var(--text); font-size: 1.15rem; font-weight: 650; letter-spacing: -0.015em; line-height: 1.3; }
-/* The post title is an h2 for heading navigation; it renders like the span it replaced. */
-h2.post-card__title { overflow-wrap: inherit; text-wrap: inherit; }
-.post-card__description, .latest-card__description { color: var(--text-soft); font-size: 0.96rem; line-height: 1.6; }
-.post-detail { overflow-wrap: anywhere; max-width: var(--measure); margin-inline: auto; }
-.post-detail h1 { font-size: clamp(2.1rem, 4.4vw, 3.65rem); text-wrap: pretty; }
-.post-detail__meta { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1.1rem; }
 
 /* Contact. */
 .contact-card { display: grid; align-content: start; gap: 0.45rem; }
@@ -723,21 +701,20 @@ h2.post-card__title { overflow-wrap: inherit; text-wrap: inherit; }
 .cta-panel .hero-actions { margin-top: 0; }
 
 /* ---------- Prose ---------- */
-.post-body, .prose { color: var(--text-soft); font-size: 1.05rem; line-height: 1.75; }
-.post-body { font-size: clamp(1.05rem, 1.45vw, 1.18rem); line-height: 1.8; }
-.post-body h2, .post-body h3, .prose h2, .prose h3 { margin-top: 2.2rem; margin-bottom: 0.6rem; }
-.post-body h2, .prose h2 { font-size: 1.4rem; }
-.post-body h3, .prose h3 { font-size: 1.15rem; }
-.post-body p, .prose p { margin: 0 0 1.1rem; }
-.post-body strong, .prose strong { color: var(--text); }
-.post-body code, .prose code {
+.prose { color: var(--text-soft); font-size: 1.05rem; line-height: 1.75; }
+.prose h2, .prose h3 { margin-top: 2.2rem; margin-bottom: 0.6rem; }
+.prose h2 { font-size: 1.4rem; }
+.prose h3 { font-size: 1.15rem; }
+.prose p { margin: 0 0 1.1rem; }
+.prose strong { color: var(--text); }
+.prose code {
   border: 1px solid var(--border-muted);
   border-radius: 4px;
   background: var(--surface-overlay);
   padding: 0.08rem 0.32rem;
   font-size: 0.88em;
 }
-.post-body pre, .prose pre {
+.prose pre {
   border: 1px solid var(--border-muted);
   border-radius: var(--radius-md);
   background: var(--bg-subtle);
@@ -745,31 +722,10 @@ h2.post-card__title { overflow-wrap: inherit; text-wrap: inherit; }
   overflow-x: auto;
   line-height: 1.55;
 }
-.post-body pre code, .prose pre code { border: 0; background: none; padding: 0; font-size: 0.88rem; }
-.post-body blockquote, .prose blockquote { margin: 1rem 0; border-left: 3px solid var(--border); padding: 0.3rem 1rem; color: var(--text-muted); }
-.post-body ul, .post-body ol, .prose ul, .prose ol { margin: 0 0 1rem; padding-left: 1.4rem; }
-.post-body li, .prose li { margin-bottom: 0.3rem; }
-
-/* ---------- Empty state & pagination ---------- */
-.empty-state {
-  max-width: var(--measure);
-  border: 1px dashed var(--border);
-  border-radius: var(--radius-lg);
-  background: var(--surface);
-  padding: clamp(1.5rem, 3vw, 2.25rem);
-}
-.empty-state h2 { margin-bottom: 0.6rem; font-size: 1.35rem; }
-.empty-state p:not(.eyebrow) { margin-bottom: 1rem; color: var(--text-soft); line-height: 1.65; }
-.pagination {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-top: 2rem;
-  color: var(--text-muted);
-  font-size: 0.9rem;
-}
+.prose pre code { border: 0; background: none; padding: 0; font-size: 0.88rem; }
+.prose blockquote { margin: 1rem 0; border-left: 3px solid var(--border); padding: 0.3rem 1rem; color: var(--text-muted); }
+.prose ul, .prose ol { margin: 0 0 1rem; padding-left: 1.4rem; }
+.prose li { margin-bottom: 0.3rem; }
 
 /* ---------- Footer ---------- */
 .site-footer { border-top: 1px solid var(--border-muted); background: var(--bg-subtle); color: var(--text-soft); padding-top: 3.5rem; }

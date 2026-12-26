@@ -6,6 +6,12 @@ HTTPS response before changing a status, stack or description, and record the
 evidence here. Sections below are dated; older ones are history, not the
 current state.
 
+## December 26, 2026 static build
+
+The portfolio’s own card and footer describe the verified SvelteKit static
+build served by Caddy. The eight projects, six featured cards, anchors,
+other project descriptions and résumé remain unchanged.
+
 ## December 26, 2026 retirement
 
 The owner retired the poker site. Both services and the Caddy route are gone.

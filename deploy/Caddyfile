@@ -1,10 +1,12 @@
 www.dunamismax.com {
-    redir https://dunamismax.com{uri} permanent
+	redir https://dunamismax.com{uri} permanent
 }
 
 dunamismax.com {
-    encode zstd gzip
+	root * /srv/www/dunamismax.com/current/build
+	encode zstd gzip
 	header {
+		Content-Security-Policy "default-src 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'self'"
 		X-Content-Type-Options "nosniff"
 		X-Frame-Options "DENY"
 		Strict-Transport-Security "max-age=31536000; includeSubDomains"
@@ -14,13 +16,64 @@ dunamismax.com {
 		-Server
 	}
 
-    reverse_proxy 127.0.0.1:4311
+	@write not method GET HEAD
+	@gone path /blog /blog/* /feed.xml
+	@pages path /about /projects /services /contact /404
+	@assets path /css/site.css /robots.txt /manifest.webmanifest /resume.pdf
+	route {
+		header Cache-Control no-store
+		handle @write {
+			header Allow "GET, HEAD"
+			header X-Robots-Tag noindex
+			respond "This page is for reading. The site accepts GET and HEAD requests only." 405
+		}
+		handle @gone {
+			header X-Robots-Tag noindex
+			respond "Gone" 410
+		}
+		handle / {
+			file_server
+		}
+		handle @pages {
+			header /404 X-Robots-Tag noindex
+			rewrite * {path}.html
+			file_server
+		}
+		handle @assets {
+			header Cache-Control "public, max-age=300, must-revalidate"
+			header /manifest.webmanifest Content-Type application/manifest+json
+			file_server
+		}
+		handle /icon.svg {
+			header Cache-Control "public, max-age=86400"
+			file_server
+		}
+		handle /version.txt {
+			header Cache-Control no-cache
+			file_server
+		}
+		handle {
+			header X-Robots-Tag noindex
+			rewrite * /404.html
+			file_server {
+				status 404
+			}
+		}
+	}
 
 	log {
 		output file /var/log/caddy/dunamismax-access.log {
 			roll_size 10MiB
 			roll_keep 7
 			roll_keep_for 168h
+		}
+		format filter {
+			wrap json
+			fields {
+				request>headers delete
+				resp_headers delete
+				request>uri delete
+			}
 		}
 	}
 }

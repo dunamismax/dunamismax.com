@@ -59,9 +59,9 @@ const site: Project = {
   status: 'Live',
   tone: 'active',
   role: 'Services & portfolio · Development & hosting',
-  tagline: 'This site, with my services, résumé, portfolio, and blog: SvelteKit, Svelte, strict TypeScript, PostgreSQL with Drizzle ORM, semantic HTML, and Tailwind CSS. No browser JavaScript.',
-  detail: 'Prerendered pages, server-rendered posts and RSS, a read-only public database account, and immutable, versioned releases behind Caddy keep the application small and inspectable.',
-  stack: ['SvelteKit', 'TypeScript', 'Tailwind CSS', 'PostgreSQL', 'Node.js', 'Caddy'],
+  tagline: 'This site brings together my services, résumé, and portfolio. I build it with SvelteKit, TypeScript, and Tailwind CSS.',
+  detail: 'SvelteKit builds each page as semantic HTML. Caddy serves the files directly from a versioned release. No browser JavaScript.',
+  stack: ['SvelteKit', 'TypeScript', 'Tailwind CSS', 'Caddy'],
   links: [{ label: 'Source', href: gh('dunamismax.com') }],
 };
 

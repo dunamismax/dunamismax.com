@@ -1,6 +1,6 @@
 <script lang="ts">
     import { paths } from './Icon.svelte';
-    let { symbol }: { symbol: 'window' | 'layers' | 'briefcase' | 'book' | 'mail' | 'terminal' } = $props();
+    let { symbol }: { symbol: 'window' | 'layers' | 'briefcase' | 'mail' | 'terminal' } = $props();
 </script>
 
 <svg class="page-plate" viewBox="0 0 410 340" aria-hidden="true" fill="none" stroke-linejoin="round">

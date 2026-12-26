@@ -1,14 +1,10 @@
 <script lang="ts">
     import StackDiagram from '#lib/components/StackDiagram.svelte';
     import ProjectCard from '#lib/components/ProjectCard.svelte';
-    import LatestCard from '#lib/components/LatestCard.svelte';
     import Icon from '#lib/components/Icon.svelte';
     import CallToAction from '#lib/components/CallToAction.svelte';
     import { featuredProjects, allProjects } from '#lib/projects.js';
     import { email, mailto, pricing, usd } from '#lib/services.ts';
-    import type { PageProps } from './$types';
-    let { data }: PageProps = $props();
-    const { latest, postCount } = $derived(data);
 </script>
 
 <section class="hero-section" aria-labelledby="home-title">
@@ -128,6 +124,11 @@
             <p class="split-grid__text">I’m an IT director and full-stack developer with eleven years in IT support, medical imaging systems, VoIP, and web development. I build with SvelteKit, TypeScript, Rust, and PostgreSQL, and reach for Python and Swift when a project calls for them.</p>
             <p class="split-grid__text">On Ubuntu infrastructure I operate myself, I run public websites, a development preview, company-wide RustDesk support, and encrypted backups — alongside OwnRMM in Rust and a native iPhone and iPad app live on the Apple App Store.</p>
             <p class="split-grid__text">I also take on custom work of any kind: web applications, automation, bots, apps, servers, and IT. Tell me what you need and I’ll send you an estimate.</p>
+            <div class="hero-actions">
+                <a href="/about" class="button button-secondary">Read my résumé</a>
+            </div>
+        </div>
+        <aside class="hero-aside" aria-label="Technical skills and source code">
             <ul class="stack-row" aria-label="Primary stack">
                 <li class="stack-chip stack-chip--strong">Rust</li>
                 <li class="stack-chip stack-chip--strong">SvelteKit</li>
@@ -141,12 +142,6 @@
                 <li class="stack-chip">Caddy</li>
                 <li class="stack-chip">Docker</li>
             </ul>
-            <div class="hero-actions">
-                <a href="/about" class="button button-secondary">Read my résumé</a>
-            </div>
-        </div>
-        <aside class="hero-aside" aria-label="From the blog">
-            <LatestCard {latest} {postCount} />
             <p class="fine-print">Code lives on <a href="https://github.com/dunamismax" rel="noopener noreferrer me" target="_blank">GitHub</a> and mirrors to <a href="https://codeberg.org/dunamismax" rel="noopener noreferrer me" target="_blank">Codeberg</a>.</p>
         </aside>
     </div>
