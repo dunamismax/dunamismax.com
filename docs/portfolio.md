@@ -6,6 +6,12 @@ HTTPS response before changing a status, stack or description, and record the
 evidence here. Sections below are dated; older ones are history, not the
 current state.
 
+## December 26, 2026 retirement
+
+The owner retired the poker site. Both services and the Caddy route are gone.
+Removed its project, empty group, links, and résumé entry. Home now features
+the existing Apologetics card. The portfolio contains eight projects.
+
 ## December 23, 2026 review: Day by Word retired
 
 Owner request, December 23, 2026: the project is retired, so its website and

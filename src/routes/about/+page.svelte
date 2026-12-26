@@ -68,11 +68,6 @@
                 <a href="/projects#group-apps">Apps &amp; websites <span aria-hidden="true">→</span></a>
             </article>
             <article class="experience-item">
-                <h3>Games &amp; realtime systems</h3>
-                <p>RiverMind Poker runs no-limit hold’em tables over WebSockets with Rust-trained MCCFR bots, an embedded Rust postflop coaching solver, and end-to-end encrypted table voice.</p>
-                <a href="/projects#group-games">Games &amp; poker <span aria-hidden="true">→</span></a>
-            </article>
-            <article class="experience-item">
                 <h3>Product development</h3>
                 <p>I plan and build products end to end, from decision records and build plans to tested code, owning each project from the first commit through deployment and operations.</p>
                 <a href="/projects">All projects <span aria-hidden="true">→</span></a>
@@ -98,7 +93,7 @@
         <dl class="skills-grid">
             <div><dt>Web applications</dt><dd>SvelteKit 3, Svelte 5, strict TypeScript, Tailwind CSS 4, PostgreSQL 18, Drizzle ORM, Better Auth, semantic HTML, and accessible, script-free server rendering.</dd></div>
             <div><dt>Languages</dt><dd>Rust, TypeScript, Go, Python, Swift, SQL, C, and Bash.</dd></div>
-            <div><dt>Rust &amp; realtime systems</dt><dd>Self-hosted RMM server and agent (Axum, Tokio, SQLx, rustls), WebSocket poker table server, Rust MCCFR bot training and postflop coaching solver, and end-to-end encrypted WebRTC voice (SFrame, MLS, mediasoup).</dd></div>
+            <div><dt>Rust systems</dt><dd>Self-hosted RMM server and agent built with Axum, Tokio, SQLx, and rustls.</dd></div>
             <div><dt>Python &amp; automation</dt><dd>uv, Ruff, pytest, discord.py, httpx, the Scryfall and Cloudflare APIs, and QuickBooks reconciliation tooling.</dd></div>
             <div><dt>Apple platforms</dt><dd>Swift 6, SwiftUI, WidgetKit, and Xcode for native iPhone and iPad apps live on the Apple App Store and TestFlight.</dd></div>
             <div><dt>Hosting &amp; operations</dt><dd>Ubuntu, Caddy, Node.js, systemd services and timers, Docker, Git with GitHub and Codeberg mirrors, GitHub Actions, and immutable, versioned releases.</dd></div>

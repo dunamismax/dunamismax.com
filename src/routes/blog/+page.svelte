@@ -12,7 +12,7 @@
         <PagePlate symbol="book" />
         <p class="eyebrow">Blog</p>
         <h1 id="blog-title">Notes from shipping software.</h1>
-        <p class="lede">Build logs, design notes, and server notes from OwnRMM, SvelteKit web apps, a live poker table server, and self-hosted operations.</p>
+        <p class="lede">Build logs, design notes, and server notes from OwnRMM, SvelteKit web apps, and self-hosted operations.</p>
     </div>
 </section>
 <section class="page-section"><div class="section-inner">

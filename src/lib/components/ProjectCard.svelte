@@ -4,7 +4,6 @@
     let { project }: { project: Project } = $props();
     const symbols: Record<string, keyof typeof paths> = {
         ownrmm: 'server',
-        'rivermind-poker': 'cards',
         'vincent-sawyer': 'book',
         apologetics: 'book',
         'personal-website': 'layers',

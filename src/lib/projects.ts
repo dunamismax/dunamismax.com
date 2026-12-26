@@ -53,21 +53,6 @@ const ownrmm: Project = {
   ],
 };
 
-const rivermind: Project = {
-  id: 'rivermind-poker',
-  name: 'RiverMind Poker',
-  status: 'Live',
-  tone: 'active',
-  role: 'Poker AI · Web, iPhone & hosting',
-  tagline: 'Free no-limit Texas hold’em at two to nine seats on the web and iPhone: cash tables, tournaments, private home games, and a built-in Strategy Trainer against honest poker bots and other people. Play money only.',
-  detail: 'Live at rivermindpoker.com with a native SwiftUI iPhone app on TestFlight. A fuzz-tested TypeScript engine and table server run inside SvelteKit over WebSockets with PostgreSQL persistence, kept byte-identical to its Rust reference core. Evaluated bots are trained offline in Rust (MCCFR) and served from the Rust core with real-time search and an embedded postflop coaching solver, while table voice is end-to-end encrypted (SFrame under MLS group keys) through a mediasoup relay that cannot hear it. GPL-3.0 licensed.',
-  stack: ['SvelteKit', 'Rust', 'TypeScript', 'SwiftUI', 'PostgreSQL', 'WebSockets'],
-  links: [
-    { label: 'Play', href: 'https://rivermindpoker.com' },
-    { label: 'Source', href: gh('rivermind-poker') },
-  ],
-};
-
 const site: Project = {
   id: 'personal-website',
   name: 'dunamismax.com',
@@ -173,12 +158,6 @@ export const projectGroups: readonly ProjectGroup[] = [
     projects: [ownrmm],
   },
   {
-    id: 'group-games',
-    title: 'Games & poker',
-    summary: 'A live no-limit poker site and iPhone app with evaluated Rust-trained bots, a Strategy Trainer, and encrypted table voice.',
-    projects: [rivermind],
-  },
-  {
     id: 'group-apps',
     title: 'Apps & websites',
     summary: 'Web apps, native iOS releases, and websites I have designed, built, and shipped: my father’s sermon archive, Christian essays and answers, and this site.',
@@ -195,4 +174,4 @@ export const projectGroups: readonly ProjectGroup[] = [
 export const allProjects: readonly Project[] = projectGroups.flatMap((group) => group.projects);
 
 /** Shown on the home page, in this order. */
-export const featuredProjects: readonly Project[] = [ownrmm, rivermind, rustbook, vincentsawyer, cbook, site];
+export const featuredProjects: readonly Project[] = [ownrmm, rustbook, vincentsawyer, cbook, apologetics, site];

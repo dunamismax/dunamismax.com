@@ -90,9 +90,9 @@
                 <a href="/projects#mtg-card-bot">MTG Card Bot <span aria-hidden="true">→</span></a>
             </article>
             <article class="example-card">
-                <h3>Realtime &amp; compute</h3>
-                <p>Native Rust engines, WebSocket servers, and end-to-end encrypted voice relays built for low latency and reliability.</p>
-                <a href="/projects#rivermind-poker">RiverMind Poker <span aria-hidden="true">→</span></a>
+                <h3>Systems software</h3>
+                <p>Rust servers and Windows agents for monitoring computers and running maintenance tasks.</p>
+                <a href="/projects#ownrmm">OwnRMM <span aria-hidden="true">→</span></a>
             </article>
             <article class="example-card">
                 <h3>iPhone &amp; iPad apps</h3>
